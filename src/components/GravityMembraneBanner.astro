@@ -225,9 +225,10 @@
 		// SPH physical parameters in grid coordinate space
 		const H = 2.4; // Interaction smoothing radius (grid units)
 		const H2 = H * H;
-		const P = 0.85; // Incompressible pressure coefficient
-		const V = 0.35; // Fluid viscosity coefficient
-		const G = 0.22; // Gravity downwards
+		const P = 1.15; // Incompressible pressure coefficient
+		const V = 0.85; // Fluid viscosity coefficient
+		const G = 0.35; // Gravity downwards
+		const dt = 0.10;
 
 		// Fixed grid cell activation and energy state matrices
 		let cellAlpha = [];
@@ -254,14 +255,14 @@
 			const _rho = [];
 
 			// Coherent Fluid particles strictly filling bottom 1/5 (20%) at rest, spanning 100% width
-			// Calibrated spacing (1.18) ensures resting fluid equilibrium precisely occupies bottom 1/5
-			const fluidStartY = rows * 0.80;
-			const pSpacing = 1.18;
+			// Calibrated spacing (1.20) and start ratio (0.86) ensure resting fluid equilibrium precisely occupies bottom 1/5
+			const fluidStartY = rows * 0.86;
+			const pSpacing = 1.20;
 
-			for (let y = fluidStartY + 0.3; y <= rows - 0.7; y += pSpacing) {
+			for (let y = fluidStartY; y <= rows - 0.5; y += pSpacing) {
 				for (let x = 0.5; x <= cols - 0.5; x += pSpacing) {
-					_px.push(x + (Math.random() - 0.5) * 0.05);
-					_py.push(y + (Math.random() - 0.5) * 0.05);
+					_px.push(x + (Math.random() - 0.5) * 0.02);
+					_py.push(y);
 					_vx.push(0);
 					_vy.push(0);
 					_rho.push(0);
@@ -374,8 +375,8 @@
 			prevMouseY = mouseY;
 
 			// Natural ocean swell rhythmic sway
-			const sway1 = Math.sin(time * 0.95) * 0.22;
-			const sway2 = Math.sin(time * 1.9 + 0.4) * 0.08;
+			const sway1 = Math.sin(time * 0.95) * 0.35;
+			const sway2 = Math.sin(time * 1.9 + 0.4) * 0.12;
 			const gx = sway1 + sway2;
 
 			// Pass 1: Compute density field for all fluid particles
@@ -393,7 +394,22 @@
 						r += w * w;
 					}
 				}
-				rho[i] = Math.max(r, 0.4);
+
+				// SPH mirror boundary density support (avoids boundary deficiency at walls)
+				if (xi < H) {
+					const w = 1.0 - xi / H;
+					r += w * w * 1.2;
+				}
+				if ((cols - 1) - xi < H) {
+					const w = 1.0 - ((cols - 1) - xi) / H;
+					r += w * w * 1.2;
+				}
+				if ((rows - 1) - yi < H) {
+					const w = 1.0 - ((rows - 1) - yi) / H;
+					r += w * w * 1.2;
+				}
+
+				rho[i] = Math.max(r, 0.5);
 			}
 
 			// Pass 2: SPH Navier-Stokes Pressure & Viscosity Force Integration
@@ -426,6 +442,23 @@
 					}
 				}
 
+				// Mirror wall pressure support (natural incompressibility pushing fluid away from boundaries)
+				if (xi < H && xi > 0) {
+					const dist = xi;
+					const w = 1.0 - dist / H;
+					fx += (w * dist * (rho_i - 1.5) * P * 1.5) / rho_i;
+				}
+				if ((cols - 1) - xi < H && (cols - 1) - xi > 0) {
+					const dist = (cols - 1) - xi;
+					const w = 1.0 - dist / H;
+					fx -= (w * dist * (rho_i - 1.5) * P * 1.5) / rho_i;
+				}
+				if ((rows - 1) - yi < H && (rows - 1) - yi > 0) {
+					const dist = (rows - 1) - yi;
+					const w = 1.0 - dist / H;
+					fy -= (w * dist * (rho_i - 1.5) * P * 1.5) / rho_i;
+				}
+
 				// Mouse displacement and interaction
 				if (isHovered && mouseGridY > 0) {
 					const mdx = xi - mouseGridX;
@@ -441,54 +474,38 @@
 						fy += mouseVy * 0.65 * mfactor;
 
 						if (mouseImpulse) {
-							fx += (mdx / mdist) * 3.5 * mfactor;
-							fy += -4.0 * mfactor;
+							fx += (mdx / mdist) * 2.5 * mfactor;
+							fy += -2.5 * mfactor;
 						}
 					}
 				}
 
-				// Velocity integration
-				vx[i] = (vx[i] + fx * 0.12) * 0.985;
-				vy[i] = (vy[i] + fy * 0.12) * 0.985;
+				// Velocity integration (smooth damping, pure physics)
+				vx[i] = (vx[i] + fx * dt) * 0.985;
+				vy[i] = (vy[i] + fy * dt) * 0.985;
 
 				px[i] += vx[i];
 				py[i] += vy[i];
 
-				// Direct Container Wall Collision Physics (tight flush to boundaries + wave surge)
-				// Left wall (x <= 0)
-				if (px[i] <= 0.0) {
+				// Direct Container Wall Pure Contact Physics (flush to boundaries, NO CATAPULT HACK!)
+				if (px[i] < 0.0) {
 					px[i] = 0.0;
-					if (vx[i] < -0.05) {
-						// Convert horizontal impact momentum into upward surging splash
-						vy[i] -= Math.abs(vx[i]) * 1.35;
-						vx[i] = Math.abs(vx[i]) * 0.35; // Curls inward as it climbs
-					} else {
-						vx[i] = 0;
-					}
+					vx[i] = -vx[i] * 0.15;
+					vy[i] *= 0.95;
 				}
-
-				// Right wall (x >= cols - 1)
-				if (px[i] >= cols - 1) {
+				if (px[i] > cols - 1) {
 					px[i] = cols - 1;
-					if (vx[i] > 0.05) {
-						// Convert horizontal impact momentum into upward surging splash
-						vy[i] -= Math.abs(vx[i]) * 1.35;
-						vx[i] = -Math.abs(vx[i]) * 0.35; // Curls inward as it climbs
-					} else {
-						vx[i] = 0;
-					}
+					vx[i] = -vx[i] * 0.15;
+					vy[i] *= 0.95;
 				}
-
-				// Bottom floor (y >= rows - 1)
-				if (py[i] >= rows - 1) {
+				if (py[i] > rows - 1) {
 					py[i] = rows - 1;
-					if (vy[i] > 0) vy[i] = -vy[i] * 0.10;
+					vy[i] = -vy[i] * 0.10;
+					vx[i] *= 0.95;
 				}
-
-				// Ceiling (y <= 0.2)
 				if (py[i] < 0.2) {
 					py[i] = 0.2;
-					if (vy[i] < 0) vy[i] = 0;
+					vy[i] = 0;
 				}
 			}
 
