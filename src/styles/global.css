@@ -552,47 +552,6 @@ button.nav-link {
 	box-sizing: border-box;
 }
 
-/* ===== Gallery stack card ===== */
-.gallery-stack {
-	position: relative;
-	height: 100%;
-	min-height: 180px;
-}
-
-.gallery-stack-img {
-	position: absolute;
-	width: 168px;
-	height: 118px;
-	object-fit: cover;
-	border-radius: 12px;
-	left: 50%;
-	top: 50%;
-	transform: translate(-50%, -50%);
-	transition: transform var(--md-duration-medium) var(--md-easing-emphasized-decelerate);
-}
-
-.gallery-stack-img:nth-child(1) { transform: translate(calc(-50% - 54px), calc(-50% + 10px)) rotate(-4deg); }
-.gallery-stack-img:nth-child(2) { transform: translate(calc(-50% - 18px), calc(-50% - 6px)) rotate(-1.5deg); }
-.gallery-stack-img:nth-child(3) { transform: translate(calc(-50% + 18px), calc(-50% + 6px)) rotate(1.5deg); }
-.gallery-stack-img:nth-child(4) { transform: translate(calc(-50% + 54px), calc(-50% - 10px)) rotate(4deg); }
-
-.gallery-stack:hover .gallery-stack-img:nth-child(1) { transform: translate(calc(-50% - 62px), calc(-50% + 12px)) rotate(-6deg); }
-.gallery-stack:hover .gallery-stack-img:nth-child(2) { transform: translate(calc(-50% - 20px), calc(-50% - 8px)) rotate(-2deg); }
-.gallery-stack:hover .gallery-stack-img:nth-child(3) { transform: translate(calc(-50% + 20px), calc(-50% + 8px)) rotate(2deg); }
-.gallery-stack:hover .gallery-stack-img:nth-child(4) { transform: translate(calc(-50% + 62px), calc(-50% - 12px)) rotate(6deg); }
-
-.gallery-hint {
-	position: absolute;
-	right: 12px;
-	bottom: 10px;
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	font-size: 0.78rem;
-	font-weight: 600;
-	color: rgb(var(--mdui-color-primary));
-}
-
 /* Gallery page */
 .gallery-img {
 	width: 100%;

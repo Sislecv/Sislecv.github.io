@@ -4,8 +4,8 @@ const IMAGES = await getFeaturedGalleryImages();
 ---
 
 <mdui-card clickable href="/gallery/" variant="elevated" class="bento-card">
-	<div class="card-body" style="position: relative; overflow: hidden">
-		<div class="gallery-stack">
+	<div class="card-body gallery-card-body">
+		<div class="gallery-stack" style={`--gtotal: ${IMAGES.length}`}>
 			{
 				IMAGES.map((img, i) => (
 					<img
@@ -25,28 +25,46 @@ const IMAGES = await getFeaturedGalleryImages();
 </mdui-card>
 
 <style>
-	.gallery-stack {
+	.gallery-card-body {
 		position: relative;
 		width: 100%;
 		height: 100%;
+		padding: 16px;
+		box-sizing: border-box;
+		overflow: hidden;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 	}
 
+	.gallery-stack {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		min-height: 180px;
+	}
+
 	.gallery-stack-img {
 		position: absolute;
-		width: 82%;
-		height: 82%;
+		left: 50%;
+		top: 50%;
+		width: 72%;
+		height: 74%;
 		object-fit: cover;
-		border-radius: var(--mdui-shape-corner-medium, 8px);
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-		transition: transform 0.3s var(--md-easing-standard, ease);
-		transform: rotate(calc((var(--gi) - 1) * 6deg)) translateY(calc(var(--gi) * 2px));
+		border-radius: var(--mdui-shape-corner-medium, 12px);
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+		transition: transform 0.3s var(--md-easing-emphasized-decelerate, ease);
+		transform: translate(
+			calc(-50% + (var(--gi) - (var(--gtotal, 4) - 1) / 2) * 14px),
+			calc(-50% + (var(--gi) - (var(--gtotal, 4) - 1) / 2) * 2px)
+		) rotate(calc((var(--gi) - (var(--gtotal, 4) - 1) / 2) * 5deg));
 	}
 
 	.bento-card:hover .gallery-stack-img {
-		transform: rotate(calc((var(--gi) - 1) * 9deg)) translateY(calc(var(--gi) * -4px)) scale(1.03);
+		transform: translate(
+			calc(-50% + (var(--gi) - (var(--gtotal, 4) - 1) / 2) * 22px),
+			calc(-50% + (var(--gi) - (var(--gtotal, 4) - 1) / 2) * -2px)
+		) rotate(calc((var(--gi) - (var(--gtotal, 4) - 1) / 2) * 7.5deg)) scale(1.03);
 	}
 
 	.gallery-hint {
