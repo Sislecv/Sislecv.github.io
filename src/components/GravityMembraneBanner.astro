@@ -386,25 +386,36 @@
 			prevMouseX = mouseX;
 			prevMouseY = mouseY;
 
-			// Pronounced oscillatory swell + stronger alternating traveling wave pulses
-			const gx = Math.sin(time * 1.6) * 0.009 + Math.sin(time * 2.9 + 0.7) * 0.005;
-			const wavePeriod = 2.5;
-			const waveCycle = time % wavePeriod;
-			const waveActive = waveCycle < 0.40;
-			const waveDir = (Math.floor(time / wavePeriod) % 2 === 0) ? 1 : -1;
-			const waveCenter = waveDir > 0 ? 6.0 : Math.max(6.0, cols - 7.0);
+			// Smooth multi-frequency ocean swell + continuous traveling wave envelope (no robotic step pulses)
+			const gx = Math.sin(time * 1.35) * 0.007 + Math.sin(time * 0.82 + 1.1) * 0.005 + Math.sin(time * 2.25 + 2.4) * 0.003;
+			const travPhase = (time * 0.55) % 2.0; // 0..1 goes right, 1..2 goes left
+			const travDir = travPhase < 1.0 ? 1 : -1;
+			const travNorm = travPhase < 1.0 ? travPhase : (2.0 - travPhase);
+			const travX = travNorm * (cols - 1);
+			const fluidSurfaceY = rows * 0.80;
 
-			// 1. Apply external forces (gravity, wave pulses, mouse) & advance predicted positions
+			// 1. Apply external forces (gravity, continuous wave swell, wall curl, mouse) & predict positions
 			for (let i = 0; i < totalParticles; i++) {
 				vx[i] += gx;
 				vy[i] += G;
 
-				if (waveActive) {
-					const dist = Math.abs(px[i] - waveCenter);
-					if (dist < 11.0) {
-						const factor = 1.0 - dist / 11.0;
-						vx[i] += waveDir * 0.072 * factor;
-						vy[i] -= 0.026 * factor;
+				const dxTrav = Math.abs(px[i] - travX);
+				if (dxTrav < 9.5) {
+					const bell = 0.5 * (1.0 + Math.cos((dxTrav / 9.5) * Math.PI));
+					vx[i] += travDir * 0.015 * bell;
+					vy[i] -= 0.006 * bell;
+				}
+
+				// Wall curl vorticity: rising wall crest naturally arches & curls inward
+				const climbHeight = fluidSurfaceY - py[i];
+				if (climbHeight > 0.8) {
+					const curlFactor = Math.min(1.0, (climbHeight - 0.8) / 3.8);
+					if (px[i] < 5.0) {
+						const wallProx = 1.0 - Math.max(0, px[i]) / 5.0;
+						vx[i] += 0.032 * curlFactor * wallProx;
+					} else if (px[i] > cols - 6.0) {
+						const wallProx = 1.0 - Math.max(0, (cols - 1) - px[i]) / 5.0;
+						vx[i] -= 0.032 * curlFactor * wallProx;
 					}
 				}
 
@@ -627,7 +638,7 @@
 					const cx = gridStartX + c * step + step * 0.5;
 					const idx = r * cols + c;
 					const occ = occupancy[idx];
-					const hasWater = occ > 0.70;
+					const hasWater = occ > 0.52;
 
 					if (!hasWater) {
 						// STRICT: Empty air. No color, no hover glow, fade to zero.
