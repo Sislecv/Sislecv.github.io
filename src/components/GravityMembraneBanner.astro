@@ -217,18 +217,29 @@
 		let gridStartX = 0;
 		let gridStartY = 0;
 
-		// SPH Particle Engine Arrays
-		// Modeled after Yusuke Endoh's IOCCC SPH formulation
-		let px, py, vx, vy, rho;
+		// SPH Particle Engine Arrays (Clavet 2005 Double Density Relaxation)
+		let px, py, prevX, prevY, vx, vy;
 		let totalParticles = 0;
 
-		// SPH physical parameters in grid coordinate space
-		const H = 2.4; // Interaction smoothing radius (grid units)
+		// Spatial hash grid for O(N) neighbor lookup (zero per-frame allocations)
+		let gridW = 0;
+		let gridH = 0;
+		let hashHead, hashNext;
+		const MAX_NBR = 128;
+		const nbrJ = new Int32Array(MAX_NBR);
+		const nbrUx = new Float32Array(MAX_NBR);
+		const nbrUy = new Float32Array(MAX_NBR);
+		const nbrQ = new Float32Array(MAX_NBR);
+
+		// DDR physical parameters in grid coordinate space
+		const H = 1.65;
 		const H2 = H * H;
-		const P = 1.15; // Incompressible pressure coefficient
-		const V = 0.85; // Fluid viscosity coefficient
-		const G = 0.35; // Gravity downwards
-		const dt = 0.10;
+		const K = 0.09;       // Stiffness pressure
+		const K_NEAR = 0.16;  // Near-pressure (prevents clumping & voids)
+		const RHO0 = 3.8;     // Rest density
+		const G = 0.055;      // Gravity downwards
+		const VISC_SIGMA = 0.05;
+		const VISC_BETA = 0.03;
 
 		// Fixed grid cell activation and energy state matrices
 		let cellAlpha = [];
@@ -252,20 +263,17 @@
 			const _py = [];
 			const _vx = [];
 			const _vy = [];
-			const _rho = [];
 
 			// Coherent Fluid particles strictly filling bottom 1/5 (20%) at rest, spanning 100% width
-			// Calibrated spacing (1.20) and start ratio (0.86) ensure resting fluid equilibrium precisely occupies bottom 1/5
-			const fluidStartY = rows * 0.86;
-			const pSpacing = 1.20;
+			const fluidStartY = rows * 0.80;
+			const pSpacing = 0.65;
 
-			for (let y = fluidStartY; y <= rows - 0.5; y += pSpacing) {
-				for (let x = 0.5; x <= cols - 0.5; x += pSpacing) {
-					_px.push(x + (Math.random() - 0.5) * 0.02);
-					_py.push(y);
+			for (let y = fluidStartY + 0.15; y <= rows - 0.25; y += pSpacing) {
+				for (let x = 0.25; x <= cols - 0.75; x += pSpacing) {
+					_px.push(x + (Math.random() - 0.5) * 0.08);
+					_py.push(y + (Math.random() - 0.5) * 0.08);
 					_vx.push(0);
 					_vy.push(0);
-					_rho.push(0);
 				}
 			}
 
@@ -273,9 +281,15 @@
 
 			px = new Float32Array(_px);
 			py = new Float32Array(_py);
+			prevX = new Float32Array(_px);
+			prevY = new Float32Array(_py);
 			vx = new Float32Array(_vx);
 			vy = new Float32Array(_vy);
-			rho = new Float32Array(_rho);
+
+			gridW = Math.ceil(cols / H) + 1;
+			gridH = Math.ceil(rows / H) + 1;
+			hashHead = new Int32Array(gridW * gridH);
+			hashNext = new Int32Array(totalParticles);
 
 			// Initialize grid matrix across entire width
 			cellAlpha = [];
@@ -357,156 +371,205 @@
 		let time = 0;
 
 		function updateSPHPhysics() {
+			if (totalParticles === 0) return;
 			time += 0.016;
 
 			// Mouse velocity & coordinates in grid units
 			let mouseGridX = -9999;
 			let mouseGridY = -9999;
-			let mSpeed = 0;
 			if (isHovered && prevMouseX > -1000) {
-				const dist = Math.hypot(mouseX - prevMouseX, mouseY - prevMouseY);
-				mSpeed = Math.min(10, dist / step);
-				mouseVx = (mouseX - prevMouseX) / step;
-				mouseVy = (mouseY - prevMouseY) / step;
+				mouseVx = Math.max(-1.8, Math.min(1.8, (mouseX - prevMouseX) / step));
+				mouseVy = Math.max(-1.8, Math.min(1.8, (mouseY - prevMouseY) / step));
 				mouseGridX = (mouseX - gridStartX) / step;
 				mouseGridY = (mouseY - gridStartY) / step;
 			}
 			prevMouseX = mouseX;
 			prevMouseY = mouseY;
 
-			// Natural ocean swell rhythmic sway
-			const sway1 = Math.sin(time * 0.95) * 0.35;
-			const sway2 = Math.sin(time * 1.9 + 0.4) * 0.12;
-			const gx = sway1 + sway2;
+			// Subtle oscillatory swell + alternating traveling wave pulses
+			const gx = Math.sin(time * 1.8) * 0.004 + Math.sin(time * 3.1 + 0.7) * 0.003;
+			const wavePeriod = 2.4;
+			const waveCycle = time % wavePeriod;
+			const waveActive = waveCycle < 0.28;
+			const waveDir = (Math.floor(time / wavePeriod) % 2 === 0) ? 1 : -1;
+			const waveCenter = waveDir > 0 ? 5.0 : Math.max(5.0, cols - 6.0);
 
-			// Pass 1: Compute density field for all fluid particles
+			// 1. Apply external forces (gravity, wave pulses, mouse) & advance predicted positions
 			for (let i = 0; i < totalParticles; i++) {
-				let r = 0.0;
-				const xi = px[i];
-				const yi = py[i];
+				vx[i] += gx;
+				vy[i] += G;
 
-				for (let j = 0; j < totalParticles; j++) {
-					const dx = xi - px[j];
-					const dy = yi - py[j];
-					const d2 = dx * dx + dy * dy;
-					if (d2 < H2) {
-						const w = 1.0 - Math.sqrt(d2) / H;
-						r += w * w;
+				if (waveActive) {
+					const dist = Math.abs(px[i] - waveCenter);
+					if (dist < 7.0) {
+						const factor = 1.0 - dist / 7.0;
+						vx[i] += waveDir * 0.055 * factor;
+						vy[i] -= 0.022 * factor;
 					}
 				}
 
-				// SPH mirror boundary density support (avoids boundary deficiency at walls)
-				if (xi < H) {
-					const w = 1.0 - xi / H;
-					r += w * w * 1.2;
-				}
-				if ((cols - 1) - xi < H) {
-					const w = 1.0 - ((cols - 1) - xi) / H;
-					r += w * w * 1.2;
-				}
-				if ((rows - 1) - yi < H) {
-					const w = 1.0 - ((rows - 1) - yi) / H;
-					r += w * w * 1.2;
-				}
-
-				rho[i] = Math.max(r, 0.5);
-			}
-
-			// Pass 2: SPH Navier-Stokes Pressure & Viscosity Force Integration
-			for (let i = 0; i < totalParticles; i++) {
-				let fx = gx;
-				let fy = G;
-				const xi = px[i];
-				const yi = py[i];
-				const vxi = vx[i];
-				const vyi = vy[i];
-				const rho_i = rho[i];
-
-				for (let j = 0; j < totalParticles; j++) {
-					if (i === j) continue;
-					const dx = xi - px[j];
-					const dy = yi - py[j];
-					const d2 = dx * dx + dy * dy;
-					if (d2 < H2 && d2 > 0.0001) {
-						const dist = Math.sqrt(d2);
-						const w = 1.0 - dist / H;
-
-						// Yusuke Endoh pressure state equation
-						const p_term = w * (dist * (3.0 - rho_i - rho[j]) * P);
-						// Fluid viscosity
-						const v_term_x = (vx[j] - vxi) * V * w;
-						const v_term_y = (vy[j] - vyi) * V * w;
-
-						fx += (-(dx / dist) * p_term + v_term_x) / rho_i;
-						fy += (-(dy / dist) * p_term + v_term_y) / rho_i;
-					}
-				}
-
-				// Mirror wall pressure support (natural incompressibility pushing fluid away from boundaries)
-				if (xi < H && xi > 0) {
-					const dist = xi;
-					const w = 1.0 - dist / H;
-					fx += (w * dist * (rho_i - 1.5) * P * 1.5) / rho_i;
-				}
-				if ((cols - 1) - xi < H && (cols - 1) - xi > 0) {
-					const dist = (cols - 1) - xi;
-					const w = 1.0 - dist / H;
-					fx -= (w * dist * (rho_i - 1.5) * P * 1.5) / rho_i;
-				}
-				if ((rows - 1) - yi < H && (rows - 1) - yi > 0) {
-					const dist = (rows - 1) - yi;
-					const w = 1.0 - dist / H;
-					fy -= (w * dist * (rho_i - 1.5) * P * 1.5) / rho_i;
-				}
-
-				// Mouse displacement and interaction
 				if (isHovered && mouseGridY > 0) {
-					const mdx = xi - mouseGridX;
-					const mdy = yi - mouseGridY;
+					const mdx = px[i] - mouseGridX;
+					const mdy = py[i] - mouseGridY;
 					const mdist2 = mdx * mdx + mdy * mdy;
-					const mRadius = 4.6;
-					if (mdist2 < mRadius * mRadius && mdist2 > 0.01) {
+					const mRadius = 4.2;
+					if (mdist2 < mRadius * mRadius && mdist2 > 0.001) {
 						const mdist = Math.sqrt(mdist2);
 						const mfactor = 1.0 - mdist / mRadius;
-						fx += (mdx / mdist) * 1.5 * mfactor;
-						fy += (mdy / mdist) * 1.5 * mfactor;
-						fx += mouseVx * 0.65 * mfactor;
-						fy += mouseVy * 0.65 * mfactor;
-
+						vx[i] += (mdx / mdist) * 0.14 * mfactor + mouseVx * 0.22 * mfactor;
+						vy[i] += (mdy / mdist) * 0.14 * mfactor + mouseVy * 0.22 * mfactor;
 						if (mouseImpulse) {
-							fx += (mdx / mdist) * 2.5 * mfactor;
-							fy += -2.5 * mfactor;
+							vx[i] += (mdx / mdist) * 0.35 * mfactor;
+							vy[i] -= 0.35 * mfactor;
 						}
 					}
 				}
 
-				// Velocity integration (smooth damping, pure physics)
-				vx[i] = (vx[i] + fx * dt) * 0.985;
-				vy[i] = (vy[i] + fy * dt) * 0.985;
-
+				prevX[i] = px[i];
+				prevY[i] = py[i];
 				px[i] += vx[i];
 				py[i] += vy[i];
+			}
 
-				// Direct Container Wall Pure Contact Physics (flush to boundaries, NO CATAPULT HACK!)
-				if (px[i] < 0.0) {
-					px[i] = 0.0;
-					vx[i] = -vx[i] * 0.15;
-					vy[i] *= 0.95;
+			// 2. Build spatial hash grid
+			hashHead.fill(-1);
+			for (let i = 0; i < totalParticles; i++) {
+				const cx = Math.max(0, Math.min(gridW - 1, Math.floor(px[i] / H)));
+				const cy = Math.max(0, Math.min(gridH - 1, Math.floor(py[i] / H)));
+				const cell = cy * gridW + cx;
+				hashNext[i] = hashHead[cell];
+				hashHead[cell] = i;
+			}
+
+			// 3. Pairwise viscosity impulses (Clavet 2005)
+			for (let i = 0; i < totalParticles; i++) {
+				const cx = Math.max(0, Math.min(gridW - 1, Math.floor(px[i] / H)));
+				const cy = Math.max(0, Math.min(gridH - 1, Math.floor(py[i] / H)));
+				for (let dy = -1; dy <= 1; dy++) {
+					const ny = cy + dy;
+					if (ny < 0 || ny >= gridH) continue;
+					for (let dx = -1; dx <= 1; dx++) {
+						const nx = cx + dx;
+						if (nx < 0 || nx >= gridW) continue;
+						let j = hashHead[ny * gridW + nx];
+						while (j !== -1) {
+							if (j > i) {
+								const rx = px[j] - px[i];
+								const ry = py[j] - py[i];
+								const r2 = rx * rx + ry * ry;
+								if (r2 < H2 && r2 > 1e-6) {
+									const r = Math.sqrt(r2);
+									const q = r / H;
+									const ux = rx / r;
+									const uy = ry / r;
+									const u = (vx[i] - vx[j]) * ux + (vy[i] - vy[j]) * uy;
+									if (u > 0) {
+										const imp = 0.5 * (1.0 - q) * (VISC_SIGMA * u + VISC_BETA * u * u);
+										vx[i] -= imp * ux;
+										vy[i] -= imp * uy;
+										vx[j] += imp * ux;
+										vy[j] += imp * uy;
+									}
+								}
+							}
+							j = hashNext[j];
+						}
+					}
 				}
-				if (px[i] > cols - 1) {
-					px[i] = cols - 1;
-					vx[i] = -vx[i] * 0.15;
-					vy[i] *= 0.95;
+			}
+
+			// 4. Double Density Relaxation (incompressibility + smooth free surface)
+			for (let i = 0; i < totalParticles; i++) {
+				let rho = 0.0;
+				let rhoNear = 0.0;
+				let nbrCount = 0;
+
+				const cx = Math.max(0, Math.min(gridW - 1, Math.floor(px[i] / H)));
+				const cy = Math.max(0, Math.min(gridH - 1, Math.floor(py[i] / H)));
+
+				for (let dy = -1; dy <= 1; dy++) {
+					const ny = cy + dy;
+					if (ny < 0 || ny >= gridH) continue;
+					for (let dx = -1; dx <= 1; dx++) {
+						const nx = cx + dx;
+						if (nx < 0 || nx >= gridW) continue;
+						let j = hashHead[ny * gridW + nx];
+						while (j !== -1) {
+							if (j !== i) {
+								const rx = px[j] - px[i];
+								const ry = py[j] - py[i];
+								const r2 = rx * rx + ry * ry;
+								if (r2 < H2 && r2 > 1e-8) {
+									const r = Math.sqrt(r2);
+									const q = 1.0 - r / H;
+									rho += q * q;
+									rhoNear += q * q * q;
+									if (nbrCount < MAX_NBR) {
+										nbrJ[nbrCount] = j;
+										nbrUx[nbrCount] = rx / r;
+										nbrUy[nbrCount] = ry / r;
+										nbrQ[nbrCount] = q;
+										nbrCount++;
+									}
+								}
+							}
+							j = hashNext[j];
+						}
+					}
 				}
-				if (py[i] > rows - 1) {
-					py[i] = rows - 1;
-					vy[i] = -vy[i] * 0.10;
-					vx[i] *= 0.95;
+
+				// Mirror boundary density support (prevents wall sticking)
+				const wallH = H * 0.6;
+				if (px[i] < wallH) {
+					const q = 1.0 - Math.max(0, px[i]) / wallH;
+					rho += q * q * 1.5;
 				}
-				if (py[i] < 0.2) {
-					py[i] = 0.2;
-					vy[i] = 0;
+				if ((cols - 1) - px[i] < wallH) {
+					const q = 1.0 - Math.max(0, (cols - 1) - px[i]) / wallH;
+					rho += q * q * 1.5;
 				}
+				if ((rows - 1) - py[i] < wallH) {
+					const q = 1.0 - Math.max(0, (rows - 1) - py[i]) / wallH;
+					rho += q * q * 1.5;
+				}
+
+				const press = K * (rho - RHO0);
+				const pressNear = K_NEAR * rhoNear;
+				let dxAcc = 0.0;
+				let dyAcc = 0.0;
+
+				for (let k = 0; k < nbrCount; k++) {
+					const j = nbrJ[k];
+					const q = nbrQ[k];
+					const disp = 0.5 * (press * q + pressNear * q * q);
+					const dispX = disp * nbrUx[k];
+					const dispY = disp * nbrUy[k];
+					px[j] += dispX;
+					py[j] += dispY;
+					dxAcc -= dispX;
+					dyAcc -= dispY;
+				}
+				px[i] += dxAcc;
+				py[i] += dyAcc;
+			}
+
+			// 5. Boundary constraints & derive velocity from relaxed position
+			for (let i = 0; i < totalParticles; i++) {
+				if (px[i] < 0.0) px[i] = 0.0;
+				if (px[i] > cols - 1) px[i] = cols - 1;
+				if (py[i] > rows - 1) py[i] = rows - 1;
+				if (py[i] < 0.2) py[i] = 0.2;
+
+				let nvx = (px[i] - prevX[i]) * 0.992;
+				let nvy = (py[i] - prevY[i]) * 0.992;
+				const spd = Math.hypot(nvx, nvy);
+				if (spd > 1.6) {
+					const scale = 1.6 / spd;
+					nvx *= scale;
+					nvy *= scale;
+				}
+				vx[i] = nvx;
+				vy[i] = nvy;
 			}
 
 			mouseImpulse = false;
@@ -536,10 +599,10 @@
 						const c = baseC + dc;
 						if (c < 0 || c >= cols) continue;
 						const d = Math.hypot(gx - c, gy - r);
-						if (d < 1.45) {
-							const w = (1.45 - d) / 1.45;
+						if (d < 1.15) {
+							const w = (1.15 - d) / 1.15;
 							const idx = r * cols + c;
-							occupancy[idx] += w * 1.10;
+							occupancy[idx] += w;
 							cellVel[idx] = Math.max(cellVel[idx], speed);
 						}
 					}
@@ -556,7 +619,7 @@
 					const cx = gridStartX + c * step + step * 0.5;
 					const idx = r * cols + c;
 					const occ = occupancy[idx];
-					const hasWater = occ > 0.32;
+					const hasWater = occ > 0.35;
 
 					if (!hasWater) {
 						// STRICT: Empty air. No color, no hover glow, fade to zero.
