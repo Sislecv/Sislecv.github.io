@@ -7,7 +7,7 @@ const BASE_STACK = techStack;
 const MARQUEE_SET = [...BASE_STACK, ...BASE_STACK];
 ---
 
-<mdui-card clickable variant="filled" class="bento-card tech-stack-marquee-card">
+<mdui-card variant="elevated" class="bento-card tech-stack-marquee-card">
 	<div class="tech-marquee-wrapper">
 		<div class="marquee-track">
 			<!-- Part 1 -->
@@ -58,9 +58,7 @@ const MARQUEE_SET = [...BASE_STACK, ...BASE_STACK];
 	.tech-stack-marquee-card {
 		position: relative;
 		overflow: hidden;
-		background: #201e29 !important;
-		color: #ffffff !important;
-		border-radius: 9999px !important; /* Smooth Playful Capsule */
+		border-radius: var(--mdui-shape-corner-extra-large, 24px) !important;
 		border: none !important;
 		outline: none !important;
 		padding: 0 !important;
@@ -68,10 +66,6 @@ const MARQUEE_SET = [...BASE_STACK, ...BASE_STACK];
 		display: flex;
 		align-items: center;
 		transition: transform var(--md-duration-short, 200ms) var(--md-easing-standard, ease) !important;
-	}
-
-	:global(.mdui-theme-dark) .tech-stack-marquee-card {
-		background: #191722 !important;
 	}
 
 	.tech-stack-marquee-card:hover {
@@ -139,20 +133,18 @@ const MARQUEE_SET = [...BASE_STACK, ...BASE_STACK];
 	.tech-badge-inner {
 		width: 54px;
 		height: 54px;
-		border-radius: 18px;
-		background: rgba(255, 255, 255, 0.06);
-		border: 1px solid rgba(255, 255, 255, 0.1);
+		border-radius: 16px;
+		background: rgb(var(--mdui-color-surface-container-high));
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		box-sizing: border-box;
-		transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+		transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 	}
 
 	.tech-badge-item:hover .tech-badge-inner {
-		background: rgba(255, 255, 255, 0.12);
-		border-color: rgba(255, 255, 255, 0.25);
-		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+		background: rgb(var(--mdui-color-surface-container-highest));
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 	}
 
 	.tech-icon-img {
@@ -162,12 +154,11 @@ const MARQUEE_SET = [...BASE_STACK, ...BASE_STACK];
 		max-height: 100%;
 		display: block;
 		object-fit: contain;
-		filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
-		transition: filter 0.2s ease;
+		transition: transform 0.2s ease;
 	}
 
 	.tech-badge-item:hover .tech-icon-img {
-		filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+		transform: scale(1.06);
 	}
 
 	@media (max-width: 640px) {

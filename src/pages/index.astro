@@ -61,17 +61,18 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		{homeTiles.includes("archive") && (
 		<div class="grid-stack-item" gs-id="archive" gs-x="0" gs-y="6" gs-w="2" gs-h="2">
 			<div class="grid-stack-item-content">
-				<mdui-card clickable href="/archive/" variant="filled" class="bento-card pixel-chart-widget chart-coral" title={`归档 · ${posts.length} 篇`}>
+				<mdui-card clickable href="/archive/" variant="filled" class="bento-card pixel-chart-widget chart-primary" title={`文章归档 · ${posts.length} 篇`}>
 					<div class="chart-widget-inner">
 						<div class="ring-chart-wrap">
 							<svg class="ring-svg" viewBox="0 0 64 64">
 								<circle class="ring-bg" cx="32" cy="32" r="26" />
-								<circle class="ring-fill ring-coral-fill" cx="32" cy="32" r="26" />
+								<circle class="ring-fill ring-primary-fill" cx="32" cy="32" r="26" />
 							</svg>
-							<div class="ring-center-stat coral-text">{posts.length}</div>
+							<div class="ring-center-stat">{posts.length}</div>
 						</div>
-						<div class="chart-sub-icon coral-sub">
-							<mdui-icon-history--outlined></mdui-icon-history--outlined>
+						<div class="chart-meta-label">
+							<mdui-icon-history--outlined class="chart-meta-icon"></mdui-icon-history--outlined>
+							<span>文章</span>
 						</div>
 					</div>
 				</mdui-card>
@@ -81,16 +82,17 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		{homeTiles.includes("category") && (
 		<div class="grid-stack-item" gs-id="category" gs-x="2" gs-y="6" gs-w="2" gs-h="2">
 			<div class="grid-stack-item-content">
-				<mdui-card clickable href="/archive/" variant="filled" class="bento-card pixel-chart-widget chart-mint" title={`分类 · ${categories.length} 个`}>
+				<mdui-card clickable href="/archive/" variant="filled" class="bento-card pixel-chart-widget chart-secondary" title={`分类 · ${categories.length} 个`}>
 					<div class="chart-widget-inner">
 						<div class="bars-chart-wrap">
-							<span class="bar-col b1 mint-bar"></span>
-							<span class="bar-col b2 mint-bar-active"></span>
-							<span class="bar-col b3 mint-bar"></span>
-							<div class="bars-center-stat mint-text">{categories.length}</div>
+							<span class="bar-col b1 bar-muted"></span>
+							<span class="bar-col b2 bar-active"></span>
+							<span class="bar-col b3 bar-muted"></span>
+							<div class="bars-center-stat">{categories.length}</div>
 						</div>
-						<div class="chart-sub-icon mint-sub">
-							<mdui-icon-folder--outlined></mdui-icon-folder--outlined>
+						<div class="chart-meta-label">
+							<mdui-icon-folder--outlined class="chart-meta-icon"></mdui-icon-folder--outlined>
+							<span>分类</span>
 						</div>
 					</div>
 				</mdui-card>
@@ -100,16 +102,17 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		{homeTiles.includes("tags") && (
 		<div class="grid-stack-item" gs-id="tags" gs-x="4" gs-y="6" gs-w="2" gs-h="2">
 			<div class="grid-stack-item-content">
-				<mdui-card clickable href="/tags/" variant="filled" class="bento-card pixel-chart-widget chart-amber" title={`标签 · ${uniqueTags.size} 个`}>
+				<mdui-card clickable href="/tags/" variant="filled" class="bento-card pixel-chart-widget chart-tertiary" title={`标签 · ${uniqueTags.size} 个`}>
 					<div class="chart-widget-inner">
 						<div class="dots-cluster-chart">
-							<span class="tag-bubble tb-amber-1"></span>
-							<span class="tag-bubble tb-amber-2"></span>
-							<span class="tag-bubble tb-amber-3"></span>
-							<div class="tags-center-stat amber-text">{uniqueTags.size}</div>
+							<span class="tag-bubble tb-1"></span>
+							<span class="tag-bubble tb-2"></span>
+							<span class="tag-bubble tb-3"></span>
+							<div class="tags-center-stat">{uniqueTags.size}</div>
 						</div>
-						<div class="chart-sub-icon amber-sub">
-							<mdui-icon-tag--outlined></mdui-icon-tag--outlined>
+						<div class="chart-meta-label">
+							<mdui-icon-tag--outlined class="chart-meta-icon"></mdui-icon-tag--outlined>
+							<span>标签</span>
 						</div>
 					</div>
 				</mdui-card>
@@ -126,19 +129,19 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 			<div class="grid-stack-item-content"><TechStackCard /></div>
 		</div>
 		)}
-		{homeTiles.includes("tagcloud") && (
-		<div class="grid-stack-item" gs-id="tagcloud" gs-x="5" gs-y="8" gs-w="3" gs-h="2">
-			<div class="grid-stack-item-content"><TagCloudCard posts={posts} /></div>
-		</div>
-		)}
 		{homeTiles.includes("contribution") && (
-		<div class="grid-stack-item" gs-id="contribution" gs-x="0" gs-y="10" gs-w="8" gs-h="3">
+		<div class="grid-stack-item" gs-id="contribution" gs-x="5" gs-y="8" gs-w="3" gs-h="2">
 			<div class="grid-stack-item-content"><ContributionCard posts={posts} /></div>
 		</div>
 		)}
 		{homeTiles.includes("github") && (
-		<div class="grid-stack-item" gs-id="github" gs-x="0" gs-y="13" gs-w="8" gs-h="4">
+		<div class="grid-stack-item" gs-id="github" gs-x="0" gs-y="10" gs-w="5" gs-h="3">
 			<div class="grid-stack-item-content"><GitHubProjectsCard /></div>
+		</div>
+		)}
+		{homeTiles.includes("tagcloud") && (
+		<div class="grid-stack-item" gs-id="tagcloud" gs-x="5" gs-y="10" gs-w="3" gs-h="3">
+			<div class="grid-stack-item-content"><TagCloudCard posts={posts} /></div>
 		</div>
 		)}
 		{
@@ -152,141 +155,129 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 
 	{
 		posts.length > 0 && (
-			<div class="masonry" style="margin-top: var(--blog-gap)">
-				{
-					posts.map((post) => <MasonryPostCard post={post} />)
-				}
-			</div>
+			<section class="home-posts-section" aria-label="最新文章">
+				<div class="section-heading">
+					<h2 class="section-title">最新文章</h2>
+					<a href="/archive/" class="section-more">
+						全部 {posts.length} 篇
+						<mdui-icon-chevron-right--outlined style="font-size: 16px"></mdui-icon-chevron-right--outlined>
+					</a>
+				</div>
+				<div class="masonry">
+					{
+						posts.map((post) => <MasonryPostCard post={post} />)
+					}
+				</div>
+			</section>
 		)
 	}
 </Layout>
 
 <style>
-	/* Material You Solid Tonal Widgets (Pure Solid & Crisp Minimalist) */
+	/* Material You Unified Bento Widgets (Consistent 24px Radius & Dynamic Color System) */
 	.pixel-chart-widget {
 		height: 100%;
 		border-radius: var(--mdui-shape-corner-extra-large, 24px) !important;
 		border: none !important;
 		outline: none !important;
-		transition: transform var(--md-duration-short, 200ms) var(--md-easing-standard, ease) !important;
+		transition: transform var(--md-duration-short, 200ms) var(--md-easing-standard, ease),
+		            filter var(--md-duration-short, 200ms) ease !important;
 		overflow: hidden;
 		user-select: none;
 	}
 
 	.pixel-chart-widget:hover {
 		transform: translateY(-2px);
+		filter: brightness(0.97);
 	}
 
-	/* Widget 1: Primary Tonal (Solid Coral / Pill Shape) */
-	.chart-coral {
-		background: #ffdad9 !important;
-		color: #410009 !important;
-		border-radius: 9999px !important; /* Playful Pill Shape */
-	}
-	:global(.mdui-theme-dark) .chart-coral {
-		background: #5c141d !important;
-		color: #ffdad9 !important;
-	}
-	.ring-coral-fill {
-		stroke: #b32b38 !important;
-	}
-	:global(.mdui-theme-dark) .ring-coral-fill {
-		stroke: #ffb3b8 !important;
-	}
-	.coral-text {
-		color: #410009 !important;
-		font-family: var(--font-pixel), monospace;
-	}
-	:global(.mdui-theme-dark) .coral-text {
-		color: #ffdad9 !important;
-	}
-	.coral-sub {
-		color: #b32b38 !important;
-	}
-	:global(.mdui-theme-dark) .coral-sub {
-		color: #ffb3b8 !important;
+	:global(.mdui-theme-dark) .pixel-chart-widget:hover {
+		filter: brightness(1.08);
 	}
 
-	/* Widget 2: Mint / Sage Tonal (Solid Green) */
-	.chart-mint {
-		background: #c8edd7 !important;
-		color: #002111 !important;
+	/* Dynamic Theme-Aware Containers */
+	.chart-primary {
+		background: rgb(var(--mdui-color-primary-container)) !important;
+		color: rgb(var(--mdui-color-on-primary-container)) !important;
 	}
-	:global(.mdui-theme-dark) .chart-mint {
-		background: #173824 !important;
-		color: #c8edd7 !important;
-	}
-	.mint-bar {
-		background: rgba(0, 33, 17, 0.25) !important;
-	}
-	:global(.mdui-theme-dark) .mint-bar {
-		background: rgba(200, 237, 215, 0.25) !important;
-	}
-	.mint-bar-active {
-		background: #1e7040 !important;
-	}
-	:global(.mdui-theme-dark) .mint-bar-active {
-		background: #76d697 !important;
-	}
-	.mint-text {
-		color: #002111 !important;
-		font-family: var(--font-pixel), monospace;
-	}
-	:global(.mdui-theme-dark) .mint-text {
-		color: #c8edd7 !important;
-	}
-	.mint-sub {
-		color: #1e7040 !important;
-	}
-	:global(.mdui-theme-dark) .mint-sub {
-		color: #76d697 !important;
+	.ring-primary-fill {
+		stroke: rgb(var(--mdui-color-primary)) !important;
 	}
 
-	/* Widget 3: Warm Honey / Amber Tonal (Asymmetric Pebble Shape) */
-	.chart-amber {
-		background: #ffdea5 !important;
-		color: #271900 !important;
-		border-radius: 40px 14px 40px 14px !important; /* Playful Pebble / Leaf */
+	.chart-secondary {
+		background: rgb(var(--mdui-color-secondary-container)) !important;
+		color: rgb(var(--mdui-color-on-secondary-container)) !important;
 	}
-	:global(.mdui-theme-dark) .chart-amber {
-		background: #452b00 !important;
-		color: #ffdea5 !important;
+	.bar-muted {
+		background: rgba(var(--mdui-color-on-secondary-container), 0.22) !important;
 	}
-	.tb-amber-1 {
-		background: rgba(39, 25, 0, 0.18) !important;
+	.bar-active {
+		background: rgb(var(--mdui-color-secondary)) !important;
 	}
-	:global(.mdui-theme-dark) .tb-amber-1 {
-		background: rgba(255, 222, 165, 0.18) !important;
+
+	.chart-tertiary {
+		background: rgb(var(--mdui-color-tertiary-container)) !important;
+		color: rgb(var(--mdui-color-on-tertiary-container)) !important;
 	}
-	.tb-amber-2 {
-		background: #845400 !important;
+	.tb-1 {
+		background: rgba(var(--mdui-color-on-tertiary-container), 0.14) !important;
 	}
-	:global(.mdui-theme-dark) .tb-amber-2 {
-		background: #ffba3b !important;
+	.tb-2 {
+		background: rgb(var(--mdui-color-tertiary)) !important;
+		opacity: 0.75;
 	}
-	.tb-amber-3 {
-		background: #ad7200 !important;
+	.tb-3 {
+		background: rgb(var(--mdui-color-tertiary)) !important;
+		opacity: 0.45;
 	}
-	:global(.mdui-theme-dark) .tb-amber-3 {
-		background: #ffd077 !important;
+
+	.chart-meta-label {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		font-size: 0.82rem;
+		font-weight: 600;
+		opacity: 0.88;
 	}
-	.amber-text {
-		color: #271900 !important;
-		font-family: var(--font-pixel), monospace;
+
+	.chart-meta-icon {
+		font-size: 16px;
 	}
-	:global(.mdui-theme-dark) .amber-text {
-		color: #ffdea5 !important;
+
+	/* Posts section header */
+	.home-posts-section {
+		margin-top: 24px;
+		margin-bottom: 32px;
 	}
-	.amber-sub {
-		color: #845400 !important;
+
+	.section-heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 14px;
+		padding: 0 4px;
 	}
-	:global(.mdui-theme-dark) .amber-sub {
-		color: #ffba3b !important;
+
+	.section-title {
+		margin: 0;
+		font-size: 1.08rem;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		color: rgb(var(--mdui-color-on-surface));
 	}
-		font-family: var(--font-pixel), monospace;
+
+	.section-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 2px;
+		font-size: 0.85rem;
+		font-weight: 500;
+		color: rgb(var(--mdui-color-primary));
+		transition: opacity 0.15s ease;
 	}
-	.amber-sub {
-		color: rgb(var(--mdui-color-tertiary)) !important;
+
+	.section-more:hover {
+		opacity: 0.8;
 	}
 
 	.chart-widget-inner {
@@ -474,9 +465,9 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 	import "gridstack/dist/gridstack.min.css";
 	import { customCards, homeTiles } from "../site.config";
 
-	const KEY = "homeGridLayout_v10";
+	const KEY = "homeGridLayout_v11";
 
-	// 桌面端 8 列黄金比例便当网格 (贡献日历 h:3，项目展示 h:4，间距与全局网格标准完全一致)
+	// 桌面端 8 列紧凑均衡 Bento 网格 (4+2+2 / 5+3 / 2+2+2+2 / 5+3 / 5+3，无冗余留白)
 	const DEFAULT_LAYOUT = [
 		{ id: "profile", x: 0, y: 0, w: 4, h: 3 },
 		{ id: "emoji", x: 4, y: 0, w: 2, h: 3 },
@@ -488,9 +479,9 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		{ id: "tags", x: 4, y: 6, w: 2, h: 2 },
 		{ id: "search", x: 6, y: 6, w: 2, h: 2 },
 		{ id: "techstack", x: 0, y: 8, w: 5, h: 2 },
-		{ id: "tagcloud", x: 5, y: 8, w: 3, h: 2 },
-		{ id: "contribution", x: 0, y: 10, w: 8, h: 3 },
-		{ id: "github", x: 0, y: 13, w: 8, h: 4 },
+		{ id: "contribution", x: 5, y: 8, w: 3, h: 2 },
+		{ id: "github", x: 0, y: 10, w: 5, h: 3 },
+		{ id: "tagcloud", x: 5, y: 10, w: 3, h: 3 },
 		...customCards.map((c) => ({ id: c.id, x: c.x, y: c.y, w: c.w, h: c.h })),
 	].filter((t) => (homeTiles as readonly string[]).includes(t.id) || customCards.some((c) => c.id === t.id));
 

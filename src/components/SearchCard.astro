@@ -34,31 +34,28 @@
 <style>
 	.pixel-clover-search-card {
 		height: 100%;
-		border-radius: 9999px !important; /* Continuous Smooth Capsule / Pill */
+		border-radius: var(--mdui-shape-corner-extra-large, 24px) !important;
 		border: none !important;
 		outline: none !important;
 		padding: 0 !important;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background: #eddff7 !important;
+		background: rgb(var(--mdui-color-secondary-container)) !important;
+		color: rgb(var(--mdui-color-on-secondary-container)) !important;
 		transition: transform var(--md-duration-short, 200ms) var(--md-easing-standard, ease),
-		            background-color var(--md-duration-short, 200ms) ease !important;
+		            filter var(--md-duration-short, 200ms) ease !important;
 		overflow: hidden;
 		user-select: none;
 	}
 
-	:global(.mdui-theme-dark) .pixel-clover-search-card {
-		background: #2f253b !important;
-	}
-
 	.pixel-clover-search-card:hover {
 		transform: translateY(-2px);
-		background: #e4d3f2 !important;
+		filter: brightness(0.97);
 	}
 
 	:global(.mdui-theme-dark) .pixel-clover-search-card:hover {
-		background: #3c2f4c !important;
+		filter: brightness(1.08);
 	}
 
 	.clover-search-wrap {
@@ -74,8 +71,8 @@
 
 	.clover-shape-badge {
 		position: relative;
-		width: 100px;
-		height: 100px;
+		width: 82px;
+		height: 82px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
