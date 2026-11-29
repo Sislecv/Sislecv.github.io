@@ -415,17 +415,17 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 	.pixel-chart-widget:hover .chart-sub-icon {
 		transform: scale(1.15);
 	}
-	/* 手机端纯天然单列流式布局 (100% 满宽顺滑单列浏览，杜绝挤成一条或定位计算重叠) */
+	/* 手机端双列紧凑 Bento 响应式布局 */
 	@media (max-width: 640px) {
-		/* 移动端禁用拖拽，彻底隐藏工具栏(锁定/重置按钮) */
+		/* 移动端禁用拖拽，隐藏工具栏 */
 		:global(.grid-toolbar) {
 			display: none !important;
 		}
 
 		.grid-stack {
-			display: flex !important;
-			flex-direction: column !important;
-			gap: 14px !important;
+			display: grid !important;
+			grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+			gap: 12px !important;
 			height: auto !important;
 		}
 		.grid-stack > .grid-stack-item {
@@ -437,25 +437,44 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 			top: auto !important;
 			left: auto !important;
 			margin: 0 !important;
+			grid-column: span 2;
 		}
 		.grid-stack > .grid-stack-item > .grid-stack-item-content {
 			position: static !important;
 			width: 100% !important;
-			height: auto !important;
+			height: 100% !important;
 			overflow: visible !important;
 			inset: auto !important;
 		}
+
+		/* 双列小磁贴编排与视觉秩序 */
+		.grid-stack > .grid-stack-item[gs-id="profile"]      { order: 1; grid-column: span 2; }
+		.grid-stack > .grid-stack-item[gs-id="emoji"]        { order: 2; grid-column: span 1; }
+		.grid-stack > .grid-stack-item[gs-id="appearance"]   { order: 3; grid-column: span 1; }
+		.grid-stack > .grid-stack-item[gs-id="talks"]        { order: 4; grid-column: span 2; }
+		.grid-stack > .grid-stack-item[gs-id="gallery"]      { order: 5; grid-column: span 2; min-height: 184px !important; }
+		.grid-stack > .grid-stack-item[gs-id="archive"]      { order: 6; grid-column: span 1; }
+		.grid-stack > .grid-stack-item[gs-id="category"]     { order: 7; grid-column: span 1; }
+		.grid-stack > .grid-stack-item[gs-id="tags"]         { order: 8; grid-column: span 1; }
+		.grid-stack > .grid-stack-item[gs-id="search"]       { order: 9; grid-column: span 1; }
+		.grid-stack > .grid-stack-item[gs-id="techstack"]    { order: 10; grid-column: span 2; min-height: 84px !important; }
+		.grid-stack > .grid-stack-item[gs-id="contribution"] { order: 11; grid-column: span 2; }
+		.grid-stack > .grid-stack-item[gs-id="tagcloud"]     { order: 12; grid-column: span 2; }
+		.grid-stack > .grid-stack-item[gs-id="github"]       { order: 13; grid-column: span 2; }
+
 		.chart-widget-inner {
-			flex-direction: row !important;
-			gap: 28px !important;
+			flex-direction: column !important;
+			gap: 6px !important;
 			justify-content: center !important;
-			padding: 14px !important;
+			padding: 14px 12px !important;
 		}
-		.pixel-chart-widget {
-			min-height: 84px !important;
+		.pixel-chart-widget,
+		:global(.pixel-clover-search-card) {
+			min-height: 116px !important;
+			height: 100% !important;
 		}
-		.pixel-clover-search-card {
-			min-height: 84px !important;
+		.home-posts-section {
+			margin-top: 20px;
 		}
 	}
 </style>

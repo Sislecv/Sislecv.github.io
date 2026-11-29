@@ -3,24 +3,34 @@ import { theme } from "../site.config";
 const SCHEMES = theme.schemes;
 ---
 
-<mdui-card clickable variant="elevated" class="bento-card">
-	<div class="card-body">
-		<div class="appearance-row" style="padding: 0">
-			<mdui-icon-light-mode--outlined style="font-size: 20px"></mdui-icon-light-mode--outlined>
-			<mdui-switch id="dark-switch" aria-label="深色模式"></mdui-switch>
-			<mdui-icon-dark-mode--outlined style="font-size: 20px"></mdui-icon-dark-mode--outlined>
+<mdui-card variant="elevated" class="bento-card appearance-card">
+	<div class="card-body appearance-body">
+		<!-- Top: Segmented Light / Dark Mode Pill -->
+		<div class="mode-segmented" role="group" aria-label="明暗模式切换">
+			<button type="button" class="mode-seg-btn" id="mode-btn-light" data-mode="light" aria-label="浅色模式" title="浅色模式">
+				<mdui-icon-light-mode--outlined class="mode-seg-icon"></mdui-icon-light-mode--outlined>
+			</button>
+			<button type="button" class="mode-seg-btn" id="mode-btn-dark" data-mode="dark" aria-label="深色模式" title="深色模式">
+				<mdui-icon-dark-mode--outlined class="mode-seg-icon"></mdui-icon-dark-mode--outlined>
+			</button>
 		</div>
-		<div class="scheme-grid" style="margin-top: 12px">
+
+		<!-- Bottom: Material You Tonal Swatch Grid -->
+		<div class="scheme-grid" role="group" aria-label="主题色板">
 			{
 				SCHEMES.map((s) => (
 					<button
 						type="button"
-						class="scheme-dot"
-						style={`background: ${s.color}`}
+						class="scheme-swatch"
+						style={`--swatch-color: ${s.color}`}
 						data-color={s.color}
 						aria-label={s.name}
 						title={s.name}
-					></button>
+					>
+						<svg class="swatch-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<polyline points="20 6 9 17 4 12" />
+						</svg>
+					</button>
 				))
 			}
 		</div>
@@ -32,18 +42,25 @@ const SCHEMES = theme.schemes;
 	import { theme as themeConfig } from "../site.config";
 	import { isDark, setAppTheme } from "../lib/theme";
 
-	const darkSwitch = document.getElementById("dark-switch") as HTMLInputElement | null;
+	const lightBtn = document.getElementById("mode-btn-light");
+	const darkBtn = document.getElementById("mode-btn-dark");
 
-	const syncSwitch = () => {
-		if (darkSwitch) darkSwitch.checked = isDark();
+	const syncModeUI = () => {
+		const dark = isDark();
+		lightBtn?.classList.toggle("is-active", !dark);
+		lightBtn?.setAttribute("aria-pressed", String(!dark));
+		darkBtn?.classList.toggle("is-active", dark);
+		darkBtn?.setAttribute("aria-pressed", String(dark));
 	};
 
-	const syncActiveDot = (currentColor: string) => {
-		document.querySelectorAll<HTMLElement>(".scheme-dot").forEach((dot) => {
-			if (dot.dataset.color?.toLowerCase() === currentColor.toLowerCase()) {
-				dot.classList.add("is-active");
+	const syncActiveSwatch = (currentColor: string) => {
+		document.querySelectorAll<HTMLElement>(".scheme-swatch").forEach((swatch) => {
+			if (swatch.dataset.color?.toLowerCase() === currentColor.toLowerCase()) {
+				swatch.classList.add("is-active");
+				swatch.setAttribute("aria-pressed", "true");
 			} else {
-				dot.classList.remove("is-active");
+				swatch.classList.remove("is-active");
+				swatch.setAttribute("aria-pressed", "false");
 			}
 		});
 	};
@@ -54,30 +71,29 @@ const SCHEMES = theme.schemes;
 	} catch {
 		/* ignore */
 	}
-	syncActiveDot(savedColor);
+	syncActiveSwatch(savedColor);
 
-	darkSwitch?.addEventListener("change", () => {
-		setAppTheme(darkSwitch.checked ? "dark" : "light");
-	});
+	lightBtn?.addEventListener("click", () => setAppTheme("light"));
+	darkBtn?.addEventListener("click", () => setAppTheme("dark"));
 
-	window.addEventListener("app:theme-changed", syncSwitch);
+	window.addEventListener("app:theme-changed", syncModeUI);
 	window
 		.matchMedia("(prefers-color-scheme: dark)")
 		.addEventListener("change", () => {
 			if (!localStorage.getItem("theme")) {
-				syncSwitch();
+				syncModeUI();
 			}
 		});
-	syncSwitch();
+	syncModeUI();
 
-	const card = darkSwitch?.closest("mdui-card");
+	const card = lightBtn?.closest("mdui-card");
 	card?.addEventListener("click", (e: Event) => {
-		const dot = (e.target as HTMLElement).closest(".scheme-dot") as HTMLElement | null;
-		if (dot?.dataset.color) {
+		const swatch = (e.target as HTMLElement).closest(".scheme-swatch") as HTMLElement | null;
+		if (swatch?.dataset.color) {
 			try {
-				setColorScheme(dot.dataset.color);
-				localStorage.setItem("scheme", dot.dataset.color);
-				syncActiveDot(dot.dataset.color);
+				setColorScheme(swatch.dataset.color);
+				localStorage.setItem("scheme", swatch.dataset.color);
+				syncActiveSwatch(swatch.dataset.color);
 			} catch {
 				/* ignore */
 			}
@@ -86,41 +102,136 @@ const SCHEMES = theme.schemes;
 </script>
 
 <style>
-	.appearance-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		width: 100%;
-		gap: 8px;
-		color: rgb(var(--mdui-color-on-surface));
+	.appearance-card {
+		height: 100%;
 	}
 
+	.appearance-body {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 16px;
+		box-sizing: border-box;
+	}
+
+	/* Segmented Light/Dark Pill */
+	.mode-segmented {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 4px;
+		padding: 4px;
+		border-radius: 9999px;
+		background: rgb(var(--mdui-color-surface-container-high));
+		width: 100%;
+		box-sizing: border-box;
+	}
+
+	.mode-seg-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 34px;
+		border: none;
+		border-radius: 9999px;
+		background: transparent;
+		color: rgb(var(--mdui-color-on-surface-variant));
+		cursor: pointer;
+		padding: 0;
+		transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+	}
+
+	.mode-seg-btn:hover:not(.is-active) {
+		color: rgb(var(--mdui-color-on-surface));
+		background: rgba(var(--mdui-color-on-surface), 0.05);
+	}
+
+	.mode-seg-btn.is-active {
+		background: rgb(var(--mdui-color-primary-container));
+		color: rgb(var(--mdui-color-on-primary-container));
+		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+	}
+
+	.mode-seg-btn:active {
+		transform: scale(0.96);
+	}
+
+	.mode-seg-icon {
+		font-size: 18px;
+	}
+
+	/* Material You 4x2 Rounded Swatches */
 	.scheme-grid {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
 		gap: 8px;
 		width: 100%;
+		flex: 1;
+		align-content: center;
 	}
 
-	.scheme-dot {
-		width: 22px;
-		height: 22px;
-		border-radius: 50%;
-		border: 2px solid transparent;
+	.scheme-swatch {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 1 / 1;
+		max-height: 44px;
+		border-radius: 12px;
+		border: none;
+		background: var(--swatch-color);
+		color: #ffffff;
 		cursor: pointer;
 		padding: 0;
 		outline: none;
-		transition: transform var(--md-duration-short, 200ms) var(--md-easing-standard, ease),
-			box-shadow var(--md-duration-short, 200ms) var(--md-easing-standard, ease);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 2px 6px rgba(0, 0, 0, 0.08);
+		transition: transform var(--md-duration-short, 200ms) var(--md-easing-spring, ease),
+			border-radius 0.2s ease,
+			box-shadow 0.2s ease;
 	}
 
-	.scheme-dot:hover {
-		transform: scale(1.15);
+	.scheme-swatch:hover {
+		transform: translateY(-2px) scale(1.06);
+		box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 6px 12px rgba(0, 0, 0, 0.16);
 	}
 
-	.scheme-dot.is-active {
-		border-color: rgb(var(--mdui-color-on-surface));
-		box-shadow: 0 0 0 2px rgb(var(--mdui-color-surface)), 0 0 0 4px rgb(var(--mdui-color-primary));
-		transform: scale(1.1);
+	.scheme-swatch:active {
+		transform: scale(0.94);
+	}
+
+	.swatch-check {
+		opacity: 0;
+		transform: scale(0.5);
+		transition: opacity 0.18s ease, transform 0.22s var(--md-easing-spring, ease);
+		filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+	}
+
+	.scheme-swatch.is-active {
+		border-radius: 50%;
+		transform: scale(1.05);
+		box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4), 0 4px 12px rgba(0, 0, 0, 0.22);
+	}
+
+	.scheme-swatch.is-active .swatch-check {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	@media (max-width: 640px) {
+		.appearance-body {
+			padding: 12px;
+			gap: 10px;
+		}
+		.mode-seg-btn {
+			height: 30px;
+		}
+		.scheme-grid {
+			gap: 6px;
+		}
+		.scheme-swatch {
+			border-radius: 10px;
+		}
 	}
 </style>

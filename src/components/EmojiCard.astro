@@ -60,14 +60,19 @@ import { status } from "../site.config";
 
 	@media (max-width: 640px) {
 		.status-card-body {
-			flex-direction: row !important;
+			flex-direction: column !important;
 			align-items: center !important;
 			justify-content: space-between !important;
-			padding: 14px 18px !important;
+			padding: 12px !important;
+			gap: 8px;
+		}
+		.status-badges-row {
+			justify-content: center;
+			gap: 4px;
 		}
 		.material-noto-emoji {
-			width: 58px !important;
-			height: 58px !important;
+			width: 54px !important;
+			height: 54px !important;
 		}
 	}
 

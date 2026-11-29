@@ -96,29 +96,21 @@
 	}
 
 	.clover-path {
-		fill: #6750a4;
+		fill: rgb(var(--mdui-color-primary));
 		transition: fill var(--md-duration-short, 200ms) ease;
-	}
-
-	:global(.mdui-theme-dark) .clover-path {
-		fill: #d0bcff;
 	}
 
 	.clover-center-icon {
 		position: relative;
 		z-index: 2;
-		color: #ffffff;
+		color: rgb(var(--mdui-color-on-primary));
 		display: flex;
 		align-items: center;
 		justify-content: center;
 	}
 
-	:global(.mdui-theme-dark) .clover-center-icon {
-		color: #381e72;
-	}
-
 	.search-symbol {
-		font-size: 36px;
+		font-size: 32px;
 		transition: transform var(--md-duration-short, 200ms) ease;
 	}
 
@@ -128,20 +120,30 @@
 
 	.clover-badge-pill {
 		position: absolute;
-		bottom: 12px;
-		right: 14px;
-		padding: 3px 8px;
+		bottom: 10px;
+		right: 12px;
+		padding: 2px 7px;
 		border-radius: 9999px;
-		background: rgba(103, 80, 164, 0.16);
-		font-family: var(--font-pixel), monospace;
+		background: rgba(var(--mdui-color-on-secondary-container), 0.12);
 		font-size: 0.68rem;
-		font-weight: 700;
-		color: #49454f;
-		letter-spacing: 0.05em;
+		font-weight: 600;
+		color: rgb(var(--mdui-color-on-secondary-container));
+		letter-spacing: 0.04em;
 	}
 
-	:global(.mdui-theme-dark) .clover-badge-pill {
-		background: rgba(208, 188, 255, 0.18);
-		color: #e6e0e9;
+	@media (max-width: 640px) {
+		.clover-search-wrap {
+			padding: 12px;
+		}
+		.clover-shape-badge {
+			width: 64px;
+			height: 64px;
+		}
+		.search-symbol {
+			font-size: 26px;
+		}
+		.clover-badge-pill {
+			display: none;
+		}
 	}
 </style>
