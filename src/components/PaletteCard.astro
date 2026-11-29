@@ -14,7 +14,7 @@ const SCHEMES = theme.schemes;
 			<span class="palette-active-badge" id="palette-active-name">蓝</span>
 		</div>
 
-		<div class="palette-wheel-grid" role="group" aria-label="Material You 主题调色板">
+		<div class="palette-wheel-grid" role="group" aria-label="主题调色板">
 			{
 				SCHEMES.map((s) => (
 					<button
@@ -26,11 +26,6 @@ const SCHEMES = theme.schemes;
 						aria-label={`切换主题色：${s.name}`}
 						title={s.name}
 					>
-						<span class="seed-split" aria-hidden="true">
-							<span class="seed-half-top"></span>
-							<span class="seed-quarter-bl"></span>
-							<span class="seed-quarter-br"></span>
-						</span>
 						<span class="seed-check-wrap" aria-hidden="true">
 							<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
 								<polyline points="20 6 9 17 4 12" />
@@ -94,8 +89,8 @@ const SCHEMES = theme.schemes;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		gap: 12px;
-		padding: 16px;
+		gap: 8px;
+		padding: 14px;
 		box-sizing: border-box;
 	}
 
@@ -103,7 +98,7 @@ const SCHEMES = theme.schemes;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 8px;
+		gap: 6px;
 	}
 
 	.palette-title-wrap {
@@ -119,54 +114,57 @@ const SCHEMES = theme.schemes;
 	}
 
 	.palette-title {
-		font-size: 0.88rem;
+		font-size: 0.85rem;
 		font-weight: 600;
 		letter-spacing: -0.01em;
 	}
 
 	.palette-active-badge {
-		font-size: 0.74rem;
+		font-size: 0.72rem;
 		font-weight: 600;
-		padding: 2px 9px;
+		padding: 2px 8px;
 		border-radius: 9999px;
 		background: rgb(var(--mdui-color-secondary-container));
 		color: rgb(var(--mdui-color-on-secondary-container));
 		transition: background-color 0.2s ease, color 0.2s ease;
 	}
 
-	/* MDUI / Material You 3-Tone Split Disc Container */
+	/* MDUI Solid Circular Color Swatches (4x2, zero clipping) */
 	.palette-wheel-grid {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 10px;
-		padding: 12px;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 8px;
+		padding: 10px;
 		border-radius: var(--mdui-shape-corner-large, 16px);
 		background: rgb(var(--mdui-color-surface-container-high));
 		flex: 1;
-		align-items: center;
+		align-content: center;
 		justify-items: center;
 		box-sizing: border-box;
 	}
 
 	.m3-seed-disc {
 		position: relative;
-		width: 44px;
-		height: 44px;
+		width: 34px;
+		height: 34px;
 		border-radius: 50%;
-		border: 2px solid transparent;
-		padding: 2px;
-		background: transparent;
+		border: none;
+		padding: 0;
+		background: var(--seed);
+		color: #ffffff;
 		cursor: pointer;
 		outline: none;
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
 		transition: transform var(--md-duration-short, 200ms) var(--md-easing-spring, ease),
-			border-color 0.2s ease;
+			box-shadow 0.2s ease;
 	}
 
 	.m3-seed-disc:hover {
-		transform: scale(1.1);
+		transform: scale(1.12);
+		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 	}
 
 	.m3-seed-disc:active {
@@ -174,62 +172,18 @@ const SCHEMES = theme.schemes;
 	}
 
 	.m3-seed-disc.is-active {
-		border-color: rgb(var(--mdui-color-primary));
-		transform: scale(1.06);
-	}
-
-	/* 3-part Material You tonal wheel */
-	.seed-split {
-		position: relative;
-		width: 100%;
-		height: 100%;
-		border-radius: 50%;
-		overflow: hidden;
-		display: block;
-		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-	}
-
-	.seed-half-top {
-		position: absolute;
-		top: 0;
-		left: 0;
-		right: 0;
-		height: 50%;
-		background: var(--seed);
-	}
-
-	.seed-quarter-bl {
-		position: absolute;
-		bottom: 0;
-		left: 0;
-		width: 50%;
-		height: 50%;
-		background: color-mix(in srgb, var(--seed) 38%, #ffffff);
-	}
-
-	.seed-quarter-br {
-		position: absolute;
-		bottom: 0;
-		right: 0;
-		width: 50%;
-		height: 50%;
-		background: color-mix(in srgb, var(--seed) 70%, #000000);
+		transform: scale(1.08);
+		box-shadow: 0 0 0 2px rgb(var(--mdui-color-surface-container-high)), 0 0 0 4px rgb(var(--mdui-color-primary));
 	}
 
 	.seed-check-wrap {
-		position: absolute;
-		width: 22px;
-		height: 22px;
-		border-radius: 50%;
-		background: rgb(var(--mdui-color-primary));
-		color: rgb(var(--mdui-color-on-primary));
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		opacity: 0;
 		transform: scale(0.5);
-		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 		transition: opacity 0.18s ease, transform 0.22s var(--md-easing-spring, ease);
+		filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
 	}
 
 	.m3-seed-disc.is-active .seed-check-wrap {
@@ -244,12 +198,12 @@ const SCHEMES = theme.schemes;
 		}
 		.palette-wheel-grid {
 			grid-template-columns: repeat(4, 1fr);
-			gap: 8px;
-			padding: 10px;
+			gap: 10px;
+			padding: 12px;
 		}
 		.m3-seed-disc {
-			width: 46px;
-			height: 46px;
+			width: 40px;
+			height: 40px;
 		}
 	}
 </style>

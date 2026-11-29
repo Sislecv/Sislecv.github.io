@@ -38,7 +38,7 @@ body {
 	-moz-osx-font-smoothing: grayscale;
 	text-rendering: optimizeLegibility;
 	position: relative;
-	background: var(--mdui-color-surface);
+	background-color: rgb(var(--mdui-color-surface));
 	color: rgb(var(--mdui-color-on-surface));
 }
 
