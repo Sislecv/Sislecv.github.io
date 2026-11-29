@@ -92,6 +92,7 @@ export const techStack = (techStackData.items ?? [
 export const homeTiles = [
 	"profile",
 	"appearance",
+	"palette",
 	"emoji",
 	"contribution",
 	"search",

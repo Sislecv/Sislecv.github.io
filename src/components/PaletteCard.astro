@@ -1,0 +1,255 @@
+---
+// PaletteCard.astro: Material You / MDUI Dynamic Color Seed Palette Selector
+import { theme } from "../site.config";
+const SCHEMES = theme.schemes;
+---
+
+<mdui-card variant="elevated" class="bento-card palette-card">
+	<div class="card-body palette-body">
+		<div class="palette-header">
+			<div class="palette-title-wrap">
+				<mdui-icon-palette--outlined class="palette-icon"></mdui-icon-palette--outlined>
+				<span class="palette-title">配色</span>
+			</div>
+			<span class="palette-active-badge" id="palette-active-name">蓝</span>
+		</div>
+
+		<div class="palette-wheel-grid" role="group" aria-label="Material You 主题调色板">
+			{
+				SCHEMES.map((s) => (
+					<button
+						type="button"
+						class="m3-seed-disc"
+						style={`--seed: ${s.color}`}
+						data-color={s.color}
+						data-name={s.name}
+						aria-label={`切换主题色：${s.name}`}
+						title={s.name}
+					>
+						<span class="seed-split" aria-hidden="true">
+							<span class="seed-half-top"></span>
+							<span class="seed-quarter-bl"></span>
+							<span class="seed-quarter-br"></span>
+						</span>
+						<span class="seed-check-wrap" aria-hidden="true">
+							<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+								<polyline points="20 6 9 17 4 12" />
+							</svg>
+						</span>
+					</button>
+				))
+			}
+		</div>
+	</div>
+</mdui-card>
+
+<script>
+	import { setColorScheme } from "mdui";
+	import "@mdui/icons/palette--outlined.js";
+	import { theme as themeConfig } from "../site.config";
+
+	const activeLabel = document.getElementById("palette-active-name");
+
+	const syncActiveSeed = (currentColor: string) => {
+		document.querySelectorAll<HTMLElement>(".m3-seed-disc").forEach((disc) => {
+			const match = disc.dataset.color?.toLowerCase() === currentColor.toLowerCase();
+			disc.classList.toggle("is-active", match);
+			disc.setAttribute("aria-pressed", String(match));
+			if (match && activeLabel && disc.dataset.name) {
+				activeLabel.textContent = disc.dataset.name;
+			}
+		});
+	};
+
+	let savedColor = themeConfig.defaultColor;
+	try {
+		savedColor = localStorage.getItem("scheme") || themeConfig.defaultColor;
+	} catch {
+		/* ignore */
+	}
+	syncActiveSeed(savedColor);
+
+	const paletteCard = activeLabel?.closest("mdui-card");
+	paletteCard?.addEventListener("click", (e: Event) => {
+		const disc = (e.target as HTMLElement).closest(".m3-seed-disc") as HTMLElement | null;
+		if (disc?.dataset.color) {
+			try {
+				setColorScheme(disc.dataset.color);
+				localStorage.setItem("scheme", disc.dataset.color);
+				syncActiveSeed(disc.dataset.color);
+			} catch {
+				/* ignore */
+			}
+		}
+	});
+</script>
+
+<style>
+	.palette-card {
+		height: 100%;
+	}
+
+	.palette-body {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 16px;
+		box-sizing: border-box;
+	}
+
+	.palette-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+
+	.palette-title-wrap {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		color: rgb(var(--mdui-color-on-surface));
+	}
+
+	.palette-icon {
+		font-size: 18px;
+		color: rgb(var(--mdui-color-primary));
+	}
+
+	.palette-title {
+		font-size: 0.88rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
+
+	.palette-active-badge {
+		font-size: 0.74rem;
+		font-weight: 600;
+		padding: 2px 9px;
+		border-radius: 9999px;
+		background: rgb(var(--mdui-color-secondary-container));
+		color: rgb(var(--mdui-color-on-secondary-container));
+		transition: background-color 0.2s ease, color 0.2s ease;
+	}
+
+	/* MDUI / Material You 3-Tone Split Disc Container */
+	.palette-wheel-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 10px;
+		padding: 12px;
+		border-radius: var(--mdui-shape-corner-large, 16px);
+		background: rgb(var(--mdui-color-surface-container-high));
+		flex: 1;
+		align-items: center;
+		justify-items: center;
+		box-sizing: border-box;
+	}
+
+	.m3-seed-disc {
+		position: relative;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		border: 2px solid transparent;
+		padding: 2px;
+		background: transparent;
+		cursor: pointer;
+		outline: none;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: transform var(--md-duration-short, 200ms) var(--md-easing-spring, ease),
+			border-color 0.2s ease;
+	}
+
+	.m3-seed-disc:hover {
+		transform: scale(1.1);
+	}
+
+	.m3-seed-disc:active {
+		transform: scale(0.94);
+	}
+
+	.m3-seed-disc.is-active {
+		border-color: rgb(var(--mdui-color-primary));
+		transform: scale(1.06);
+	}
+
+	/* 3-part Material You tonal wheel */
+	.seed-split {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		border-radius: 50%;
+		overflow: hidden;
+		display: block;
+		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+	}
+
+	.seed-half-top {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 50%;
+		background: var(--seed);
+	}
+
+	.seed-quarter-bl {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: 50%;
+		height: 50%;
+		background: color-mix(in srgb, var(--seed) 38%, #ffffff);
+	}
+
+	.seed-quarter-br {
+		position: absolute;
+		bottom: 0;
+		right: 0;
+		width: 50%;
+		height: 50%;
+		background: color-mix(in srgb, var(--seed) 70%, #000000);
+	}
+
+	.seed-check-wrap {
+		position: absolute;
+		width: 22px;
+		height: 22px;
+		border-radius: 50%;
+		background: rgb(var(--mdui-color-primary));
+		color: rgb(var(--mdui-color-on-primary));
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		opacity: 0;
+		transform: scale(0.5);
+		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+		transition: opacity 0.18s ease, transform 0.22s var(--md-easing-spring, ease);
+	}
+
+	.m3-seed-disc.is-active .seed-check-wrap {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	@media (max-width: 640px) {
+		.palette-body {
+			padding: 14px;
+			gap: 10px;
+		}
+		.palette-wheel-grid {
+			grid-template-columns: repeat(4, 1fr);
+			gap: 8px;
+			padding: 10px;
+		}
+		.m3-seed-disc {
+			width: 46px;
+			height: 46px;
+		}
+	}
+</style>
