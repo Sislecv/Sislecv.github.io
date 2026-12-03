@@ -35,32 +35,32 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 	</div>
 	<div class="grid-stack" id="home-grid">
 		{homeTiles.includes("profile") && (
-		<div class="grid-stack-item" gs-id="profile" gs-x="0" gs-y="0" gs-w="4" gs-h="2">
+		<div class="grid-stack-item" gs-id="profile" gs-x="0" gs-y="0" gs-w="4" gs-h="3">
 			<div class="grid-stack-item-content"><ProfileCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("emoji") && (
-		<div class="grid-stack-item" gs-id="emoji" gs-x="4" gs-y="0" gs-w="2" gs-h="2">
+		<div class="grid-stack-item" gs-id="emoji" gs-x="4" gs-y="0" gs-w="2" gs-h="3">
 			<div class="grid-stack-item-content"><EmojiCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("appearance") && (
-		<div class="grid-stack-item" gs-id="appearance" gs-x="6" gs-y="0" gs-w="2" gs-h="2">
+		<div class="grid-stack-item" gs-id="appearance" gs-x="6" gs-y="0" gs-w="2" gs-h="3">
 			<div class="grid-stack-item-content"><AppearanceCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("talks") && (
-		<div class="grid-stack-item" gs-id="talks" gs-x="0" gs-y="2" gs-w="5" gs-h="3">
+		<div class="grid-stack-item" gs-id="talks" gs-x="0" gs-y="3" gs-w="5" gs-h="3">
 			<div class="grid-stack-item-content"><TalksCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("gallery") && (
-		<div class="grid-stack-item" gs-id="gallery" gs-x="5" gs-y="2" gs-w="3" gs-h="3">
+		<div class="grid-stack-item" gs-id="gallery" gs-x="5" gs-y="3" gs-w="3" gs-h="3">
 			<div class="grid-stack-item-content"><GalleryStackCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("archive") && (
-		<div class="grid-stack-item" gs-id="archive" gs-x="0" gs-y="5" gs-w="2" gs-h="2">
+		<div class="grid-stack-item" gs-id="archive" gs-x="0" gs-y="6" gs-w="2" gs-h="2">
 			<div class="grid-stack-item-content">
 				<mdui-card clickable href="/archive/" variant="filled" class="bento-card pixel-chart-widget chart-primary" title={`文章归档 · ${posts.length} 篇`}>
 					<div class="chart-widget-inner">
@@ -81,7 +81,7 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		</div>
 		)}
 		{homeTiles.includes("category") && (
-		<div class="grid-stack-item" gs-id="category" gs-x="2" gs-y="5" gs-w="2" gs-h="2">
+		<div class="grid-stack-item" gs-id="category" gs-x="2" gs-y="6" gs-w="2" gs-h="2">
 			<div class="grid-stack-item-content">
 				<mdui-card clickable href="/archive/" variant="filled" class="bento-card pixel-chart-widget chart-secondary" title={`分类 · ${categories.length} 个`}>
 					<div class="chart-widget-inner">
@@ -101,7 +101,7 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		</div>
 		)}
 		{homeTiles.includes("tags") && (
-		<div class="grid-stack-item" gs-id="tags" gs-x="4" gs-y="5" gs-w="2" gs-h="2">
+		<div class="grid-stack-item" gs-id="tags" gs-x="4" gs-y="6" gs-w="2" gs-h="2">
 			<div class="grid-stack-item-content">
 				<mdui-card clickable href="/tags/" variant="filled" class="bento-card pixel-chart-widget chart-tertiary" title={`标签 · ${uniqueTags.size} 个`}>
 					<div class="chart-widget-inner">
@@ -121,32 +121,32 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		</div>
 		)}
 		{homeTiles.includes("search") && (
-		<div class="grid-stack-item" gs-id="search" gs-x="6" gs-y="5" gs-w="2" gs-h="2">
+		<div class="grid-stack-item" gs-id="search" gs-x="6" gs-y="6" gs-w="2" gs-h="2">
 			<div class="grid-stack-item-content"><SearchCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("palette") && (
-		<div class="grid-stack-item" gs-id="palette" gs-x="0" gs-y="7" gs-w="2" gs-h="2">
+		<div class="grid-stack-item" gs-id="palette" gs-x="0" gs-y="8" gs-w="2" gs-h="2">
 			<div class="grid-stack-item-content"><PaletteCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("techstack") && (
-		<div class="grid-stack-item" gs-id="techstack" gs-x="2" gs-y="7" gs-w="3" gs-h="2">
+		<div class="grid-stack-item" gs-id="techstack" gs-x="2" gs-y="8" gs-w="3" gs-h="2">
 			<div class="grid-stack-item-content"><TechStackCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("contribution") && (
-		<div class="grid-stack-item" gs-id="contribution" gs-x="5" gs-y="7" gs-w="3" gs-h="2">
+		<div class="grid-stack-item" gs-id="contribution" gs-x="5" gs-y="8" gs-w="3" gs-h="2">
 			<div class="grid-stack-item-content"><ContributionCard posts={posts} /></div>
 		</div>
 		)}
 		{homeTiles.includes("github") && (
-		<div class="grid-stack-item" gs-id="github" gs-x="0" gs-y="9" gs-w="5" gs-h="3">
+		<div class="grid-stack-item" gs-id="github" gs-x="0" gs-y="10" gs-w="5" gs-h="3">
 			<div class="grid-stack-item-content"><GitHubProjectsCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("tagcloud") && (
-		<div class="grid-stack-item" gs-id="tagcloud" gs-x="5" gs-y="9" gs-w="3" gs-h="3">
+		<div class="grid-stack-item" gs-id="tagcloud" gs-x="5" gs-y="10" gs-w="3" gs-h="3">
 			<div class="grid-stack-item-content"><TagCloudCard posts={posts} /></div>
 		</div>
 		)}
@@ -454,9 +454,9 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		}
 
 		/* 双列小磁贴编排与视觉秩序 */
-		.grid-stack > .grid-stack-item[gs-id="profile"]      { order: 1; grid-column: span 2; }
-		.grid-stack > .grid-stack-item[gs-id="emoji"]        { order: 2; grid-column: span 1; }
-		.grid-stack > .grid-stack-item[gs-id="appearance"]   { order: 3; grid-column: span 1; }
+		.grid-stack > .grid-stack-item[gs-id="profile"]      { order: 1; grid-column: span 2; min-height: 196px !important; }
+		.grid-stack > .grid-stack-item[gs-id="emoji"]        { order: 2; grid-column: span 1; aspect-ratio: 1 / 1; }
+		.grid-stack > .grid-stack-item[gs-id="appearance"]   { order: 3; grid-column: span 1; aspect-ratio: 1 / 1; }
 		.grid-stack > .grid-stack-item[gs-id="palette"]      { order: 4; grid-column: span 2; }
 		.grid-stack > .grid-stack-item[gs-id="talks"]        { order: 5; grid-column: span 2; }
 		.grid-stack > .grid-stack-item[gs-id="gallery"]      { order: 6; grid-column: span 2; min-height: 184px !important; }
@@ -491,24 +491,24 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 	import "gridstack/dist/gridstack.min.css";
 	import { customCards, homeTiles } from "../site.config";
 
-	const KEY = "homeGridLayout_v13";
+	const KEY = "homeGridLayout_v14";
 
-	// 桌面端 8 列紧凑均衡 Bento 网格 (4+2+2 / 5+3 / 2+2+2+2 / 2+3+3 / 5+3)
+	// 桌面端 8 列紧凑均衡 Bento 网格 (4+2+2 [h:3 正方形对齐] / 5+3 / 2+2+2+2 / 2+3+3 / 5+3)
 	const DEFAULT_LAYOUT = [
-		{ id: "profile", x: 0, y: 0, w: 4, h: 2 },
-		{ id: "emoji", x: 4, y: 0, w: 2, h: 2 },
-		{ id: "appearance", x: 6, y: 0, w: 2, h: 2 },
-		{ id: "talks", x: 0, y: 2, w: 5, h: 3 },
-		{ id: "gallery", x: 5, y: 2, w: 3, h: 3 },
-		{ id: "archive", x: 0, y: 5, w: 2, h: 2 },
-		{ id: "category", x: 2, y: 5, w: 2, h: 2 },
-		{ id: "tags", x: 4, y: 5, w: 2, h: 2 },
-		{ id: "search", x: 6, y: 5, w: 2, h: 2 },
-		{ id: "palette", x: 0, y: 7, w: 2, h: 2 },
-		{ id: "techstack", x: 2, y: 7, w: 3, h: 2 },
-		{ id: "contribution", x: 5, y: 7, w: 3, h: 2 },
-		{ id: "github", x: 0, y: 9, w: 5, h: 3 },
-		{ id: "tagcloud", x: 5, y: 9, w: 3, h: 3 },
+		{ id: "profile", x: 0, y: 0, w: 4, h: 3 },
+		{ id: "emoji", x: 4, y: 0, w: 2, h: 3 },
+		{ id: "appearance", x: 6, y: 0, w: 2, h: 3 },
+		{ id: "talks", x: 0, y: 3, w: 5, h: 3 },
+		{ id: "gallery", x: 5, y: 3, w: 3, h: 3 },
+		{ id: "archive", x: 0, y: 6, w: 2, h: 2 },
+		{ id: "category", x: 2, y: 6, w: 2, h: 2 },
+		{ id: "tags", x: 4, y: 6, w: 2, h: 2 },
+		{ id: "search", x: 6, y: 6, w: 2, h: 2 },
+		{ id: "palette", x: 0, y: 8, w: 2, h: 2 },
+		{ id: "techstack", x: 2, y: 8, w: 3, h: 2 },
+		{ id: "contribution", x: 5, y: 8, w: 3, h: 2 },
+		{ id: "github", x: 0, y: 10, w: 5, h: 3 },
+		{ id: "tagcloud", x: 5, y: 10, w: 3, h: 3 },
 		...customCards.map((c) => ({ id: c.id, x: c.x, y: c.y, w: c.w, h: c.h })),
 	].filter((t) => (homeTiles as readonly string[]).includes(t.id) || customCards.some((c) => c.id === t.id));
 
