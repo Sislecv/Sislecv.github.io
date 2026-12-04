@@ -21,7 +21,7 @@ const categories = [...getCategories(posts).entries()];
 const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 ---
 
-<Layout showFooterNav={false} showAnimatedBg={false}>
+<Layout showFooterNav={false}>
 	<div class="grid-toolbar">
 		<mdui-button id="layout-reset" variant="text" size="small" title="恢复官方默认布局">
 			<mdui-icon-restart-alt--outlined slot="icon" style="font-size: 18px"></mdui-icon-restart-alt--outlined>
