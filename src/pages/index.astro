@@ -23,15 +23,13 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 
 <Layout showFooterNav={false}>
 	<div class="grid-toolbar">
-		<mdui-button id="layout-reset" variant="text" size="small" title="恢复官方默认布局">
-			<mdui-icon-restart-alt--outlined slot="icon" style="font-size: 18px"></mdui-icon-restart-alt--outlined>
-			重置布局
-		</mdui-button>
-		<mdui-button id="layout-lock" variant="tonal" size="small">
-			<mdui-icon-lock-open--outlined slot="icon" id="lock-open-icon" style="display: none; font-size: 18px"></mdui-icon-lock-open--outlined>
-			<mdui-icon-lock--outlined slot="icon" id="lock-icon" style="font-size: 18px"></mdui-icon-lock--outlined>
-			<span id="lock-label">锁定布局</span>
-		</mdui-button>
+		<mdui-icon-button id="layout-reset" title="重置布局" aria-label="重置布局">
+			<mdui-icon-restart-alt--outlined></mdui-icon-restart-alt--outlined>
+		</mdui-icon-button>
+		<mdui-icon-button id="layout-lock" title="锁定布局" aria-label="锁定布局">
+			<mdui-icon-lock-open--outlined id="lock-open-icon" style="display: none"></mdui-icon-lock-open--outlined>
+			<mdui-icon-lock--outlined id="lock-icon"></mdui-icon-lock--outlined>
+		</mdui-icon-button>
 	</div>
 	<div class="grid-stack" id="home-grid">
 		{homeTiles.includes("profile") && (
@@ -73,7 +71,6 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 						</div>
 						<div class="chart-meta-label">
 							<mdui-icon-history--outlined class="chart-meta-icon"></mdui-icon-history--outlined>
-							<span>文章</span>
 						</div>
 					</div>
 				</mdui-card>
@@ -93,7 +90,6 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 						</div>
 						<div class="chart-meta-label">
 							<mdui-icon-folder--outlined class="chart-meta-icon"></mdui-icon-folder--outlined>
-							<span>分类</span>
 						</div>
 					</div>
 				</mdui-card>
@@ -113,7 +109,6 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 						</div>
 						<div class="chart-meta-label">
 							<mdui-icon-tag--outlined class="chart-meta-icon"></mdui-icon-tag--outlined>
-							<span>标签</span>
 						</div>
 					</div>
 				</mdui-card>
@@ -163,10 +158,12 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		posts.length > 0 && (
 			<section class="home-posts-section" aria-label="最新文章">
 				<div class="section-heading">
-					<h2 class="section-title">最新文章</h2>
-					<a href="/archive/" class="section-more">
-						全部 {posts.length} 篇
-						<mdui-icon-chevron-right--outlined style="font-size: 16px"></mdui-icon-chevron-right--outlined>
+					<span class="section-title-icon" title="文章" aria-label="文章">
+						<mdui-icon-article--outlined></mdui-icon-article--outlined>
+					</span>
+					<a href="/archive/" class="section-more" title={`全部 ${posts.length} 篇`} aria-label={`查看全部 ${posts.length} 篇文章`}>
+						<span>{posts.length}</span>
+						<mdui-icon-arrow-forward--outlined style="font-size: 16px"></mdui-icon-arrow-forward--outlined>
 					</a>
 				</div>
 				<div class="masonry">
@@ -247,7 +244,7 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 	}
 
 	.chart-meta-icon {
-		font-size: 16px;
+		font-size: 20px;
 	}
 
 	/* Posts section header */
@@ -264,12 +261,16 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		padding: 0 4px;
 	}
 
-	.section-title {
-		margin: 0;
-		font-size: 1.08rem;
-		font-weight: 700;
-		letter-spacing: -0.01em;
+	.section-title-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		background: rgb(var(--mdui-color-surface-container-high));
 		color: rgb(var(--mdui-color-on-surface));
+		font-size: 18px;
 	}
 
 	.section-more {

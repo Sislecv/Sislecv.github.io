@@ -8,14 +8,15 @@ const { pathname } = Astro.url;
 	{
 		NAV_LINKS.map((link) =>
 			link.icon === "search" ? (
-				<button type="button" class="nav-link" id="footer-search-trigger">
+				<button type="button" class="nav-link" id="footer-search-trigger" title={link.label} aria-label={link.label}>
 					<mdui-icon-search--outlined></mdui-icon-search--outlined>
-					<span>{link.label}</span>
 				</button>
 			) : (
 				<a
 					href={link.href}
 					class="nav-link"
+					title={link.label}
+					aria-label={link.label}
 					aria-current={pathname === link.href || pathname.startsWith(link.href + "/") ? "page" : undefined}
 				>
 					{
@@ -33,7 +34,6 @@ const { pathname } = Astro.url;
 					{
 						link.icon === "person" && <mdui-icon-person--outlined></mdui-icon-person--outlined>
 					}
-					<span>{link.label}</span>
 				</a>
 			),
 		)

@@ -7,11 +7,8 @@ const SCHEMES = theme.schemes;
 <mdui-card variant="elevated" class="bento-card palette-card">
 	<div class="card-body palette-body">
 		<div class="palette-header">
-			<div class="palette-title-wrap">
-				<mdui-icon-palette--outlined class="palette-icon"></mdui-icon-palette--outlined>
-				<span class="palette-title">配色</span>
-			</div>
-			<span class="palette-active-badge" id="palette-active-name">蓝</span>
+			<mdui-icon-palette--outlined class="palette-icon" aria-hidden="true"></mdui-icon-palette--outlined>
+			<span class="palette-active-dot" id="palette-active-dot" aria-hidden="true"></span>
 		</div>
 
 		<div class="palette-wheel-grid" role="group" aria-label="主题调色板">
@@ -43,15 +40,16 @@ const SCHEMES = theme.schemes;
 	import "@mdui/icons/palette--outlined.js";
 	import { theme as themeConfig } from "../site.config";
 
-	const activeLabel = document.getElementById("palette-active-name");
+	const activeDot = document.getElementById("palette-active-dot");
 
 	const syncActiveSeed = (currentColor: string) => {
 		document.querySelectorAll<HTMLElement>(".m3-seed-disc").forEach((disc) => {
 			const match = disc.dataset.color?.toLowerCase() === currentColor.toLowerCase();
 			disc.classList.toggle("is-active", match);
 			disc.setAttribute("aria-pressed", String(match));
-			if (match && activeLabel && disc.dataset.name) {
-				activeLabel.textContent = disc.dataset.name;
+			if (match && activeDot && disc.dataset.color) {
+				activeDot.style.background = disc.dataset.color;
+				activeDot.title = disc.dataset.name || "";
 			}
 		});
 	};
@@ -64,7 +62,7 @@ const SCHEMES = theme.schemes;
 	}
 	syncActiveSeed(savedColor);
 
-	const paletteCard = activeLabel?.closest("mdui-card");
+	const paletteCard = activeDot?.closest("mdui-card");
 	paletteCard?.addEventListener("click", (e: Event) => {
 		const disc = (e.target as HTMLElement).closest(".m3-seed-disc") as HTMLElement | null;
 		if (disc?.dataset.color) {
@@ -101,32 +99,18 @@ const SCHEMES = theme.schemes;
 		gap: 6px;
 	}
 
-	.palette-title-wrap {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		color: rgb(var(--mdui-color-on-surface));
-	}
-
 	.palette-icon {
 		font-size: 18px;
 		color: rgb(var(--mdui-color-primary));
 	}
 
-	.palette-title {
-		font-size: 0.85rem;
-		font-weight: 600;
-		letter-spacing: -0.01em;
-	}
-
-	.palette-active-badge {
-		font-size: 0.72rem;
-		font-weight: 600;
-		padding: 2px 8px;
-		border-radius: 9999px;
-		background: rgb(var(--mdui-color-secondary-container));
-		color: rgb(var(--mdui-color-on-secondary-container));
-		transition: background-color 0.2s ease, color 0.2s ease;
+	.palette-active-dot {
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: rgb(var(--mdui-color-primary));
+		box-shadow: 0 0 0 2px rgb(var(--mdui-color-surface-container-high));
+		transition: background-color 0.2s ease;
 	}
 
 	/* MDUI Solid Circular Color Swatches (4x2, zero clipping) */

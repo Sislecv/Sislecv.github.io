@@ -20,11 +20,11 @@ if (latestTalk) {
 
 <mdui-card clickable href="/talks/" variant="filled" class="bento-card pixel-media-talks-card">
 	<div class="media-card-inner">
-		<!-- Top header: Badge + pulse dot -->
+		<!-- Top header: Icon Badge + pulse dot -->
 		<div class="media-card-header">
-			<span class="media-pill-tag">
+			<span class="media-pill-tag" title="碎语">
 				<mdui-icon-mode-comment--outlined class="tag-icon"></mdui-icon-mode-comment--outlined>
-				Talks · 碎语
+				<span>{talks.length}</span>
 			</span>
 			<span class="media-now-playing-dot" title="最新记录"></span>
 		</div>
@@ -46,7 +46,7 @@ if (latestTalk) {
 			</svg>
 			<div class="progress-timestamps">
 				<span>0:45</span>
-				<span>共 {talks.length} 条</span>
+				<span>{talks.length}</span>
 			</div>
 		</div>
 
@@ -70,7 +70,9 @@ if (latestTalk) {
 				</svg>
 			</div>
 
-			<span class="media-open-label">查看全部 →</span>
+			<span class="media-open-label" title="查看全部" aria-label="查看全部">
+				<mdui-icon-arrow-forward--outlined style="font-size: 18px"></mdui-icon-arrow-forward--outlined>
+			</span>
 		</div>
 	</div>
 </mdui-card>
