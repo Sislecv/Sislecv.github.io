@@ -4,6 +4,8 @@
   "url": "https://whoami.nx.kg",
   "author": "∀lex1s",
   "avatar": "/images/1782407132055.jpeg",
+  "faviconLight": "/favicon/favicon-light-192.png",
+  "faviconDark": "/favicon/favicon-dark-192.png",
   "defaultColor": "#0b57d0",
   "lang": "zh-CN"
 }

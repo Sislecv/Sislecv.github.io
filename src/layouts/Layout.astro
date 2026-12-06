@@ -37,18 +37,15 @@ const canonical = new URL(Astro.url.pathname, SITE.url);
 		<meta name="generator" content={Astro.generator} />
 		<link
 			rel="icon"
-			type="image/png"
-			sizes="192x192"
-			href="/favicon/favicon-light-192.png"
+			href={SITE.faviconLight}
 			media="(prefers-color-scheme: light)"
 		/>
 		<link
 			rel="icon"
-			type="image/png"
-			sizes="192x192"
-			href="/favicon/favicon-dark-192.png"
+			href={SITE.faviconDark}
 			media="(prefers-color-scheme: dark)"
 		/>
+		<link rel="icon" href={SITE.faviconLight} />
 		<!-- Google Fonts: Silkscreen (Pixel), Plus Jakarta Sans (Editorial Grotesk) -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

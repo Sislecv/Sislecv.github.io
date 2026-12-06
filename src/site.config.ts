@@ -33,6 +33,12 @@ export const site = {
 	author: siteData.author ?? "ø",
 	// 头像路径（放 public/ 下的文件，或外链）
 	avatar: resolveMediaUrl(siteData.avatar) || "/images/1782407132055.jpeg",
+	// 网站图标（支持浅色/深色独立配置，深色留空则复用浅色图标）
+	faviconLight: resolveMediaUrl(siteData.faviconLight) || "/favicon/favicon-light-192.png",
+	faviconDark:
+		resolveMediaUrl(siteData.faviconDark) ||
+		resolveMediaUrl(siteData.faviconLight) ||
+		"/favicon/favicon-dark-192.png",
 } as const;
 
 // 导航栏菜单（页面底部导航卡）

@@ -93,6 +93,8 @@ collections:
           - { label: 部署地址, name: url, widget: string }
           - { label: 作者名, name: author, widget: string }
           - { label: 头像 (支持本地上传与外链), name: avatar, widget: image, choose_url: true, required: false }
+          - { label: 网站图标 / 浅色模式 (支持本地上传与外链), name: faviconLight, widget: image, choose_url: true, default: "/favicon/favicon-light-192.png", required: false }
+          - { label: 网站图标 / 深色模式 (可选，留空则复用浅色图标), name: faviconDark, widget: image, choose_url: true, default: "/favicon/favicon-dark-192.png", required: false }
           - { label: 默认主题色, name: defaultColor, widget: string, default: "#0b57d0" }
 
       - name: status
