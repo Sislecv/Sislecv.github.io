@@ -120,11 +120,15 @@ const SCHEMES = theme.schemes;
 		gap: 8px;
 		padding: 10px;
 		border-radius: var(--mdui-shape-corner-large, 16px);
-		background: rgb(var(--mdui-color-surface-container-high));
+		background: rgba(var(--mdui-color-surface-container-lowest), 0.72);
 		flex: 1;
 		align-content: center;
 		justify-items: center;
 		box-sizing: border-box;
+	}
+
+	:global(.mdui-theme-dark) .palette-wheel-grid {
+		background: rgb(var(--mdui-color-surface-container-high));
 	}
 
 	.m3-seed-disc {

@@ -211,7 +211,11 @@ mdui-card,
 }
 
 mdui-card[variant="elevated"] {
-	background-color: rgba(var(--mdui-color-surface-container-low), 0.66) !important;
+	background-color: color-mix(
+		in srgb,
+		rgba(var(--mdui-color-surface-container-highest), 0.80) 72%,
+		rgba(var(--mdui-color-secondary-container), 0.80) 28%
+	) !important;
 }
 
 .mdui-theme-dark mdui-card[variant="elevated"] {

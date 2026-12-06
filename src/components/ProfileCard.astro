@@ -188,11 +188,15 @@ const siteHost = (() => {
 		width: 34px;
 		height: 34px;
 		border-radius: 50%;
-		background: rgb(var(--mdui-color-surface-container-high));
+		background: rgba(var(--mdui-color-surface-container-lowest), 0.74);
 		color: rgb(var(--mdui-color-on-surface-variant));
 		text-decoration: none;
 		flex-shrink: 0;
 		transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+	}
+
+	:global(.mdui-theme-dark) .profile-about-pill {
+		background: rgb(var(--mdui-color-surface-container-high));
 	}
 
 	.profile-about-pill:hover {
