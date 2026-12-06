@@ -7,13 +7,9 @@ const query = Astro.url.searchParams.get("q") ?? "";
 <Layout title="搜索" description="全文搜索">
 	<div class="bento">
 		<div class="col-12">
-			<mdui-card variant="elevated">
-				<div class="card-body">
-					<h1 class="card-title" style="font-size: 1.5rem; margin-bottom: 16px">
-						<mdui-icon-search--outlined></mdui-icon-search--outlined>
-						搜索文章
-					</h1>
-					<mdui-text-field id="search-input" class="search-box" label="输入关键词" clearable autofocus value={query}>
+			<mdui-card variant="elevated" class="bento-card">
+				<div class="card-body" style="padding: 24px">
+					<mdui-text-field id="search-input" class="search-box" placeholder="Search..." clearable autofocus value={query}>
 						<mdui-icon-search--outlined slot="icon"></mdui-icon-search--outlined>
 					</mdui-text-field>
 					<div id="search-status" style="margin-top: 12px; font-size: 0.85rem; color: rgb(var(--mdui-color-on-surface-variant))"></div>
@@ -54,11 +50,13 @@ const query = Astro.url.searchParams.get("q") ?? "";
 				const card = document.createElement("a");
 				card.href = item.url;
 				card.className = "search-result-card";
+				const title = item.meta?.title || item.title || "Untitled";
+				const excerpt = item.excerpt || item.plain_excerpt || "";
 				card.innerHTML = `
 					<mdui-card variant="filled" clickable style="width:100%">
 						<div class="card-body" style="padding: 16px 20px">
-							<h3>${item.title}</h3>
-							<p>${item.excerpt}</p>
+							<h3>${title}</h3>
+							<p>${excerpt}</p>
 						</div>
 					</mdui-card>`;
 				resultsEl.appendChild(card);

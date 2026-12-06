@@ -7,15 +7,10 @@ const PHOTOS = await getAllGalleryImages();
 <Layout title="图集" description="图片集">
 	<div class="bento">
 		<div class="col-12">
-			<mdui-card clickable variant="filled" class="bento-card">
-				<div class="card-body" style="flex-direction: row; align-items: center; gap: 12px">
-					<mdui-icon-collections--outlined style="font-size: 28px; color: rgb(var(--mdui-color-primary))"></mdui-icon-collections--outlined>
-					<div>
-						<div style="font-weight: 700; font-size: 1.1rem">图集</div>
-						<div style="font-size: 0.8rem; color: rgb(var(--mdui-color-on-surface-variant))">
-							{PHOTOS.length} 张图片 · 点击放大
-						</div>
-					</div>
+			<mdui-card variant="elevated" class="bento-card">
+				<div class="card-body" style="flex-direction: row; align-items: center; justify-content: space-between; gap: 12px">
+					<mdui-icon-collections--outlined style="font-size: 26px; color: rgb(var(--mdui-color-primary))" title="图集" aria-label="图集"></mdui-icon-collections--outlined>
+					<span style="font-size: 0.82rem; font-weight: 600; padding: 3px 10px; border-radius: 9999px; background: rgb(var(--mdui-color-secondary-container)); color: rgb(var(--mdui-color-on-secondary-container))">{PHOTOS.length}</span>
 				</div>
 			</mdui-card>
 		</div>

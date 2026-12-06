@@ -19,9 +19,9 @@ const rendered = await Promise.all(talks.map((talk) => render(talk)));
 						<mdui-card variant={i === 0 ? "elevated" : "filled"} class="bento-card">
 							<div class="card-body talk-body">
 								<div class="talk-meta">
-									<i class="talk-calendar"></i>
+									<mdui-icon-event--outlined style="font-size: 16px"></mdui-icon-event--outlined>
 									<span>{formatTalkDate(talks[i].data.published)}</span>
-									{i === 0 && <mdui-chip size="small" style="margin-left: auto">最新</mdui-chip>}
+									{i === 0 && <mdui-icon-auto-awesome--outlined style="font-size: 16px; margin-left: auto; color: rgb(var(--mdui-color-primary))" title="最新"></mdui-icon-auto-awesome--outlined>}
 								</div>
 								<div class="talk-text"><Content /></div>
 							</div>
@@ -32,12 +32,9 @@ const rendered = await Promise.all(talks.map((talk) => render(talk)));
 		}
 		{
 			talks.length === 0 && (
-				<mdui-card variant="filled">
+				<mdui-card variant="elevated" class="bento-card">
 					<div class="card-body" style="align-items: center; text-align: center; padding: 48px 20px">
-						<div style="font-weight: 600">还没有说说</div>
-						<div style="font-size: 0.85rem; color: var(--mdui-color-on-surface-variant); margin-top: 4px">
-							去 <a href="/admin/" style="color: var(--mdui-color-primary)">后台</a> 发一条吧
-						</div>
+						<mdui-icon-mode-comment--outlined style="font-size: 32px; opacity: 0.5"></mdui-icon-mode-comment--outlined>
 					</div>
 				</mdui-card>
 			)

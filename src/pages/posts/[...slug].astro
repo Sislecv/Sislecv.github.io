@@ -77,15 +77,12 @@ const coverImage = resolveMediaUrl(post.data.image);
 			<div style="display: flex; gap: 16px; margin-top: 16px">
 				{
 					prev ? (
-						<mdui-card clickable href={getPostUrl(getPostSlug(prev))} variant="filled" class="post-nav-card prev-card" style="flex: 1">
-							<div class="card-body" style="padding: 16px 20px">
-								<div class="nav-direction" style="font-size: 0.8rem; color: rgb(var(--mdui-color-on-surface-variant)); display: flex; align-items: center; gap: 4px">
-									<mdui-icon-chevron-left--outlined class="nav-arrow"></mdui-icon-chevron-left--outlined>
-									上一篇
-								</div>
-								<div style="font-weight: 600; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">
+						<mdui-card clickable href={getPostUrl(getPostSlug(prev))} variant="filled" class="post-nav-card prev-card" style="flex: 1" title={prev.data.title}>
+							<div class="card-body" style="padding: 16px 20px; display: flex; flex-direction: row; align-items: center; gap: 8px">
+								<mdui-icon-chevron-left--outlined class="nav-arrow"></mdui-icon-chevron-left--outlined>
+								<span style="font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">
 									{prev.data.title}
-								</div>
+								</span>
 							</div>
 						</mdui-card>
 					) : (
@@ -94,15 +91,12 @@ const coverImage = resolveMediaUrl(post.data.image);
 				}
 				{
 					next ? (
-						<mdui-card clickable href={getPostUrl(getPostSlug(next))} variant="filled" class="post-nav-card next-card" style="flex: 1">
-							<div class="card-body" style="padding: 16px 20px; text-align: right">
-								<div class="nav-direction" style="font-size: 0.8rem; color: rgb(var(--mdui-color-on-surface-variant)); display: flex; align-items: center; justify-content: flex-end; gap: 4px">
-									下一篇
-									<mdui-icon-chevron-right--outlined class="nav-arrow"></mdui-icon-chevron-right--outlined>
-								</div>
-								<div style="font-weight: 600; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">
+						<mdui-card clickable href={getPostUrl(getPostSlug(next))} variant="filled" class="post-nav-card next-card" style="flex: 1" title={next.data.title}>
+							<div class="card-body" style="padding: 16px 20px; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 8px">
+								<span style="font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">
 									{next.data.title}
-								</div>
+								</span>
+								<mdui-icon-chevron-right--outlined class="nav-arrow"></mdui-icon-chevron-right--outlined>
 							</div>
 						</mdui-card>
 					) : (
