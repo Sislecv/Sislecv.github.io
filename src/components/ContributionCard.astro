@@ -33,7 +33,7 @@ for (let w = WEEKS - 1; w >= 0; w--) {
 
 const levelColor = (count: number) =>
 	count === 0
-		? "rgb(var(--mdui-color-surface-container-highest))"
+		? "rgba(var(--mdui-color-on-surface), 0.08)"
 		: count >= 3
 			? "#1a7f37"
 			: count === 2
@@ -41,7 +41,7 @@ const levelColor = (count: number) =>
 				: "#9be9a8";
 ---
 
-<mdui-card clickable href="/archive/" variant="elevated" class="bento-card">
+<mdui-card clickable href="/archive/" variant="elevated" class="bento-card contrib-card">
 	<div class="card-body contrib-body">
 		<div class="contrib-grid">
 			{
@@ -61,4 +61,7 @@ const levelColor = (count: number) =>
 </mdui-card>
 
 <style>
+	.contrib-card {
+		height: 100%;
+	}
 </style>
