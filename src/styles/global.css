@@ -188,15 +188,15 @@ a {
 	inset: 0;
 	z-index: 9999;
 	pointer-events: none;
-	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.6' intercept='-0.8'/%3E%3CfeFuncG type='linear' slope='2.6' intercept='-0.8'/%3E%3CfeFuncB type='linear' slope='2.6' intercept='-0.8'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3.4' intercept='-1.2'/%3E%3CfeFuncG type='linear' slope='3.4' intercept='-1.2'/%3E%3CfeFuncB type='linear' slope='3.4' intercept='-1.2'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 	background-repeat: repeat;
-	background-size: 140px 140px;
-	opacity: 0.055;
+	background-size: 160px 160px;
+	opacity: 0.13;
 	mix-blend-mode: normal;
 }
 
 .mdui-theme-dark .site-frosted-grain {
-	opacity: 0.075;
+	opacity: 0.16;
 	mix-blend-mode: normal;
 }
 
@@ -204,18 +204,18 @@ a {
 mdui-card,
 .bento-card,
 .masonry-card {
-	backdrop-filter: blur(24px) saturate(180%);
-	-webkit-backdrop-filter: blur(24px) saturate(180%);
+	backdrop-filter: blur(28px) saturate(185%);
+	-webkit-backdrop-filter: blur(28px) saturate(185%);
 	border: none !important;
 	outline: none !important;
 }
 
 mdui-card[variant="elevated"] {
-	background-color: rgba(var(--mdui-color-surface-container-low), 0.78) !important;
+	background-color: rgba(var(--mdui-color-surface-container-low), 0.66) !important;
 }
 
 .mdui-theme-dark mdui-card[variant="elevated"] {
-	background-color: rgba(var(--mdui-color-surface-container-low), 0.76) !important;
+	background-color: rgba(var(--mdui-color-surface-container-low), 0.64) !important;
 }
 
 /* Tactile press feedback */
