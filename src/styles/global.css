@@ -182,22 +182,22 @@ a {
 	pointer-events: none;
 }
 
-/* Global fine frosted grain overlay across cards & surfaces */
+/* Global fine frosted grain overlay across cards, buttons, and background */
 .site-frosted-grain {
 	position: fixed;
 	inset: 0;
-	z-index: 90;
+	z-index: 9999;
 	pointer-events: none;
-	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.6' intercept='-0.8'/%3E%3CfeFuncG type='linear' slope='2.6' intercept='-0.8'/%3E%3CfeFuncB type='linear' slope='2.6' intercept='-0.8'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 	background-repeat: repeat;
-	background-size: 180px 180px;
-	opacity: 0.12;
-	mix-blend-mode: soft-light;
+	background-size: 140px 140px;
+	opacity: 0.055;
+	mix-blend-mode: normal;
 }
 
 .mdui-theme-dark .site-frosted-grain {
-	opacity: 0.16;
-	mix-blend-mode: overlay;
+	opacity: 0.075;
+	mix-blend-mode: normal;
 }
 
 /* Frosted glass effect */
@@ -208,6 +208,14 @@ mdui-card,
 	-webkit-backdrop-filter: blur(24px) saturate(180%);
 	border: none !important;
 	outline: none !important;
+}
+
+mdui-card[variant="elevated"] {
+	background-color: rgba(var(--mdui-color-surface-container-low), 0.78) !important;
+}
+
+.mdui-theme-dark mdui-card[variant="elevated"] {
+	background-color: rgba(var(--mdui-color-surface-container-low), 0.76) !important;
 }
 
 /* Tactile press feedback */
