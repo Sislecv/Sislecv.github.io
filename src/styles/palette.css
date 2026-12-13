@@ -81,12 +81,12 @@
 	--mdui-color-on-tertiary-container: 60, 36, 47;
 	--mdui-color-surface-tint-color: 106, 84, 148;
 
-	--card-a: 231, 216, 250;
-	--card-b: 250, 217, 236;
-	--card-c: 216, 226, 250;
-	--card-d: 246, 230, 198;
-	--card-e: 214, 240, 220;
-	--card-f: 250, 216, 203;
+	--card-a: 227, 207, 252;
+	--card-b: 251, 201, 228;
+	--card-c: 203, 217, 252;
+	--card-d: 249, 225, 174;
+	--card-e: 195, 239, 204;
+	--card-f: 251, 199, 180;
 
 	/* dark contrast card (light mode) / bright accent card (dark mode) */
 	--card-ink: 38, 31, 54;
@@ -109,12 +109,12 @@
 	--mdui-color-on-tertiary-container: 248, 222, 232;
 	--mdui-color-surface-tint-color: 210, 190, 240;
 
-	--card-a: 52, 42, 70;
-	--card-b: 58, 40, 58;
-	--card-c: 40, 48, 74;
-	--card-d: 56, 48, 34;
-	--card-e: 42, 56, 44;
-	--card-f: 60, 44, 38;
+	--card-a: 58, 42, 88;
+	--card-b: 74, 38, 66;
+	--card-c: 38, 52, 90;
+	--card-d: 70, 54, 26;
+	--card-e: 38, 66, 46;
+	--card-f: 78, 48, 36;
 
 	--card-ink: 96, 74, 138;
 	--on-card-ink: 245, 240, 252;
@@ -139,12 +139,12 @@
 	--mdui-color-on-tertiary-container: 32, 47, 49;
 	--mdui-color-surface-tint-color: 58, 79, 110;
 
-	--card-a: 211, 227, 248;
-	--card-b: 207, 238, 238;
-	--card-c: 224, 220, 248;
-	--card-d: 244, 233, 204;
-	--card-e: 203, 224, 240;
-	--card-f: 246, 218, 208;
+	--card-a: 198, 219, 250;
+	--card-b: 192, 239, 239;
+	--card-c: 216, 210, 250;
+	--card-d: 245, 228, 184;
+	--card-e: 190, 220, 242;
+	--card-f: 247, 205, 190;
 
 	--card-ink: 26, 36, 54;
 	--on-card-ink: 232, 239, 249;
@@ -166,12 +166,12 @@
 	--mdui-color-on-tertiary-container: 220, 233, 234;
 	--mdui-color-surface-tint-color: 178, 196, 222;
 
-	--card-a: 36, 50, 72;
-	--card-b: 36, 56, 56;
-	--card-c: 44, 46, 72;
-	--card-d: 54, 49, 36;
-	--card-e: 36, 45, 58;
-	--card-f: 58, 44, 40;
+	--card-a: 34, 54, 88;
+	--card-b: 28, 68, 68;
+	--card-c: 50, 44, 90;
+	--card-d: 70, 58, 26;
+	--card-e: 32, 50, 76;
+	--card-f: 76, 44, 34;
 
 	--card-ink: 70, 96, 136;
 	--on-card-ink: 236, 242, 250;
@@ -196,12 +196,12 @@
 	--mdui-color-on-tertiary-container: 48, 39, 27;
 	--mdui-color-surface-tint-color: 150, 86, 48;
 
-	--card-a: 250, 224, 196;
-	--card-b: 249, 235, 199;
-	--card-c: 249, 213, 204;
-	--card-d: 234, 227, 193;
-	--card-e: 250, 213, 177;
-	--card-f: 240, 227, 209;
+	--card-a: 251, 211, 172;
+	--card-b: 250, 230, 174;
+	--card-c: 250, 195, 180;
+	--card-d: 230, 222, 168;
+	--card-e: 251, 200, 148;
+	--card-f: 242, 220, 192;
 
 	--card-ink: 44, 32, 23;
 	--on-card-ink: 247, 236, 225;
@@ -223,12 +223,12 @@
 	--mdui-color-on-tertiary-container: 240, 229, 214;
 	--mdui-color-surface-tint-color: 232, 190, 158;
 
-	--card-a: 62, 45, 30;
-	--card-b: 54, 49, 36;
-	--card-c: 58, 42, 38;
-	--card-d: 47, 44, 33;
-	--card-e: 62, 42, 29;
-	--card-f: 52, 46, 38;
+	--card-a: 82, 50, 22;
+	--card-b: 72, 60, 22;
+	--card-c: 82, 44, 34;
+	--card-d: 58, 52, 24;
+	--card-e: 84, 44, 18;
+	--card-f: 64, 50, 32;
 
 	--card-ink: 140, 86, 50;
 	--on-card-ink: 250, 238, 226;
@@ -253,12 +253,12 @@
 	--mdui-color-on-tertiary-container: 48, 40, 44;
 	--mdui-color-surface-tint-color: 154, 72, 104;
 
-	--card-a: 250, 213, 229;
-	--card-b: 245, 216, 240;
-	--card-c: 250, 229, 203;
-	--card-d: 220, 220, 248;
-	--card-e: 248, 208, 205;
-	--card-f: 246, 226, 207;
+	--card-a: 251, 195, 218;
+	--card-b: 245, 196, 236;
+	--card-c: 251, 220, 168;
+	--card-d: 201, 201, 250;
+	--card-e: 250, 185, 180;
+	--card-f: 247, 217, 184;
 
 	--card-ink: 46, 30, 40;
 	--on-card-ink: 250, 232, 240;
@@ -280,12 +280,12 @@
 	--mdui-color-on-tertiary-container: 240, 229, 235;
 	--mdui-color-surface-tint-color: 240, 184, 205;
 
-	--card-a: 62, 42, 52;
-	--card-b: 56, 44, 58;
-	--card-c: 58, 48, 36;
-	--card-d: 48, 42, 68;
-	--card-e: 56, 41, 44;
-	--card-f: 52, 46, 36;
+	--card-a: 84, 36, 58;
+	--card-b: 72, 40, 74;
+	--card-c: 78, 56, 24;
+	--card-d: 42, 44, 94;
+	--card-e: 80, 36, 40;
+	--card-f: 68, 50, 28;
 
 	--card-ink: 136, 64, 92;
 	--on-card-ink: 250, 236, 242;

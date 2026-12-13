@@ -254,6 +254,45 @@ button.nav-link:active,
 	opacity: 0.92;
 }
 
+/* ===== Sticker-style bento cards ===== */
+/* Irregular, slightly organic corners + soft shadows + a few tilted tiles */
+#home-grid > .grid-stack-item[data-tint] > .grid-stack-item-content > mdui-card {
+	box-shadow:
+		0 10px 26px rgba(var(--mdui-color-shadow), 0.08),
+		0 2px 6px rgba(var(--mdui-color-shadow), 0.04);
+}
+.mdui-theme-dark #home-grid > .grid-stack-item[data-tint] > .grid-stack-item-content > mdui-card {
+	box-shadow:
+		0 12px 30px rgba(var(--mdui-color-shadow), 0.35),
+		0 2px 8px rgba(var(--mdui-color-shadow), 0.2);
+}
+
+#home-grid > .grid-stack-item[gs-id="profile"] mdui-card { border-radius: 40px 30px 44px 28px / 34px 42px 30px 40px !important; }
+#home-grid > .grid-stack-item[gs-id="emoji"] mdui-card { border-radius: 36px 24px 40px 28px / 28px 38px 24px 34px !important; }
+#home-grid > .grid-stack-item[gs-id="appearance"] mdui-card { border-radius: 26px 38px 24px 42px / 38px 26px 40px 24px !important; }
+#home-grid > .grid-stack-item[gs-id="talks"] mdui-card { border-radius: 30px 42px 32px 26px / 36px 30px 40px 28px !important; }
+#home-grid > .grid-stack-item[gs-id="gallery"] mdui-card { border-radius: 38px 28px 42px 26px / 30px 40px 28px 36px !important; }
+#home-grid > .grid-stack-item[gs-id="archive"] mdui-card { border-radius: 42px 26px 34px 30px / 32px 38px 26px 40px !important; }
+#home-grid > .grid-stack-item[gs-id="category"] mdui-card { border-radius: 26px 40px 30px 38px / 40px 26px 36px 30px !important; }
+#home-grid > .grid-stack-item[gs-id="tags"] mdui-card { border-radius: 38px 26px 42px 30px / 30px 40px 26px 36px !important; }
+#home-grid > .grid-stack-item[gs-id="search"] mdui-card { border-radius: 24px 40px 28px 38px / 38px 24px 40px 28px !important; }
+#home-grid > .grid-stack-item[gs-id="palette"] mdui-card { border-radius: 36px 30px 40px 24px / 30px 38px 26px 36px !important; }
+#home-grid > .grid-stack-item[gs-id="techstack"] mdui-card { border-radius: 42px 30px 30px 42px / 32px 36px 32px 36px !important; }
+#home-grid > .grid-stack-item[gs-id="contribution"] mdui-card { border-radius: 34px 40px 26px 36px / 38px 30px 40px 26px !important; }
+#home-grid > .grid-stack-item[gs-id="github"] mdui-card { border-radius: 38px 30px 36px 40px / 30px 38px 32px 34px !important; }
+#home-grid > .grid-stack-item[gs-id="tagcloud"] mdui-card { border-radius: 30px 40px 36px 26px / 36px 26px 40px 32px !important; }
+
+/* gentle sticker tilt on a few small tiles */
+#home-grid > .grid-stack-item[gs-id="emoji"] > .grid-stack-item-content { transform: rotate(-1.2deg); }
+#home-grid > .grid-stack-item[gs-id="appearance"] > .grid-stack-item-content { transform: rotate(0.9deg); }
+#home-grid > .grid-stack-item[gs-id="tags"] > .grid-stack-item-content { transform: rotate(1deg); }
+#home-grid > .grid-stack-item[gs-id="category"] > .grid-stack-item-content { transform: rotate(-0.8deg); }
+#home-grid > .grid-stack-item[gs-id="palette"] > .grid-stack-item-content { transform: rotate(0.7deg); }
+
+@media (max-width: 640px) {
+	#home-grid > .grid-stack-item > .grid-stack-item-content { transform: none; }
+}
+
 /* Card hover: rise (state layer handled natively by mdui) */
 .bento-card[clickable]:hover,
 mdui-card[clickable].bento-card:hover,
@@ -575,7 +614,7 @@ button.nav-link {
 }
 
 .grid-stack-item-content {
-	overflow: hidden;
+	overflow: visible;
 }
 
 .grid-stack-item-content > * {
