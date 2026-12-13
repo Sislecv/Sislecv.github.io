@@ -68,25 +68,29 @@
 :root[data-palette="purple"] {
 	--mdui-color-primary: 106, 84, 148;
 	--mdui-color-on-primary: 255, 255, 255;
-	--mdui-color-primary-container: 232, 222, 246;
-	--mdui-color-on-primary-container: 46, 35, 68;
+	--mdui-color-primary-container: 227, 213, 248;
+	--mdui-color-on-primary-container: 44, 33, 66;
 	--mdui-color-inverse-primary: 205, 188, 235;
 	--mdui-color-secondary: 111, 99, 124;
 	--mdui-color-on-secondary: 255, 255, 255;
-	--mdui-color-secondary-container: 237, 230, 241;
-	--mdui-color-on-secondary-container: 44, 39, 48;
+	--mdui-color-secondary-container: 240, 229, 240;
+	--mdui-color-on-secondary-container: 43, 37, 47;
 	--mdui-color-tertiary: 145, 105, 124;
 	--mdui-color-on-tertiary: 255, 255, 255;
-	--mdui-color-tertiary-container: 248, 222, 232;
-	--mdui-color-on-tertiary-container: 62, 38, 49;
+	--mdui-color-tertiary-container: 250, 217, 230;
+	--mdui-color-on-tertiary-container: 60, 36, 47;
 	--mdui-color-surface-tint-color: 106, 84, 148;
 
-	--card-a: 231, 221, 246;
-	--card-b: 247, 222, 240;
-	--card-c: 223, 228, 248;
-	--card-d: 242, 232, 216;
-	--card-e: 222, 237, 220;
-	--card-f: 248, 223, 216;
+	--card-a: 231, 216, 250;
+	--card-b: 250, 217, 236;
+	--card-c: 216, 226, 250;
+	--card-d: 246, 230, 198;
+	--card-e: 214, 240, 220;
+	--card-f: 250, 216, 203;
+
+	/* dark contrast card (light mode) / bright accent card (dark mode) */
+	--card-ink: 38, 31, 54;
+	--on-card-ink: 238, 232, 248;
 }
 
 :root[data-palette="purple"].mdui-theme-dark {
@@ -105,12 +109,15 @@
 	--mdui-color-on-tertiary-container: 248, 222, 232;
 	--mdui-color-surface-tint-color: 210, 190, 240;
 
-	--card-a: 48, 40, 62;
-	--card-b: 52, 38, 53;
-	--card-c: 40, 45, 66;
-	--card-d: 48, 44, 36;
-	--card-e: 40, 49, 40;
-	--card-f: 54, 42, 37;
+	--card-a: 52, 42, 70;
+	--card-b: 58, 40, 58;
+	--card-c: 40, 48, 74;
+	--card-d: 56, 48, 34;
+	--card-e: 42, 56, 44;
+	--card-f: 60, 44, 38;
+
+	--card-ink: 96, 74, 138;
+	--on-card-ink: 245, 240, 252;
 }
 
 /* ============================================================
@@ -119,25 +126,28 @@
 :root[data-palette="deepblue"] {
 	--mdui-color-primary: 58, 79, 110;
 	--mdui-color-on-primary: 255, 255, 255;
-	--mdui-color-primary-container: 219, 228, 242;
-	--mdui-color-on-primary-container: 34, 48, 70;
+	--mdui-color-primary-container: 212, 226, 245;
+	--mdui-color-on-primary-container: 32, 46, 68;
 	--mdui-color-inverse-primary: 178, 196, 222;
 	--mdui-color-secondary: 96, 109, 126;
 	--mdui-color-on-secondary: 255, 255, 255;
-	--mdui-color-secondary-container: 229, 233, 239;
-	--mdui-color-on-secondary-container: 41, 48, 57;
+	--mdui-color-secondary-container: 223, 228, 236;
+	--mdui-color-on-secondary-container: 39, 46, 55;
 	--mdui-color-tertiary: 96, 122, 128;
 	--mdui-color-on-tertiary: 255, 255, 255;
-	--mdui-color-tertiary-container: 220, 233, 234;
-	--mdui-color-on-tertiary-container: 34, 49, 51;
+	--mdui-color-tertiary-container: 213, 231, 233;
+	--mdui-color-on-tertiary-container: 32, 47, 49;
 	--mdui-color-surface-tint-color: 58, 79, 110;
 
-	--card-a: 217, 229, 244;
-	--card-b: 220, 237, 238;
-	--card-c: 227, 224, 244;
-	--card-d: 240, 233, 216;
-	--card-e: 211, 224, 236;
-	--card-f: 240, 221, 213;
+	--card-a: 211, 227, 248;
+	--card-b: 207, 238, 238;
+	--card-c: 224, 220, 248;
+	--card-d: 244, 233, 204;
+	--card-e: 203, 224, 240;
+	--card-f: 246, 218, 208;
+
+	--card-ink: 26, 36, 54;
+	--on-card-ink: 232, 239, 249;
 }
 
 :root[data-palette="deepblue"].mdui-theme-dark {
@@ -156,12 +166,15 @@
 	--mdui-color-on-tertiary-container: 220, 233, 234;
 	--mdui-color-surface-tint-color: 178, 196, 222;
 
-	--card-a: 34, 45, 62;
-	--card-b: 35, 49, 49;
-	--card-c: 40, 43, 62;
-	--card-d: 47, 44, 36;
-	--card-e: 34, 41, 50;
-	--card-f: 50, 41, 38;
+	--card-a: 36, 50, 72;
+	--card-b: 36, 56, 56;
+	--card-c: 44, 46, 72;
+	--card-d: 54, 49, 36;
+	--card-e: 36, 45, 58;
+	--card-f: 58, 44, 40;
+
+	--card-ink: 70, 96, 136;
+	--on-card-ink: 236, 242, 250;
 }
 
 /* ============================================================
@@ -170,25 +183,28 @@
 :root[data-palette="orange"] {
 	--mdui-color-primary: 150, 86, 48;
 	--mdui-color-on-primary: 255, 255, 255;
-	--mdui-color-primary-container: 246, 226, 210;
-	--mdui-color-on-primary-container: 58, 34, 18;
+	--mdui-color-primary-container: 245, 222, 202;
+	--mdui-color-on-primary-container: 56, 32, 16;
 	--mdui-color-inverse-primary: 232, 190, 158;
 	--mdui-color-secondary: 110, 96, 85;
 	--mdui-color-on-secondary: 255, 255, 255;
-	--mdui-color-secondary-container: 238, 230, 222;
-	--mdui-color-on-secondary-container: 45, 39, 34;
+	--mdui-color-secondary-container: 236, 226, 215;
+	--mdui-color-on-secondary-container: 43, 37, 32;
 	--mdui-color-tertiary: 124, 104, 82;
 	--mdui-color-on-tertiary: 255, 255, 255;
-	--mdui-color-tertiary-container: 240, 229, 214;
-	--mdui-color-on-tertiary-container: 50, 41, 29;
+	--mdui-color-tertiary-container: 239, 225, 206;
+	--mdui-color-on-tertiary-container: 48, 39, 27;
 	--mdui-color-surface-tint-color: 150, 86, 48;
 
-	--card-a: 246, 223, 198;
-	--card-b: 244, 232, 203;
-	--card-c: 243, 217, 211;
-	--card-d: 234, 227, 199;
-	--card-e: 247, 216, 184;
-	--card-f: 240, 228, 214;
+	--card-a: 250, 224, 196;
+	--card-b: 249, 235, 199;
+	--card-c: 249, 213, 204;
+	--card-d: 234, 227, 193;
+	--card-e: 250, 213, 177;
+	--card-f: 240, 227, 209;
+
+	--card-ink: 44, 32, 23;
+	--on-card-ink: 247, 236, 225;
 }
 
 :root[data-palette="orange"].mdui-theme-dark {
@@ -207,12 +223,15 @@
 	--mdui-color-on-tertiary-container: 240, 229, 214;
 	--mdui-color-surface-tint-color: 232, 190, 158;
 
-	--card-a: 54, 41, 30;
-	--card-b: 48, 44, 35;
-	--card-c: 51, 39, 36;
-	--card-d: 43, 41, 33;
-	--card-e: 54, 39, 29;
-	--card-f: 47, 42, 36;
+	--card-a: 62, 45, 30;
+	--card-b: 54, 49, 36;
+	--card-c: 58, 42, 38;
+	--card-d: 47, 44, 33;
+	--card-e: 62, 42, 29;
+	--card-f: 52, 46, 38;
+
+	--card-ink: 140, 86, 50;
+	--on-card-ink: 250, 238, 226;
 }
 
 /* ============================================================
@@ -221,25 +240,28 @@
 :root[data-palette="pink"] {
 	--mdui-color-primary: 154, 72, 104;
 	--mdui-color-on-primary: 255, 255, 255;
-	--mdui-color-primary-container: 248, 222, 232;
-	--mdui-color-on-primary-container: 60, 30, 43;
+	--mdui-color-primary-container: 249, 214, 228;
+	--mdui-color-on-primary-container: 58, 28, 41;
 	--mdui-color-inverse-primary: 238, 186, 206;
 	--mdui-color-secondary: 115, 94, 102;
 	--mdui-color-on-secondary: 255, 255, 255;
-	--mdui-color-secondary-container: 240, 228, 232;
-	--mdui-color-on-secondary-container: 45, 38, 41;
+	--mdui-color-secondary-container: 239, 224, 229;
+	--mdui-color-on-secondary-container: 43, 36, 39;
 	--mdui-color-tertiary: 128, 106, 120;
 	--mdui-color-on-tertiary: 255, 255, 255;
-	--mdui-color-tertiary-container: 240, 229, 235;
-	--mdui-color-on-tertiary-container: 50, 42, 46;
+	--mdui-color-tertiary-container: 238, 225, 233;
+	--mdui-color-on-tertiary-container: 48, 40, 44;
 	--mdui-color-surface-tint-color: 154, 72, 104;
 
-	--card-a: 246, 215, 229;
-	--card-b: 241, 220, 238;
-	--card-c: 247, 229, 210;
-	--card-d: 223, 223, 246;
-	--card-e: 242, 213, 210;
-	--card-f: 240, 227, 211;
+	--card-a: 250, 213, 229;
+	--card-b: 245, 216, 240;
+	--card-c: 250, 229, 203;
+	--card-d: 220, 220, 248;
+	--card-e: 248, 208, 205;
+	--card-f: 246, 226, 207;
+
+	--card-ink: 46, 30, 40;
+	--on-card-ink: 250, 232, 240;
 }
 
 :root[data-palette="pink"].mdui-theme-dark {
@@ -258,10 +280,13 @@
 	--mdui-color-on-tertiary-container: 240, 229, 235;
 	--mdui-color-surface-tint-color: 240, 184, 205;
 
-	--card-a: 54, 38, 47;
-	--card-b: 49, 40, 51;
-	--card-c: 51, 43, 35;
-	--card-d: 45, 40, 58;
-	--card-e: 49, 38, 40;
-	--card-f: 47, 42, 35;
+	--card-a: 62, 42, 52;
+	--card-b: 56, 44, 58;
+	--card-c: 58, 48, 36;
+	--card-d: 48, 42, 68;
+	--card-e: 56, 41, 44;
+	--card-f: 52, 46, 36;
+
+	--card-ink: 136, 64, 92;
+	--on-card-ink: 250, 236, 242;
 }

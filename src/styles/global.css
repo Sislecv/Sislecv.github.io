@@ -241,6 +241,19 @@ button.nav-link:active,
 #home-grid > .grid-stack-item[data-tint="f"] mdui-card { background: rgb(var(--card-f)) !important; }
 #home-grid > .grid-stack-item[data-tint] mdui-card { color: rgb(var(--mdui-color-on-surface)) !important; }
 
+/* One deliberate dark contrast tile (bright accent tile in dark mode) */
+#home-grid > .grid-stack-item[data-tint="ink"] mdui-card {
+	background: rgb(var(--card-ink)) !important;
+	color: rgb(var(--on-card-ink)) !important;
+}
+#home-grid > .grid-stack-item[data-tint="ink"] .tech-badge-inner {
+	background: rgba(var(--on-card-ink), 0.12) !important;
+}
+#home-grid > .grid-stack-item[data-tint="ink"] .tech-icon-img {
+	filter: brightness(0) invert(1);
+	opacity: 0.92;
+}
+
 /* Card hover: rise (state layer handled natively by mdui) */
 .bento-card[clickable]:hover,
 mdui-card[clickable].bento-card:hover,
