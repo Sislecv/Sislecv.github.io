@@ -1,50 +1,37 @@
 ---
-// PaletteDock.astro: floating palette button + pop-over swatch frame
-// (label-free, inspired by the floating menu in the reference).
+// PaletteDock.astro: fixed mdui-card with label-free palette swatches,
+// modelled on the floating toolbar card in the reference (bottom-left).
 import { theme } from "../site.config";
 const PALETTES = theme.palettes;
 ---
 
-<div class="palette-dock" id="palette-dock">
-	<mdui-card id="palette-panel" class="palette-panel" variant="elevated">
-		<div class="palette-swatches" role="radiogroup" aria-label="配色方案">
-			{
-				PALETTES.map((p) => (
-					<button
-						type="button"
-						class="palette-swatch"
-						data-palette-id={p.id}
-						role="radio"
-						aria-checked="false"
-						aria-label={p.name}
-						title={p.name}
-						style={`--swatch: ${p.swatch}`}
-					>
-						<span class="swatch-fill" aria-hidden="true"></span>
-					</button>
-				))
-			}
-		</div>
-	</mdui-card>
-
-	<div class="palette-fab-wrap">
-		<mdui-fab id="palette-toggle" aria-label="切换配色" aria-expanded="false" title="切换配色">
-			<mdui-icon-palette--outlined slot="icon"></mdui-icon-palette--outlined>
-		</mdui-fab>
-		<span class="palette-current" id="palette-current" aria-hidden="true"></span>
+<mdui-card class="palette-dock" variant="elevated">
+	<div class="palette-swatches" role="radiogroup" aria-label="配色方案">
+		{
+			PALETTES.map((p) => (
+				<button
+					type="button"
+					class="palette-swatch"
+					data-palette-id={p.id}
+					role="radio"
+					aria-checked="false"
+					aria-label={p.name}
+					title={p.name}
+					style={`--swatch: ${p.swatch}`}
+				>
+					<span class="swatch-fill" aria-hidden="true"></span>
+				</button>
+			))
+		}
 	</div>
-</div>
+</mdui-card>
 
 <script>
 	import { theme as themeConfig } from "../site.config";
-	import "@mdui/icons/palette--outlined.js";
 
 	const KEY = "palette";
 	const root = document.documentElement;
-	const dock = document.getElementById("palette-dock");
-	const fab = document.getElementById("palette-toggle");
 	const swatches = Array.from(document.querySelectorAll<HTMLElement>(".palette-swatch"));
-	const currentDot = document.getElementById("palette-current");
 	const ids = themeConfig.palettes.map((p) => p.id) as string[];
 
 	const sync = () => {
@@ -53,8 +40,6 @@ const PALETTES = theme.palettes;
 			swatch.classList.toggle("is-active", swatch.dataset.paletteId === current);
 			swatch.setAttribute("aria-checked", String(swatch.dataset.paletteId === current));
 		});
-		const mood = themeConfig.palettes.find((p) => p.id === current);
-		if (currentDot && mood) currentDot.style.background = mood.swatch;
 	};
 
 	const apply = (id: string) => {
@@ -68,30 +53,11 @@ const PALETTES = theme.palettes;
 		sync();
 	};
 
-	const setOpen = (open: boolean) => {
-		dock?.classList.toggle("is-open", open);
-		fab?.setAttribute("aria-expanded", String(open));
-	};
-
-	fab?.addEventListener("click", (event) => {
-		event.stopPropagation();
-		setOpen(!dock?.classList.contains("is-open"));
-	});
-
 	swatches.forEach((swatch) => {
 		swatch.addEventListener("click", () => {
 			const id = swatch.dataset.paletteId;
 			if (id) apply(id);
 		});
-	});
-
-	document.addEventListener("click", (event) => {
-		if (!dock?.classList.contains("is-open")) return;
-		if (!dock.contains(event.target as Node)) setOpen(false);
-	});
-
-	document.addEventListener("keydown", (event) => {
-		if (event.key === "Escape") setOpen(false);
 	});
 
 	sync();
@@ -103,37 +69,15 @@ const PALETTES = theme.palettes;
 		left: 24px;
 		bottom: 24px;
 		z-index: 55;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 12px;
-	}
-
-	.palette-panel {
-		padding: 8px;
-		border-radius: var(--mdui-shape-corner-extra-large, 28px) !important;
+		padding: 7px;
+		border-radius: var(--mdui-shape-corner-full, 999px) !important;
 		background: rgb(var(--mdui-color-surface-container-lowest)) !important;
-		backdrop-filter: blur(20px);
-		-webkit-backdrop-filter: blur(20px);
-		border: 1px solid rgba(var(--mdui-color-outline-variant), 0.6) !important;
-		box-shadow: 0 10px 28px rgba(var(--mdui-color-shadow), 0.16);
-		transform-origin: bottom left;
-		transform: translateY(8px) scale(0.92);
-		opacity: 0;
-		pointer-events: none;
-		transition:
-			opacity var(--md-duration-short, 150ms) var(--md-easing-standard, ease),
-			transform var(--md-duration-medium, 250ms) var(--md-easing-emphasized-decelerate, ease);
+		border: 1px solid rgba(var(--mdui-color-outline-variant), 0.55) !important;
+		display: flex;
 	}
 
-	:global(.mdui-theme-dark) .palette-panel {
+	:global(.mdui-theme-dark) .palette-dock {
 		background: rgb(var(--mdui-color-surface-container-high)) !important;
-	}
-
-	.palette-dock.is-open .palette-panel {
-		opacity: 1;
-		transform: none;
-		pointer-events: auto;
 	}
 
 	.palette-swatches {
@@ -143,21 +87,23 @@ const PALETTES = theme.palettes;
 	}
 
 	.palette-swatch {
-		width: 40px;
-		height: 40px;
-		padding: 5px;
+		width: 36px;
+		height: 36px;
+		padding: 6px;
 		border: none;
 		background: none;
-		border-radius: 50%;
+		border-radius: 999px;
 		cursor: pointer;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		transition: background-color var(--md-duration-short, 150ms) ease;
+		transition:
+			background-color var(--md-duration-short, 150ms) ease,
+			width var(--md-duration-medium, 250ms) var(--md-easing-emphasized-decelerate, ease);
 	}
 
-	.palette-swatch:hover {
-		background: rgba(var(--mdui-color-on-surface), 0.06);
+	.palette-swatch:hover .swatch-fill {
+		transform: scale(1.1);
 	}
 
 	.swatch-fill {
@@ -169,35 +115,14 @@ const PALETTES = theme.palettes;
 		transition: transform var(--md-duration-short, 200ms) var(--md-easing-spring, ease);
 	}
 
-	.palette-swatch:hover .swatch-fill {
-		transform: scale(1.08);
-	}
-
+	/* active mood: dark pill like the highlighted tool in the reference */
 	.palette-swatch.is-active {
-		background: rgba(var(--mdui-color-primary), 0.12);
-		box-shadow: inset 0 0 0 2px rgb(var(--mdui-color-primary));
+		width: 46px;
+		background: rgb(var(--mdui-color-inverse-surface));
 	}
 
 	.palette-swatch.is-active .swatch-fill {
-		transform: scale(0.86);
-	}
-
-	.palette-fab-wrap {
-		position: relative;
-	}
-
-	.palette-current {
-		position: absolute;
-		right: 3px;
-		bottom: 3px;
-		width: 14px;
-		height: 14px;
-		border-radius: 50%;
-		background: rgb(var(--mdui-color-primary));
-		border: 2px solid rgb(var(--mdui-color-surface));
-		box-sizing: border-box;
-		pointer-events: none;
-		transition: background-color 0.2s ease;
+		box-shadow: 0 0 0 2px rgba(var(--mdui-color-inverse-on-surface), 0.35);
 	}
 
 	@media (max-width: 640px) {
@@ -206,8 +131,11 @@ const PALETTES = theme.palettes;
 			bottom: 16px;
 		}
 		.palette-swatch {
-			width: 38px;
-			height: 38px;
+			width: 34px;
+			height: 34px;
+		}
+		.palette-swatch.is-active {
+			width: 42px;
 		}
 	}
 </style>
