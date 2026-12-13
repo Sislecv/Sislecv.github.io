@@ -282,17 +282,6 @@ button.nav-link:active,
 #home-grid > .grid-stack-item[gs-id="github"] mdui-card { border-radius: 38px 30px 36px 40px / 30px 38px 32px 34px !important; }
 #home-grid > .grid-stack-item[gs-id="tagcloud"] mdui-card { border-radius: 30px 40px 36px 26px / 36px 26px 40px 32px !important; }
 
-/* gentle sticker tilt on a few small tiles */
-#home-grid > .grid-stack-item[gs-id="emoji"] > .grid-stack-item-content { transform: rotate(-1.2deg); }
-#home-grid > .grid-stack-item[gs-id="appearance"] > .grid-stack-item-content { transform: rotate(0.9deg); }
-#home-grid > .grid-stack-item[gs-id="tags"] > .grid-stack-item-content { transform: rotate(1deg); }
-#home-grid > .grid-stack-item[gs-id="category"] > .grid-stack-item-content { transform: rotate(-0.8deg); }
-#home-grid > .grid-stack-item[gs-id="palette"] > .grid-stack-item-content { transform: rotate(0.7deg); }
-
-@media (max-width: 640px) {
-	#home-grid > .grid-stack-item > .grid-stack-item-content { transform: none; }
-}
-
 /* Card hover: rise (state layer handled natively by mdui) */
 .bento-card[clickable]:hover,
 mdui-card[clickable].bento-card:hover,
