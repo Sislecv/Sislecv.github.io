@@ -1,7 +1,8 @@
 ---
-// PaletteCard.astro: Material You / MDUI Dynamic Color Seed Palette Selector
+// PaletteCard.astro: switcher for the hand-designed MD3 palettes
+// (fixed token sets in src/styles/palette.css, selected via data-palette)
 import { theme } from "../site.config";
-const SCHEMES = theme.schemes;
+const PALETTES = theme.palettes;
 ---
 
 <mdui-card variant="elevated" class="bento-card palette-card">
@@ -11,23 +12,24 @@ const SCHEMES = theme.schemes;
 			<span class="palette-active-dot" id="palette-active-dot" aria-hidden="true"></span>
 		</div>
 
-		<div class="palette-wheel-grid" role="group" aria-label="主题调色板">
+		<div class="palette-grid" role="radiogroup" aria-label="配色方案">
 			{
-				SCHEMES.map((s) => (
+				PALETTES.map((p) => (
 					<button
 						type="button"
-						class="m3-seed-disc"
-						style={`--seed: ${s.color}`}
-						data-color={s.color}
-						data-name={s.name}
-						aria-label={`切换主题色：${s.name}`}
-						title={s.name}
+						class="palette-option"
+						data-palette-id={p.id}
+						role="radio"
+						aria-checked="false"
+						aria-label={`切换配色：${p.name}`}
+						title={p.name}
 					>
-						<span class="seed-check-wrap" aria-hidden="true">
-							<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+						<span class="palette-disc" style={`--swatch: ${p.swatch}`} aria-hidden="true">
+							<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
 								<polyline points="20 6 9 17 4 12" />
 							</svg>
 						</span>
+						<span class="palette-name">{p.name}</span>
 					</button>
 				))
 			}
@@ -36,44 +38,47 @@ const SCHEMES = theme.schemes;
 </mdui-card>
 
 <script>
-	import { setColorScheme } from "mdui";
-	import "@mdui/icons/palette--outlined.js";
 	import { theme as themeConfig } from "../site.config";
 
+	const KEY = "palette";
+	const root = document.documentElement;
+	const options = document.querySelectorAll<HTMLElement>(".palette-option");
 	const activeDot = document.getElementById("palette-active-dot");
+	const validIds = themeConfig.palettes.map((p) => p.id) as string[];
 
-	const syncActiveSeed = (currentColor: string) => {
-		document.querySelectorAll<HTMLElement>(".m3-seed-disc").forEach((disc) => {
-			const match = disc.dataset.color?.toLowerCase() === currentColor.toLowerCase();
-			disc.classList.toggle("is-active", match);
-			disc.setAttribute("aria-pressed", String(match));
-			if (match && activeDot && disc.dataset.color) {
-				activeDot.style.background = disc.dataset.color;
-				activeDot.title = disc.dataset.name || "";
+	const apply = (id: string) => {
+		root.setAttribute("data-palette", id);
+		options.forEach((option) => {
+			const match = option.dataset.paletteId === id;
+			option.classList.toggle("is-active", match);
+			option.setAttribute("aria-checked", String(match));
+			if (match && activeDot) {
+				const disc = option.querySelector<HTMLElement>(".palette-disc");
+				const swatch = disc?.style.getPropertyValue("--swatch").trim();
+				if (swatch) activeDot.style.background = swatch;
 			}
 		});
+		try {
+			localStorage.setItem(KEY, id);
+		} catch {
+			/* ignore */
+		}
 	};
 
-	let savedColor = themeConfig.defaultColor;
+	let initial = themeConfig.defaultPalette as string;
 	try {
-		savedColor = localStorage.getItem("scheme") || themeConfig.defaultColor;
+		const saved = localStorage.getItem(KEY);
+		if (saved && validIds.includes(saved)) initial = saved;
 	} catch {
 		/* ignore */
 	}
-	syncActiveSeed(savedColor);
+	apply(initial);
 
-	const paletteCard = activeDot?.closest("mdui-card");
-	paletteCard?.addEventListener("click", (e: Event) => {
-		const disc = (e.target as HTMLElement).closest(".m3-seed-disc") as HTMLElement | null;
-		if (disc?.dataset.color) {
-			try {
-				setColorScheme(disc.dataset.color);
-				localStorage.setItem("scheme", disc.dataset.color);
-				syncActiveSeed(disc.dataset.color);
-			} catch {
-				/* ignore */
-			}
-		}
+	options.forEach((option) => {
+		option.addEventListener("click", () => {
+			const id = option.dataset.paletteId;
+			if (id && validIds.includes(id)) apply(id);
+		});
 	});
 </script>
 
@@ -113,70 +118,95 @@ const SCHEMES = theme.schemes;
 		transition: background-color 0.2s ease;
 	}
 
-	/* MDUI Solid Circular Color Swatches (4x2, zero clipping) */
-	.palette-wheel-grid {
+	.palette-grid {
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: 8px;
-		padding: 10px;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 6px;
+		padding: 10px 6px;
 		border-radius: var(--mdui-shape-corner-large, 16px);
 		background: rgba(var(--mdui-color-surface-container-lowest), 0.72);
 		flex: 1;
 		align-content: center;
-		justify-items: center;
 		box-sizing: border-box;
 	}
 
-	:global(.mdui-theme-dark) .palette-wheel-grid {
+	:global(.mdui-theme-dark) .palette-grid {
 		background: rgb(var(--mdui-color-surface-container-high));
 	}
 
-	.m3-seed-disc {
+	.palette-option {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+		padding: 6px 2px;
+		border: none;
+		background: none;
+		cursor: pointer;
+		font-family: inherit;
+		color: rgb(var(--mdui-color-on-surface-variant));
+		border-radius: 12px;
+	}
+
+	.palette-disc {
 		position: relative;
 		width: 34px;
 		height: 34px;
 		border-radius: 50%;
-		border: none;
-		padding: 0;
-		background: var(--seed);
+		background: var(--swatch);
 		color: #ffffff;
-		cursor: pointer;
-		outline: none;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
-		transition: transform var(--md-duration-short, 200ms) var(--md-easing-spring, ease),
-			box-shadow 0.2s ease;
+		box-shadow:
+			0 0 0 2px rgb(var(--mdui-color-surface-container-lowest)),
+			0 2px 6px rgba(0, 0, 0, 0.14);
+		transition: transform var(--md-duration-short, 200ms) var(--md-easing-spring, ease);
 	}
 
-	.m3-seed-disc:hover {
-		transform: scale(1.12);
-		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+	:global(.mdui-theme-dark) .palette-disc {
+		box-shadow:
+			0 0 0 2px rgb(var(--mdui-color-surface-container-high)),
+			0 2px 6px rgba(0, 0, 0, 0.35);
 	}
 
-	.m3-seed-disc:active {
-		transform: scale(0.94);
-	}
-
-	.m3-seed-disc.is-active {
-		transform: scale(1.08);
-		box-shadow: 0 0 0 2px rgb(var(--mdui-color-surface-container-high)), 0 0 0 4px rgb(var(--mdui-color-primary));
-	}
-
-	.seed-check-wrap {
-		display: flex;
-		align-items: center;
-		justify-content: center;
+	.palette-disc svg {
 		opacity: 0;
 		transform: scale(0.5);
 		transition: opacity 0.18s ease, transform 0.22s var(--md-easing-spring, ease);
-		filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
 	}
 
-	.m3-seed-disc.is-active .seed-check-wrap {
+	.palette-option:hover .palette-disc {
+		transform: scale(1.08);
+	}
+
+	.palette-option.is-active .palette-disc {
+		box-shadow:
+			0 0 0 2px rgb(var(--mdui-color-surface-container-lowest)),
+			0 0 0 4px rgb(var(--mdui-color-primary));
+	}
+
+	:global(.mdui-theme-dark) .palette-option.is-active .palette-disc {
+		box-shadow:
+			0 0 0 2px rgb(var(--mdui-color-surface-container-high)),
+			0 0 0 4px rgb(var(--mdui-color-primary));
+	}
+
+	.palette-option.is-active .palette-disc svg {
 		opacity: 1;
 		transform: scale(1);
+	}
+
+	.palette-name {
+		font-size: 0.68rem;
+		font-weight: 500;
+		letter-spacing: 0.02em;
+		color: rgb(var(--mdui-color-on-surface-variant));
+	}
+
+	.palette-option.is-active .palette-name {
+		color: rgb(var(--mdui-color-on-surface));
+		font-weight: 600;
 	}
 
 	@media (max-width: 640px) {
@@ -184,12 +214,11 @@ const SCHEMES = theme.schemes;
 			padding: 14px;
 			gap: 10px;
 		}
-		.palette-wheel-grid {
-			grid-template-columns: repeat(4, 1fr);
+		.palette-grid {
 			gap: 10px;
 			padding: 12px;
 		}
-		.m3-seed-disc {
+		.palette-disc {
 			width: 40px;
 			height: 40px;
 		}

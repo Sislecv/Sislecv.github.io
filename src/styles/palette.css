@@ -1,0 +1,254 @@
+/* ============================================================
+ * Hand-tuned MD3 palettes (no dynamic color generation)
+ * Three designed schemes: mist / sand / moss, light + dark.
+ * Token format follows mdui: comma-separated RGB triplets.
+ * ============================================================ */
+
+/* ---------- 雾蓝 mist (default): warm neutral + slate blue ---------- */
+:root[data-palette="mist"] {
+	--mdui-color-primary: 74, 90, 122;
+	--mdui-color-on-primary: 255, 255, 255;
+	--mdui-color-primary-container: 220, 226, 240;
+	--mdui-color-on-primary-container: 46, 58, 82;
+	--mdui-color-inverse-primary: 184, 196, 222;
+	--mdui-color-secondary: 95, 108, 128;
+	--mdui-color-on-secondary: 255, 255, 255;
+	--mdui-color-secondary-container: 226, 229, 236;
+	--mdui-color-on-secondary-container: 43, 49, 59;
+	--mdui-color-tertiary: 138, 102, 86;
+	--mdui-color-on-tertiary: 255, 255, 255;
+	--mdui-color-tertiary-container: 242, 225, 216;
+	--mdui-color-on-tertiary-container: 60, 42, 34;
+	--mdui-color-surface: 250, 249, 246;
+	--mdui-color-surface-dim: 224, 220, 213;
+	--mdui-color-surface-bright: 250, 249, 246;
+	--mdui-color-surface-container-lowest: 255, 255, 255;
+	--mdui-color-surface-container-low: 244, 242, 237;
+	--mdui-color-surface-container: 240, 238, 232;
+	--mdui-color-surface-container-high: 236, 233, 226;
+	--mdui-color-surface-container-highest: 230, 226, 219;
+	--mdui-color-surface-variant: 230, 226, 218;
+	--mdui-color-on-surface: 28, 27, 24;
+	--mdui-color-on-surface-container: 28, 27, 24;
+	--mdui-color-on-surface-variant: 92, 88, 80;
+	--mdui-color-inverse-surface: 49, 48, 44;
+	--mdui-color-inverse-on-surface: 244, 242, 237;
+	--mdui-color-background: 250, 249, 246;
+	--mdui-color-on-background: 28, 27, 24;
+	--mdui-color-error: 179, 38, 30;
+	--mdui-color-error-container: 249, 222, 220;
+	--mdui-color-on-error: 255, 255, 255;
+	--mdui-color-on-error-container: 65, 14, 11;
+	--mdui-color-outline: 140, 135, 125;
+	--mdui-color-outline-variant: 216, 211, 200;
+	--mdui-color-shadow: 0, 0, 0;
+	--mdui-color-scrim: 0, 0, 0;
+	--mdui-color-surface-tint-color: 74, 90, 122;
+}
+
+:root[data-palette="mist"].mdui-theme-dark {
+	--mdui-color-primary: 184, 196, 222;
+	--mdui-color-on-primary: 34, 46, 68;
+	--mdui-color-primary-container: 58, 71, 98;
+	--mdui-color-on-primary-container: 216, 224, 242;
+	--mdui-color-inverse-primary: 74, 90, 122;
+	--mdui-color-secondary: 187, 194, 208;
+	--mdui-color-on-secondary: 38, 44, 54;
+	--mdui-color-secondary-container: 55, 62, 74;
+	--mdui-color-on-secondary-container: 222, 227, 236;
+	--mdui-color-tertiary: 216, 184, 168;
+	--mdui-color-on-tertiary: 64, 43, 34;
+	--mdui-color-tertiary-container: 90, 65, 54;
+	--mdui-color-on-tertiary-container: 246, 222, 210;
+	--mdui-color-surface: 21, 22, 19;
+	--mdui-color-surface-dim: 21, 22, 19;
+	--mdui-color-surface-bright: 49, 50, 44;
+	--mdui-color-surface-container-lowest: 16, 17, 16;
+	--mdui-color-surface-container-low: 29, 30, 26;
+	--mdui-color-surface-container: 33, 34, 30;
+	--mdui-color-surface-container-high: 39, 40, 35;
+	--mdui-color-surface-container-highest: 45, 46, 40;
+	--mdui-color-surface-variant: 58, 56, 50;
+	--mdui-color-on-surface: 232, 230, 223;
+	--mdui-color-on-surface-container: 232, 230, 223;
+	--mdui-color-on-surface-variant: 199, 194, 182;
+	--mdui-color-inverse-surface: 232, 230, 223;
+	--mdui-color-inverse-on-surface: 48, 48, 43;
+	--mdui-color-background: 21, 22, 19;
+	--mdui-color-on-background: 232, 230, 223;
+	--mdui-color-error: 242, 184, 181;
+	--mdui-color-error-container: 140, 29, 24;
+	--mdui-color-on-error: 96, 20, 16;
+	--mdui-color-on-error-container: 249, 222, 220;
+	--mdui-color-outline: 143, 138, 127;
+	--mdui-color-outline-variant: 70, 68, 61;
+	--mdui-color-shadow: 0, 0, 0;
+	--mdui-color-scrim: 0, 0, 0;
+	--mdui-color-surface-tint-color: 184, 196, 222;
+}
+
+/* ---------- 暖沙 sand: warm paper + clay accent ---------- */
+:root[data-palette="sand"] {
+	--mdui-color-primary: 138, 106, 79;
+	--mdui-color-on-primary: 255, 255, 255;
+	--mdui-color-primary-container: 243, 228, 214;
+	--mdui-color-on-primary-container: 62, 45, 32;
+	--mdui-color-inverse-primary: 217, 185, 155;
+	--mdui-color-secondary: 111, 98, 89;
+	--mdui-color-on-secondary: 255, 255, 255;
+	--mdui-color-secondary-container: 236, 228, 220;
+	--mdui-color-on-secondary-container: 46, 40, 35;
+	--mdui-color-tertiary: 95, 111, 99;
+	--mdui-color-on-tertiary: 255, 255, 255;
+	--mdui-color-tertiary-container: 225, 233, 224;
+	--mdui-color-on-tertiary-container: 40, 51, 42;
+	--mdui-color-surface: 251, 248, 244;
+	--mdui-color-surface-dim: 226, 219, 210;
+	--mdui-color-surface-bright: 251, 248, 244;
+	--mdui-color-surface-container-lowest: 255, 255, 255;
+	--mdui-color-surface-container-low: 246, 241, 235;
+	--mdui-color-surface-container: 241, 235, 228;
+	--mdui-color-surface-container-high: 236, 230, 222;
+	--mdui-color-surface-container-highest: 230, 223, 214;
+	--mdui-color-surface-variant: 232, 225, 216;
+	--mdui-color-on-surface: 29, 27, 24;
+	--mdui-color-on-surface-container: 29, 27, 24;
+	--mdui-color-on-surface-variant: 94, 87, 78;
+	--mdui-color-inverse-surface: 49, 47, 43;
+	--mdui-color-inverse-on-surface: 246, 241, 235;
+	--mdui-color-background: 251, 248, 244;
+	--mdui-color-on-background: 29, 27, 24;
+	--mdui-color-error: 179, 38, 30;
+	--mdui-color-error-container: 249, 222, 220;
+	--mdui-color-on-error: 255, 255, 255;
+	--mdui-color-on-error-container: 65, 14, 11;
+	--mdui-color-outline: 141, 133, 121;
+	--mdui-color-outline-variant: 220, 212, 200;
+	--mdui-color-shadow: 0, 0, 0;
+	--mdui-color-scrim: 0, 0, 0;
+	--mdui-color-surface-tint-color: 138, 106, 79;
+}
+
+:root[data-palette="sand"].mdui-theme-dark {
+	--mdui-color-primary: 217, 185, 155;
+	--mdui-color-on-primary: 62, 45, 32;
+	--mdui-color-primary-container: 85, 65, 48;
+	--mdui-color-on-primary-container: 243, 228, 214;
+	--mdui-color-inverse-primary: 138, 106, 79;
+	--mdui-color-secondary: 192, 180, 168;
+	--mdui-color-on-secondary: 46, 40, 35;
+	--mdui-color-secondary-container: 68, 60, 52;
+	--mdui-color-on-secondary-container: 236, 228, 220;
+	--mdui-color-tertiary: 169, 188, 169;
+	--mdui-color-on-tertiary: 40, 51, 42;
+	--mdui-color-tertiary-container: 58, 74, 60;
+	--mdui-color-on-tertiary-container: 225, 233, 224;
+	--mdui-color-surface: 22, 21, 18;
+	--mdui-color-surface-dim: 22, 21, 18;
+	--mdui-color-surface-bright: 50, 48, 42;
+	--mdui-color-surface-container-lowest: 17, 16, 14;
+	--mdui-color-surface-container-low: 30, 28, 24;
+	--mdui-color-surface-container: 34, 32, 27;
+	--mdui-color-surface-container-high: 38, 36, 30;
+	--mdui-color-surface-container-highest: 45, 42, 37;
+	--mdui-color-surface-variant: 59, 56, 51;
+	--mdui-color-on-surface: 233, 229, 222;
+	--mdui-color-on-surface-container: 233, 229, 222;
+	--mdui-color-on-surface-variant: 201, 193, 181;
+	--mdui-color-inverse-surface: 233, 229, 222;
+	--mdui-color-inverse-on-surface: 48, 46, 41;
+	--mdui-color-background: 22, 21, 18;
+	--mdui-color-on-background: 233, 229, 222;
+	--mdui-color-error: 242, 184, 181;
+	--mdui-color-error-container: 140, 29, 24;
+	--mdui-color-on-error: 96, 20, 16;
+	--mdui-color-on-error-container: 249, 222, 220;
+	--mdui-color-outline: 145, 137, 125;
+	--mdui-color-outline-variant: 71, 66, 59;
+	--mdui-color-shadow: 0, 0, 0;
+	--mdui-color-scrim: 0, 0, 0;
+	--mdui-color-surface-tint-color: 217, 185, 155;
+}
+
+/* ---------- 苔绿 moss: soft sage ---------- */
+:root[data-palette="moss"] {
+	--mdui-color-primary: 85, 104, 79;
+	--mdui-color-on-primary: 255, 255, 255;
+	--mdui-color-primary-container: 224, 232, 220;
+	--mdui-color-on-primary-container: 44, 56, 40;
+	--mdui-color-inverse-primary: 185, 205, 176;
+	--mdui-color-secondary: 100, 107, 95;
+	--mdui-color-on-secondary: 255, 255, 255;
+	--mdui-color-secondary-container: 230, 232, 225;
+	--mdui-color-on-secondary-container: 43, 47, 40;
+	--mdui-color-tertiary: 122, 106, 85;
+	--mdui-color-on-tertiary: 255, 255, 255;
+	--mdui-color-tertiary-container: 239, 230, 217;
+	--mdui-color-on-tertiary-container: 58, 50, 38;
+	--mdui-color-surface: 249, 249, 245;
+	--mdui-color-surface-dim: 219, 220, 212;
+	--mdui-color-surface-bright: 249, 249, 245;
+	--mdui-color-surface-container-lowest: 255, 255, 255;
+	--mdui-color-surface-container-low: 243, 244, 238;
+	--mdui-color-surface-container: 238, 239, 233;
+	--mdui-color-surface-container-high: 232, 233, 225;
+	--mdui-color-surface-container-highest: 226, 227, 219;
+	--mdui-color-surface-variant: 228, 229, 220;
+	--mdui-color-on-surface: 27, 29, 25;
+	--mdui-color-on-surface-container: 27, 29, 25;
+	--mdui-color-on-surface-variant: 91, 93, 85;
+	--mdui-color-inverse-surface: 48, 50, 45;
+	--mdui-color-inverse-on-surface: 243, 244, 238;
+	--mdui-color-background: 249, 249, 245;
+	--mdui-color-on-background: 27, 29, 25;
+	--mdui-color-error: 179, 38, 30;
+	--mdui-color-error-container: 249, 222, 220;
+	--mdui-color-on-error: 255, 255, 255;
+	--mdui-color-on-error-container: 65, 14, 11;
+	--mdui-color-outline: 135, 138, 128;
+	--mdui-color-outline-variant: 213, 215, 204;
+	--mdui-color-shadow: 0, 0, 0;
+	--mdui-color-scrim: 0, 0, 0;
+	--mdui-color-surface-tint-color: 85, 104, 79;
+}
+
+:root[data-palette="moss"].mdui-theme-dark {
+	--mdui-color-primary: 185, 205, 176;
+	--mdui-color-on-primary: 38, 51, 31;
+	--mdui-color-primary-container: 60, 75, 54;
+	--mdui-color-on-primary-container: 220, 232, 214;
+	--mdui-color-inverse-primary: 85, 104, 79;
+	--mdui-color-secondary: 182, 188, 175;
+	--mdui-color-on-secondary: 43, 47, 40;
+	--mdui-color-secondary-container: 60, 66, 58;
+	--mdui-color-on-secondary-container: 230, 232, 225;
+	--mdui-color-tertiary: 214, 195, 168;
+	--mdui-color-on-tertiary: 58, 50, 38;
+	--mdui-color-tertiary-container: 82, 71, 58;
+	--mdui-color-on-tertiary-container: 239, 230, 217;
+	--mdui-color-surface: 20, 22, 19;
+	--mdui-color-surface-dim: 20, 22, 19;
+	--mdui-color-surface-bright: 49, 52, 46;
+	--mdui-color-surface-container-lowest: 15, 17, 14;
+	--mdui-color-surface-container-low: 28, 31, 26;
+	--mdui-color-surface-container: 33, 36, 31;
+	--mdui-color-surface-container-high: 37, 40, 35;
+	--mdui-color-surface-container-highest: 43, 46, 40;
+	--mdui-color-surface-variant: 58, 61, 55;
+	--mdui-color-on-surface: 229, 231, 223;
+	--mdui-color-on-surface-container: 229, 231, 223;
+	--mdui-color-on-surface-variant: 196, 199, 188;
+	--mdui-color-inverse-surface: 229, 231, 223;
+	--mdui-color-inverse-on-surface: 45, 48, 42;
+	--mdui-color-background: 20, 22, 19;
+	--mdui-color-on-background: 229, 231, 223;
+	--mdui-color-error: 242, 184, 181;
+	--mdui-color-error-container: 140, 29, 24;
+	--mdui-color-on-error: 96, 20, 16;
+	--mdui-color-on-error-container: 249, 222, 220;
+	--mdui-color-outline: 139, 143, 132;
+	--mdui-color-outline-variant: 70, 74, 66;
+	--mdui-color-shadow: 0, 0, 0;
+	--mdui-color-scrim: 0, 0, 0;
+	--mdui-color-surface-tint-color: 185, 205, 176;
+}

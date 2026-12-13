@@ -4,10 +4,12 @@ import Footer from "../components/Footer.astro";
 import FooterNav from "../components/FooterNav.astro";
 import SearchDialog from "../components/SearchDialog.astro";
 import MaterialMeshBackground from "../components/MaterialMeshBackground.astro";
+import { theme as themeConfig } from "../site.config";
 
-// MDUI global styles + KaTeX styles
+// MDUI global styles + KaTeX styles + hand-designed palettes
 import "mdui/mdui.css";
 import "katex/dist/katex.min.css";
+import "../styles/palette.css";
 import "../styles/global.css";
 
 interface Props {
@@ -23,7 +25,7 @@ const canonical = new URL(Astro.url.pathname, SITE.url);
 ---
 
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={SITE.lang} data-palette={themeConfig.defaultPalette}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -54,9 +56,15 @@ const canonical = new URL(Astro.url.pathname, SITE.url);
 			rel="stylesheet"
 		/>
 		<script is:inline>
-			// Apply persisted theme before paint to avoid flash and guarantee global harmony
+			// Apply persisted palette + light/dark theme before paint (no flash)
 			(function () {
 				try {
+					var palettes = ["mist", "sand", "moss"];
+					var savedPalette = localStorage.getItem("palette");
+					if (savedPalette && palettes.indexOf(savedPalette) !== -1) {
+						document.documentElement.setAttribute("data-palette", savedPalette);
+					}
+
 					var theme = localStorage.getItem("theme");
 					var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
 					var isDark = theme === "dark" || (!theme && prefersDark);
@@ -185,14 +193,8 @@ const canonical = new URL(Astro.url.pathname, SITE.url);
 	import "mdui/components/linear-progress.js";
 	import "mdui/components/fab.js";
 
-	import { setColorScheme } from "mdui";
-	import { theme as themeConfig } from "../site.config";
-	try {
-		const saved = localStorage.getItem("scheme");
-		setColorScheme(saved || themeConfig.defaultColor);
-	} catch {
-		setColorScheme(themeConfig.defaultColor);
-	}
+	// Colors come from the fixed palettes in src/styles/palette.css,
+	// selected via the data-palette attribute (no dynamic color generation).
 
 	// Icons
 	import "@mdui/icons/home--outlined.js";
