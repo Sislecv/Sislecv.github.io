@@ -31,14 +31,16 @@ for (let w = WEEKS - 1; w >= 0; w--) {
 	weeks.push(week);
 }
 
+// Intensity ramp derived from the theme's primary token, so the heatmap
+// follows the dynamic color scheme instead of a fixed GitHub green.
 const levelColor = (count: number) =>
 	count === 0
 		? "rgba(var(--mdui-color-on-surface), 0.08)"
 		: count >= 3
-			? "#1a7f37"
+			? "rgb(var(--mdui-color-primary))"
 			: count === 2
-				? "#40c463"
-				: "#9be9a8";
+				? "rgba(var(--mdui-color-primary), 0.65)"
+				: "rgba(var(--mdui-color-primary), 0.35)";
 ---
 
 <mdui-card clickable href="/archive/" variant="elevated" class="bento-card contrib-card">

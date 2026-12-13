@@ -23,13 +23,13 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 
 <Layout showFooterNav={false}>
 	<div class="grid-toolbar">
-		<mdui-icon-button id="layout-reset" title="重置布局" aria-label="重置布局">
+		<mdui-button-icon id="layout-reset" title="重置布局" aria-label="重置布局">
 			<mdui-icon-restart-alt--outlined></mdui-icon-restart-alt--outlined>
-		</mdui-icon-button>
-		<mdui-icon-button id="layout-lock" title="锁定布局" aria-label="锁定布局">
+		</mdui-button-icon>
+		<mdui-button-icon id="layout-lock" title="锁定布局" aria-label="锁定布局">
 			<mdui-icon-lock-open--outlined id="lock-open-icon" style="display: none"></mdui-icon-lock-open--outlined>
 			<mdui-icon-lock--outlined id="lock-icon"></mdui-icon-lock--outlined>
-		</mdui-icon-button>
+		</mdui-button-icon>
 	</div>
 	<div class="grid-stack" id="home-grid">
 		{homeTiles.includes("profile") && (

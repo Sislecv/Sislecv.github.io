@@ -162,36 +162,16 @@ const coverImage = resolveMediaUrl(post.data.image);
 		transform: translateX(4px);
 	}
 
-	/* Nav Cards Solid Tonal Colors */
+	/* Nav Cards: MD3 tonal containers, theme-aware in both modes */
 	.prev-card {
-		background: #daf0e3 !important;
-		color: #0e3020 !important;
+		background: rgb(var(--mdui-color-secondary-container)) !important;
+		color: rgb(var(--mdui-color-on-secondary-container)) !important;
 		border: none !important;
-	}
-	:global(.mdui-theme-dark) .prev-card {
-		background: #14281e !important;
-		color: #daf0e3 !important;
-	}
-	.prev-card .nav-direction {
-		color: #1b633d !important;
-	}
-	:global(.mdui-theme-dark) .prev-card .nav-direction {
-		color: #8be0b0 !important;
 	}
 
 	.next-card {
-		background: #fceee9 !important;
-		color: #3b190f !important;
+		background: rgb(var(--mdui-color-tertiary-container)) !important;
+		color: rgb(var(--mdui-color-on-tertiary-container)) !important;
 		border: none !important;
-	}
-	:global(.mdui-theme-dark) .next-card {
-		background: #2f1b1c !important;
-		color: #fceee9 !important;
-	}
-	.next-card .nav-direction {
-		color: #9c3f25 !important;
-	}
-	:global(.mdui-theme-dark) .next-card .nav-direction {
-		color: #ffb4a0 !important;
 	}
 </style>

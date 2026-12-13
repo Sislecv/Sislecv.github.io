@@ -1,194 +1,199 @@
 ---
-// Google Pixel Material You Squiggly Waveform Media Widget for Talks
+// TalksCard.astro: MD3 media-widget style card for 碎语 (talks)
+// Built from mdui components (chip / icon-button / fab) and driven by MD3 color tokens,
+// so it follows the dynamic color scheme in both light and dark mode.
 import { getAllTalks } from "../lib/talks";
 
-const talks = await getAllTalks();
-const latestTalk = talks.length > 0 ? talks[0] : null;
+// Truncate at a natural sentence/comma boundary so snippets never end mid-phrase.
+const truncate = (text: string, max = 68): string => {
+	if (text.length <= max) return text;
+	const head = text.slice(0, max);
+	let cut = -1;
+	for (const mark of ["。", "！", "？", "；", "…", "..."]) {
+		const at = head.lastIndexOf(mark);
+		if (at > cut) cut = at + mark.length;
+	}
+	if (cut >= 30) {
+		return `${head.slice(0, cut).replace(/[.…\s]+$/, "")}…`;
+	}
+	const comma = head.lastIndexOf("，");
+	if (comma >= 30) return `${head.slice(0, comma)}…`;
+	return `${head.trimEnd()}…`;
+};
 
-let snippet = "那时候我还会古法编程，手搓博客雏形...";
-if (latestTalk) {
-	const raw = latestTalk.body || "";
-	snippet = raw
+const talks = await getAllTalks();
+const items = talks.map((talk) => {
+	const raw = (talk.body || "")
 		.replace(/!\[.*?\]\(.*?\)/g, "")
 		.replace(/\[(.*?)\]\(.*?\)/g, "$1")
+		.replace(/^#{1,6}\s+/gm, "")
+		.replace(/^>\s?/gm, "")
+		.replace(/^[-*+]\s+/gm, "")
+		.replace(/\s+/g, " ")
 		.trim();
-	if (snippet.length > 68) {
-		snippet = snippet.slice(0, 65) + "...";
-	}
-}
+	return { snippet: truncate(raw) || "（这一条只有图片）" };
+});
+const hasTalks = items.length > 0;
+const canCycle = items.length > 1;
 ---
 
-<mdui-card clickable href="/talks/" variant="filled" class="bento-card pixel-media-talks-card">
-	<div class="media-card-inner">
-		<!-- Top header: Icon Badge + pulse dot -->
-		<div class="media-card-header">
-			<span class="media-pill-tag" title="碎语">
-				<mdui-icon-mode-comment--outlined class="tag-icon"></mdui-icon-mode-comment--outlined>
-				<span>{talks.length}</span>
-			</span>
-			<span class="media-now-playing-dot" title="最新记录"></span>
+<mdui-card variant="filled" class="bento-card talks-media-card">
+	<div class="talks-inner">
+		<div class="talks-header">
+			<mdui-chip selected aria-label={`共 ${talks.length} 条碎语`}>
+				<mdui-icon-mode-comment--outlined slot="selected-icon"></mdui-icon-mode-comment--outlined>
+				碎语 {talks.length}
+			</mdui-chip>
+			<span class="talks-live-dot" title="最新记录" aria-hidden="true"></span>
 		</div>
 
-		<!-- Middle text snippet -->
-		<div class="media-body-text">
-			<p class="media-snippet-quote">“{snippet}”</p>
-		</div>
+		<p class="talks-snippet" id="talks-snippet">
+			“{hasTalks ? items[0].snippet : "还没有碎语"}”
+		</p>
 
-		<!-- Signature Android 13 Squiggly Waveform Progress Bar -->
-		<div class="squiggly-progress-wrap" aria-hidden="true">
-			<svg class="squiggly-svg" viewBox="0 0 300 24" preserveAspectRatio="none">
-				<path class="wave-bg-line" d="M 0 12 L 300 12" />
+		<div class="talks-wave" aria-hidden="true">
+			<svg class="talks-wave-svg" viewBox="0 0 300 24" preserveAspectRatio="none">
+				<path class="talks-wave-track" d="M 0 12 L 300 12"></path>
 				<path
-					class="squiggly-wave-path"
+					class="talks-wave-path"
 					d="M 0 12 Q 15 2, 30 12 T 60 12 T 90 12 T 120 12 T 150 12 T 180 12"
-				/>
-				<circle cx="180" cy="12" r="5" class="scrubber-dot" />
+				></path>
+				<circle class="talks-wave-thumb" cx="180" cy="12" r="5"></circle>
 			</svg>
-			<div class="progress-timestamps">
-				<span>0:45</span>
-				<span>{talks.length}</span>
-			</div>
 		</div>
 
-		<!-- Bottom controls matching Pixel Media Widget -->
-		<div class="media-controls-row">
-			<div class="control-btn-circle" title="前一条">
-				<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-					<path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
-				</svg>
-			</div>
-
-			<div class="control-btn-play" title="浏览说说">
-				<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-					<path d="M8 5v14l11-7z" />
-				</svg>
-			</div>
-
-			<div class="control-btn-circle" title="后一条">
-				<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-					<path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
-				</svg>
-			</div>
-
-			<span class="media-open-label" title="查看全部" aria-label="查看全部">
-				<mdui-icon-arrow-forward--outlined style="font-size: 18px"></mdui-icon-arrow-forward--outlined>
-			</span>
+		<div class="talks-controls">
+			{
+				hasTalks && (
+					<mdui-button-icon id="talks-prev" aria-label="上一条碎语" title="上一条" disabled={!canCycle}>
+						<mdui-icon-chevron-left--outlined></mdui-icon-chevron-left--outlined>
+					</mdui-button-icon>
+				)
+			}
+			<mdui-fab id="talks-play" size="small" aria-label="查看全部碎语" title="查看全部碎语">
+				<mdui-icon-play-arrow--outlined slot="icon"></mdui-icon-play-arrow--outlined>
+			</mdui-fab>
+			{
+				hasTalks && (
+					<mdui-button-icon id="talks-next" aria-label="下一条碎语" title="下一条" disabled={!canCycle}>
+						<mdui-icon-chevron-right--outlined></mdui-icon-chevron-right--outlined>
+					</mdui-button-icon>
+				)
+			}
+			{
+				canCycle && (
+					<span class="talks-index" id="talks-index">
+						1 / {items.length}
+					</span>
+				)
+			}
 		</div>
 	</div>
 </mdui-card>
 
+{
+	hasTalks && (
+		<script type="application/json" id="talks-data" set:html={JSON.stringify(items).replace(/</g, "\\u003c")} />
+	)
+}
+
 <style>
-	.pixel-media-talks-card {
-		position: relative;
+	.talks-media-card {
+		height: 100%;
 		overflow: hidden;
-		background: #251b2e !important;
-		color: #ffffff !important;
+		background: rgb(var(--mdui-color-surface-container-high)) !important;
+		color: rgb(var(--mdui-color-on-surface)) !important;
 		border-radius: var(--mdui-shape-corner-extra-large, 28px) !important;
 		border: none !important;
 		outline: none !important;
-		transition: transform var(--md-duration-short, 200ms) var(--md-easing-standard, ease),
-		            box-shadow var(--md-duration-short, 200ms) ease !important;
 	}
 
-	:global(.mdui-theme-dark) .pixel-media-talks-card {
-		background: #1c1524 !important;
-	}
-
-	.pixel-media-talks-card:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 8px 24px rgba(37, 27, 46, 0.35);
-	}
-
-	.media-card-inner {
+	.talks-inner {
 		height: 100%;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
+		gap: 10px;
 		padding: 16px 20px;
 		box-sizing: border-box;
 	}
 
-	.media-card-header {
+	.talks-header {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 	}
 
-	.media-pill-tag {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		padding: 3px 12px;
-		border-radius: 9999px;
-		background: rgba(232, 222, 248, 0.16);
-		font-size: 0.76rem;
-		font-weight: 500;
-		color: #e8def8;
-	}
-
-	.tag-icon {
-		font-size: 14px;
-	}
-
-	.media-now-playing-dot {
+	.talks-live-dot {
 		width: 8px;
 		height: 8px;
 		border-radius: 50%;
-		background: #d0bcff;
-		box-shadow: 0 0 8px #d0bcff;
-		animation: pulseDot 2s infinite ease-in-out;
+		background: rgb(var(--mdui-color-primary));
+		box-shadow: 0 0 8px rgb(var(--mdui-color-primary));
+		animation: talks-pulse 2s infinite ease-in-out;
 	}
 
-	@keyframes pulseDot {
-		0%, 100% { opacity: 0.6; transform: scale(0.9); }
-		50% { opacity: 1; transform: scale(1.15); }
+	@keyframes talks-pulse {
+		0%,
+		100% {
+			opacity: 0.6;
+			transform: scale(0.9);
+		}
+		50% {
+			opacity: 1;
+			transform: scale(1.15);
+		}
 	}
 
-	.media-body-text {
-		margin: auto 0;
-		padding: 4px 0;
-	}
-
-	.media-snippet-quote {
+	.talks-snippet {
 		margin: 0;
 		font-size: 0.94rem;
 		line-height: 1.55;
 		font-weight: 400;
-		color: #f5eff7;
+		color: rgb(var(--mdui-color-on-surface));
+		min-height: 2.9em;
 		display: -webkit-box;
 		-webkit-line-clamp: 2;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
+		transition:
+			opacity 140ms var(--md-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+			transform 140ms var(--md-easing-standard, cubic-bezier(0.2, 0, 0, 1));
 	}
 
-	/* Squiggly Waveform */
-	.squiggly-progress-wrap {
+	.talks-snippet.is-leaving {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+
+	/* Squiggly waveform (decorative): MD3 tonal colors */
+	.talks-wave {
 		width: 100%;
-		margin: 6px 0 2px;
+		margin: 2px 0;
 	}
 
-	.squiggly-svg {
+	.talks-wave-svg {
 		width: 100%;
 		height: 20px;
 		display: block;
 	}
 
-	.wave-bg-line {
-		stroke: rgba(255, 255, 255, 0.18);
+	.talks-wave-track {
+		stroke: rgba(var(--mdui-color-on-surface), 0.18);
 		stroke-width: 3.5;
 		stroke-linecap: round;
 	}
 
-	.squiggly-wave-path {
+	.talks-wave-path {
 		fill: none;
-		stroke: #d0bcff;
+		stroke: rgb(var(--mdui-color-primary));
 		stroke-width: 4;
 		stroke-linecap: round;
 		stroke-linejoin: round;
-		animation: waveSway 2.5s ease-in-out infinite alternate;
+		animation: talks-wave-sway 2.5s ease-in-out infinite alternate;
 	}
 
-	@keyframes waveSway {
+	@keyframes talks-wave-sway {
 		0% {
 			d: path("M 0 12 Q 15 3, 30 12 T 60 12 T 90 12 T 120 12 T 150 12 T 180 12");
 		}
@@ -200,70 +205,91 @@ if (latestTalk) {
 		}
 	}
 
-	.scrubber-dot {
-		fill: #ffffff;
-		filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+	.talks-wave-thumb {
+		fill: rgb(var(--mdui-color-on-primary));
 	}
 
-	.progress-timestamps {
-		display: flex;
-		justify-content: space-between;
-		font-size: 0.7rem;
-		color: rgba(255, 255, 255, 0.55);
-		margin-top: 2px;
-	}
-
-	/* Controls */
-	.media-controls-row {
+	.talks-controls {
 		display: flex;
 		align-items: center;
-		gap: 12px;
-		margin-top: 6px;
+		gap: 4px;
 	}
 
-	.control-btn-circle {
-		width: 30px;
-		height: 30px;
-		border-radius: 50%;
-		background: rgba(255, 255, 255, 0.1);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		color: #e8def8;
-		transition: background var(--md-duration-short, 150ms) ease;
+	.talks-controls mdui-fab {
+		margin: 0 4px;
 	}
 
-	.pixel-media-talks-card:hover .control-btn-circle {
-		background: rgba(255, 255, 255, 0.18);
-	}
-
-	.control-btn-play {
-		width: 44px;
-		height: 34px;
-		border-radius: 18px;
-		background: #d0bcff;
-		color: #381e72;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-		transition: transform var(--md-duration-short, 150ms) ease;
-	}
-
-	.pixel-media-talks-card:hover .control-btn-play {
-		transform: scale(1.08);
-	}
-
-	.media-open-label {
+	.talks-index {
 		margin-left: auto;
 		font-size: 0.78rem;
 		font-weight: 500;
-		color: #d0bcff;
-		opacity: 0.85;
-		transition: opacity var(--md-duration-short, 150ms) ease;
+		color: rgb(var(--mdui-color-on-surface-variant));
+		font-variant-numeric: tabular-nums;
 	}
 
-	.pixel-media-talks-card:hover .media-open-label {
-		opacity: 1;
+	@media (max-width: 640px) {
+		.talks-inner {
+			padding: 14px 16px;
+			gap: 8px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.talks-live-dot,
+		.talks-wave-path {
+			animation: none;
+		}
+		.talks-snippet {
+			transition: none;
+		}
 	}
 </style>
+
+<script>
+	// Cycle through talk snippets with the prev/next mdui icon buttons;
+	// the play fab navigates to /talks/.
+	import "@mdui/icons/mode-comment--outlined.js";
+	import "@mdui/icons/chevron-left--outlined.js";
+	import "@mdui/icons/chevron-right--outlined.js";
+	import "@mdui/icons/play-arrow--outlined.js";
+
+	const dataEl = document.getElementById("talks-data");
+	const snippetEl = document.getElementById("talks-snippet");
+	const indexEl = document.getElementById("talks-index");
+	const prevBtn = document.getElementById("talks-prev");
+	const nextBtn = document.getElementById("talks-next");
+	const playBtn = document.getElementById("talks-play");
+
+	playBtn?.addEventListener("click", () => {
+		window.location.href = "/talks/";
+	});
+
+	if (dataEl && snippetEl) {
+		const items = (JSON.parse(dataEl.textContent ?? "[]") as Array<{ snippet: string }>).map(
+			(item) => item.snippet,
+		);
+
+		if (items.length > 1) {
+			let current = 0;
+			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+			const render = (index: number) => {
+				current = (index + items.length) % items.length;
+				const apply = () => {
+					snippetEl.textContent = `“${items[current]}”`;
+					snippetEl.classList.remove("is-leaving");
+					if (indexEl) indexEl.textContent = `${current + 1} / ${items.length}`;
+				};
+				if (reduceMotion) {
+					apply();
+					return;
+				}
+				snippetEl.classList.add("is-leaving");
+				window.setTimeout(apply, 140);
+			};
+
+			prevBtn?.addEventListener("click", () => render(current - 1));
+			nextBtn?.addEventListener("click", () => render(current + 1));
+		}
+	}
+</script>
