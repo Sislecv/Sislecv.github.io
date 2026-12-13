@@ -9,6 +9,24 @@
 	--font-display: "Plus Jakarta Sans", "Noto Sans SC", system-ui, sans-serif;
 	--font-sans: "Noto Sans SC", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
 
+	/* Muted tonal card tints: only a whisper of the dynamic hue over a
+	   neutral surface, so cards stay calm in light and dark mode */
+	--card-tint-primary: color-mix(
+		in srgb,
+		rgb(var(--mdui-color-primary)) 9%,
+		rgb(var(--mdui-color-surface-container-high))
+	);
+	--card-tint-secondary: color-mix(
+		in srgb,
+		rgb(var(--mdui-color-secondary)) 9%,
+		rgb(var(--mdui-color-surface-container-high))
+	);
+	--card-tint-tertiary: color-mix(
+		in srgb,
+		rgb(var(--mdui-color-tertiary)) 9%,
+		rgb(var(--mdui-color-surface-container-high))
+	);
+
 	/* Motion system (Material Design 3 easing) */
 	--md-easing-standard: cubic-bezier(0.2, 0, 0, 1);
 	--md-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
@@ -213,8 +231,8 @@ mdui-card,
 mdui-card[variant="elevated"] {
 	background-color: color-mix(
 		in srgb,
-		rgba(var(--mdui-color-surface-container-highest), 0.80) 72%,
-		rgba(var(--mdui-color-secondary-container), 0.80) 28%
+		rgba(var(--mdui-color-surface-container-highest), 0.86) 90%,
+		rgba(var(--mdui-color-secondary-container), 0.70) 10%
 	) !important;
 }
 

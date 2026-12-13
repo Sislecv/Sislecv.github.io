@@ -162,16 +162,16 @@ const coverImage = resolveMediaUrl(post.data.image);
 		transform: translateX(4px);
 	}
 
-	/* Nav Cards: MD3 tonal containers, theme-aware in both modes */
+	/* Nav Cards: quiet theme tints, readable in both modes */
 	.prev-card {
-		background: rgb(var(--mdui-color-secondary-container)) !important;
-		color: rgb(var(--mdui-color-on-secondary-container)) !important;
+		background: var(--card-tint-secondary) !important;
+		color: rgb(var(--mdui-color-on-surface)) !important;
 		border: none !important;
 	}
 
 	.next-card {
-		background: rgb(var(--mdui-color-tertiary-container)) !important;
-		color: rgb(var(--mdui-color-on-tertiary-container)) !important;
+		background: var(--card-tint-tertiary) !important;
+		color: rgb(var(--mdui-color-on-surface)) !important;
 		border: none !important;
 	}
 </style>

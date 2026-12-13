@@ -31,16 +31,16 @@ for (let w = WEEKS - 1; w >= 0; w--) {
 	weeks.push(week);
 }
 
-// Intensity ramp derived from the theme's primary token, so the heatmap
-// follows the dynamic color scheme instead of a fixed GitHub green.
+// Soft intensity ramp derived from the theme's primary token, so the heatmap
+// follows the dynamic color scheme without loud saturated blocks.
 const levelColor = (count: number) =>
 	count === 0
 		? "rgba(var(--mdui-color-on-surface), 0.08)"
 		: count >= 3
-			? "rgb(var(--mdui-color-primary))"
+			? "rgba(var(--mdui-color-primary), 0.48)"
 			: count === 2
-				? "rgba(var(--mdui-color-primary), 0.65)"
-				: "rgba(var(--mdui-color-primary), 0.35)";
+				? "rgba(var(--mdui-color-primary), 0.32)"
+				: "rgba(var(--mdui-color-primary), 0.16)";
 ---
 
 <mdui-card clickable href="/archive/" variant="elevated" class="bento-card contrib-card">

@@ -198,40 +198,40 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		filter: brightness(1.08);
 	}
 
-	/* Dynamic Theme-Aware Containers */
+	/* Muted theme-aware containers: a faint tint, not a saturated block */
 	.chart-primary {
-		background: rgb(var(--mdui-color-primary-container)) !important;
-		color: rgb(var(--mdui-color-on-primary-container)) !important;
+		background: var(--card-tint-primary) !important;
+		color: rgb(var(--mdui-color-on-surface)) !important;
 	}
 	.ring-primary-fill {
 		stroke: rgb(var(--mdui-color-primary)) !important;
 	}
 
 	.chart-secondary {
-		background: rgb(var(--mdui-color-secondary-container)) !important;
-		color: rgb(var(--mdui-color-on-secondary-container)) !important;
+		background: var(--card-tint-secondary) !important;
+		color: rgb(var(--mdui-color-on-surface)) !important;
 	}
 	.bar-muted {
-		background: rgba(var(--mdui-color-on-secondary-container), 0.22) !important;
+		background: rgba(var(--mdui-color-on-surface), 0.16) !important;
 	}
 	.bar-active {
 		background: rgb(var(--mdui-color-secondary)) !important;
 	}
 
 	.chart-tertiary {
-		background: rgb(var(--mdui-color-tertiary-container)) !important;
-		color: rgb(var(--mdui-color-on-tertiary-container)) !important;
+		background: var(--card-tint-tertiary) !important;
+		color: rgb(var(--mdui-color-on-surface)) !important;
 	}
 	.tb-1 {
-		background: rgba(var(--mdui-color-on-tertiary-container), 0.14) !important;
+		background: rgba(var(--mdui-color-on-surface), 0.12) !important;
 	}
 	.tb-2 {
 		background: rgb(var(--mdui-color-tertiary)) !important;
-		opacity: 0.75;
+		opacity: 0.7;
 	}
 	.tb-3 {
 		background: rgb(var(--mdui-color-tertiary)) !important;
-		opacity: 0.45;
+		opacity: 0.42;
 	}
 
 	.chart-meta-label {

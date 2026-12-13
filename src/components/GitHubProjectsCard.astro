@@ -63,35 +63,28 @@ const PROJECTS = githubProjects;
 		transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
 		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 		overflow: hidden;
-	}
-
-	/* Theme-aware ticket hues: rotate through the tonal containers of the
-	   active color scheme; text uses the matching on-* token (>=4.5:1). */
-	.ticket-tone-0 {
-		transform: rotate(-0.7deg);
-		background: rgb(var(--mdui-color-primary-container));
-		color: rgb(var(--mdui-color-on-primary-container));
-		--ticket-overlay: var(--mdui-color-on-primary-container);
-	}
-	.ticket-tone-1 {
-		transform: rotate(0.8deg);
-		background: rgb(var(--mdui-color-secondary-container));
-		color: rgb(var(--mdui-color-on-secondary-container));
-		--ticket-overlay: var(--mdui-color-on-secondary-container);
-	}
-	.ticket-tone-2 {
-		transform: rotate(0.6deg);
-		background: rgb(var(--mdui-color-tertiary-container));
-		color: rgb(var(--mdui-color-on-tertiary-container));
-		--ticket-overlay: var(--mdui-color-on-tertiary-container);
-	}
-	.ticket-tone-3 {
-		transform: rotate(-0.6deg);
-		background: rgb(var(--mdui-color-surface-container-high));
 		color: rgb(var(--mdui-color-on-surface));
 		--ticket-overlay: var(--mdui-color-on-surface);
 	}
 
+	/* Quiet theme-aware ticket hues: just a faint tint of the active scheme,
+	   text always on-surface so contrast is safe in light and dark. */
+	.ticket-tone-0 {
+		transform: rotate(-0.7deg);
+		background: var(--card-tint-primary);
+	}
+	.ticket-tone-1 {
+		transform: rotate(0.8deg);
+		background: var(--card-tint-secondary);
+	}
+	.ticket-tone-2 {
+		transform: rotate(0.6deg);
+		background: var(--card-tint-tertiary);
+	}
+	.ticket-tone-3 {
+		transform: rotate(-0.6deg);
+		background: rgb(var(--mdui-color-surface-container-high));
+	}
 	.project-playful-ticket:hover {
 		transform: translateY(-4px) scale(1.02) rotate(0deg) !important;
 		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
