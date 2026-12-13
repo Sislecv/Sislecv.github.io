@@ -60,7 +60,7 @@ export const social = (socialData.links ?? [
 ]) as readonly { label: string; url: string }[];
 
 // 主题外观：固定手工配色（不再使用 mdui 动态取色）
-// id 对应 src/styles/palette.css 里的 data-palette；swatch 仅用于滑块色点
+// id 对应 src/styles/palette.css 里的 data-palette；swatch 仅用于浮层色点
 export const theme = {
 	defaultPalette: "purple",
 	palettes: [
@@ -92,7 +92,6 @@ export const techStack = (techStackData.items ?? [
 export const homeTiles = [
 	"profile",
 	"appearance",
-	"palette",
 	"emoji",
 	"contribution",
 	"search",
