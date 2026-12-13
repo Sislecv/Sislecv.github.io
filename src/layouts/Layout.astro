@@ -4,7 +4,6 @@ import Footer from "../components/Footer.astro";
 import FooterNav from "../components/FooterNav.astro";
 import SearchDialog from "../components/SearchDialog.astro";
 import MaterialMeshBackground from "../components/MaterialMeshBackground.astro";
-import PaletteDock from "../components/PaletteDock.astro";
 import { theme as themeConfig } from "../site.config";
 
 // MDUI global styles + KaTeX styles + hand-designed palettes
@@ -85,7 +84,6 @@ const canonical = new URL(Astro.url.pathname, SITE.url);
 		<mdui-fab id="back-top" aria-label="回到顶部" title="回到顶部">
 			<mdui-icon-keyboard-arrow-up--outlined slot="icon"></mdui-icon-keyboard-arrow-up--outlined>
 		</mdui-fab>
-		<PaletteDock />
 		<div class="blog-container">
 			<main>
 				<slot />

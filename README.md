@@ -122,12 +122,12 @@ export const social = [
 
 ### 4. 主题（theme）
 
-配色为手工设计的固定 MD3 色板（不再使用 mdui 动态取色）。四套主题各有亮/暗两套 token，并各自定义六个不同色相的卡片底色 `--card-a` ~ `--card-f`，首页/标签页卡片轮流取用，避免整页偏向单一颜色。首页左下角有一个固定的 mdui-card 色板条（4 个无文字色点，当前项为深色胶囊高亮），点击切换，结果存入 `localStorage` 并通过 `data-palette` 属性生效：
+配色为手工设计的固定 MD3 色板（不再使用 mdui 动态取色）。四套主题各有亮/暗两套 token，并各自定义六个不同色相的卡片底色 `--card-a` ~ `--card-f`，首页/标签页卡片轮流取用，避免整页偏向单一颜色。首页网格里有一个配色磁贴（4 个无文字色点，当前项为深色胶囊高亮），点击切换，结果存入 `localStorage` 并通过 `data-palette` 属性生效：
 
 ```ts
 export const theme = {
 	defaultPalette: "purple",  // 默认色板 id
-	palettes: [                // 色板条中的色点顺序（不显示文字）
+	palettes: [                // 配色磁贴中的色点顺序（不显示文字）
 		{ id: "purple", name: "紫", swatch: "#6a5494" },
 		{ id: "deepblue", name: "深蓝", swatch: "#3a4f6e" },
 		{ id: "orange", name: "橙", swatch: "#965630" },
