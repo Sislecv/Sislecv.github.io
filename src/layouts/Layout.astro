@@ -59,7 +59,7 @@ const canonical = new URL(Astro.url.pathname, SITE.url);
 			// Apply persisted palette + light/dark theme before paint (no flash)
 			(function () {
 				try {
-					var palettes = ["mist", "sand", "moss"];
+					var palettes = ["purple", "deepblue", "orange", "pink"];
 					var savedPalette = localStorage.getItem("palette");
 					if (savedPalette && palettes.indexOf(savedPalette) !== -1) {
 						document.documentElement.setAttribute("data-palette", savedPalette);
@@ -192,6 +192,7 @@ const canonical = new URL(Astro.url.pathname, SITE.url);
 	import "mdui/components/circular-progress.js";
 	import "mdui/components/linear-progress.js";
 	import "mdui/components/fab.js";
+	import "mdui/components/slider.js";
 
 	// Colors come from the fixed palettes in src/styles/palette.css,
 	// selected via the data-palette attribute (no dynamic color generation).

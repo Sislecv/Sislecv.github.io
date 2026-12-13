@@ -9,24 +9,6 @@
 	--font-display: "Plus Jakarta Sans", "Noto Sans SC", system-ui, sans-serif;
 	--font-sans: "Noto Sans SC", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-	/* Muted tonal card tints: only a whisper of the dynamic hue over a
-	   neutral surface, so cards stay calm in light and dark mode */
-	--card-tint-primary: color-mix(
-		in srgb,
-		rgb(var(--mdui-color-primary)) 9%,
-		rgb(var(--mdui-color-surface-container-high))
-	);
-	--card-tint-secondary: color-mix(
-		in srgb,
-		rgb(var(--mdui-color-secondary)) 9%,
-		rgb(var(--mdui-color-surface-container-high))
-	);
-	--card-tint-tertiary: color-mix(
-		in srgb,
-		rgb(var(--mdui-color-tertiary)) 9%,
-		rgb(var(--mdui-color-surface-container-high))
-	);
-
 	/* Motion system (Material Design 3 easing) */
 	--md-easing-standard: cubic-bezier(0.2, 0, 0, 1);
 	--md-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
@@ -247,6 +229,17 @@ button.nav-link:active,
 .mdui-btn:active {
 	transform: scale(0.98);
 }
+
+/* ===== Multi-hue bento tints ===== */
+/* Each home tile picks one of the six pastel tints from the active palette
+   (tints are defined per palette in palette.css). */
+#home-grid > .grid-stack-item[data-tint="a"] mdui-card { background: rgb(var(--card-a)) !important; }
+#home-grid > .grid-stack-item[data-tint="b"] mdui-card { background: rgb(var(--card-b)) !important; }
+#home-grid > .grid-stack-item[data-tint="c"] mdui-card { background: rgb(var(--card-c)) !important; }
+#home-grid > .grid-stack-item[data-tint="d"] mdui-card { background: rgb(var(--card-d)) !important; }
+#home-grid > .grid-stack-item[data-tint="e"] mdui-card { background: rgb(var(--card-e)) !important; }
+#home-grid > .grid-stack-item[data-tint="f"] mdui-card { background: rgb(var(--card-f)) !important; }
+#home-grid > .grid-stack-item[data-tint] mdui-card { color: rgb(var(--mdui-color-on-surface)) !important; }
 
 /* Card hover: rise (state layer handled natively by mdui) */
 .bento-card[clickable]:hover,

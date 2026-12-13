@@ -60,13 +60,14 @@ export const social = (socialData.links ?? [
 ]) as readonly { label: string; url: string }[];
 
 // 主题外观：固定手工配色（不再使用 mdui 动态取色）
-// id 对应 src/styles/palette.css 里的 data-palette；swatch 仅用于色板显示
+// id 对应 src/styles/palette.css 里的 data-palette；swatch 仅用于滑块色点
 export const theme = {
-	defaultPalette: "mist",
+	defaultPalette: "purple",
 	palettes: [
-		{ id: "mist", name: "雾蓝", swatch: "#4a5a7a" },
-		{ id: "sand", name: "暖沙", swatch: "#8a6a4f" },
-		{ id: "moss", name: "苔绿", swatch: "#55684f" },
+		{ id: "purple", name: "紫", swatch: "#6a5494" },
+		{ id: "deepblue", name: "深蓝", swatch: "#3a4f6e" },
+		{ id: "orange", name: "橙", swatch: "#965630" },
+		{ id: "pink", name: "粉", swatch: "#9a4868" },
 	],
 } as const;
 

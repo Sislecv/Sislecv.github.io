@@ -1,6 +1,6 @@
 ---
-// PaletteCard.astro: switcher for the hand-designed MD3 palettes
-// (fixed token sets in src/styles/palette.css, selected via data-palette)
+// PaletteCard.astro: pick a palette with a label-free mdui slider.
+// The dots above the slider preview the accent of each mood (visual only).
 import { theme } from "../site.config";
 const PALETTES = theme.palettes;
 ---
@@ -9,31 +9,23 @@ const PALETTES = theme.palettes;
 	<div class="card-body palette-body">
 		<div class="palette-header">
 			<mdui-icon-palette--outlined class="palette-icon" aria-hidden="true"></mdui-icon-palette--outlined>
-			<span class="palette-active-dot" id="palette-active-dot" aria-hidden="true"></span>
+			<div class="palette-dots" aria-hidden="true">
+				{
+					PALETTES.map((p) => (
+						<span class="palette-dot" style={`--swatch: ${p.swatch}`}></span>
+					))
+				}
+			</div>
 		</div>
 
-		<div class="palette-grid" role="radiogroup" aria-label="配色方案">
-			{
-				PALETTES.map((p) => (
-					<button
-						type="button"
-						class="palette-option"
-						data-palette-id={p.id}
-						role="radio"
-						aria-checked="false"
-						aria-label={`切换配色：${p.name}`}
-						title={p.name}
-					>
-						<span class="palette-disc" style={`--swatch: ${p.swatch}`} aria-hidden="true">
-							<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-								<polyline points="20 6 9 17 4 12" />
-							</svg>
-						</span>
-						<span class="palette-name">{p.name}</span>
-					</button>
-				))
-			}
-		</div>
+		<mdui-slider
+			id="palette-slider"
+			min="0"
+			max={PALETTES.length - 1}
+			step="1"
+			value="0"
+			aria-label="切换配色"
+		></mdui-slider>
 	</div>
 </mdui-card>
 
@@ -42,22 +34,15 @@ const PALETTES = theme.palettes;
 
 	const KEY = "palette";
 	const root = document.documentElement;
-	const options = document.querySelectorAll<HTMLElement>(".palette-option");
-	const activeDot = document.getElementById("palette-active-dot");
-	const validIds = themeConfig.palettes.map((p) => p.id) as string[];
+	const slider = document.getElementById("palette-slider") as HTMLElement & { value: number };
+	const dots = document.querySelectorAll<HTMLElement>(".palette-dot");
+	const ids = themeConfig.palettes.map((p) => p.id) as string[];
 
-	const apply = (id: string) => {
+	const apply = (index: number) => {
+		const safeIndex = Math.max(0, Math.min(ids.length - 1, Math.round(index)));
+		const id = ids[safeIndex];
 		root.setAttribute("data-palette", id);
-		options.forEach((option) => {
-			const match = option.dataset.paletteId === id;
-			option.classList.toggle("is-active", match);
-			option.setAttribute("aria-checked", String(match));
-			if (match && activeDot) {
-				const disc = option.querySelector<HTMLElement>(".palette-disc");
-				const swatch = disc?.style.getPropertyValue("--swatch").trim();
-				if (swatch) activeDot.style.background = swatch;
-			}
-		});
+		dots.forEach((dot, i) => dot.classList.toggle("is-active", i === safeIndex));
 		try {
 			localStorage.setItem(KEY, id);
 		} catch {
@@ -65,21 +50,22 @@ const PALETTES = theme.palettes;
 		}
 	};
 
-	let initial = themeConfig.defaultPalette as string;
+	let initial = ids.indexOf(themeConfig.defaultPalette as string);
+	if (initial < 0) initial = 0;
 	try {
 		const saved = localStorage.getItem(KEY);
-		if (saved && validIds.includes(saved)) initial = saved;
+		const savedIndex = saved ? ids.indexOf(saved) : -1;
+		if (savedIndex >= 0) initial = savedIndex;
 	} catch {
 		/* ignore */
 	}
-	apply(initial);
 
-	options.forEach((option) => {
-		option.addEventListener("click", () => {
-			const id = option.dataset.paletteId;
-			if (id && validIds.includes(id)) apply(id);
-		});
-	});
+	if (slider) {
+		slider.value = initial;
+		apply(initial);
+		slider.addEventListener("input", () => apply(slider.value));
+		slider.addEventListener("change", () => apply(slider.value));
+	}
 </script>
 
 <style>
@@ -91,9 +77,9 @@ const PALETTES = theme.palettes;
 		height: 100%;
 		display: flex;
 		flex-direction: column;
-		justify-content: space-between;
-		gap: 8px;
-		padding: 14px;
+		justify-content: center;
+		gap: 18px;
+		padding: 18px 20px;
 		box-sizing: border-box;
 	}
 
@@ -101,126 +87,62 @@ const PALETTES = theme.palettes;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 6px;
+		gap: 8px;
 	}
 
 	.palette-icon {
 		font-size: 18px;
 		color: rgb(var(--mdui-color-primary));
+		transition: color 0.25s ease;
 	}
 
-	.palette-active-dot {
-		width: 12px;
-		height: 12px;
-		border-radius: 50%;
-		background: rgb(var(--mdui-color-primary));
-		box-shadow: 0 0 0 2px rgb(var(--mdui-color-surface-container-high));
-		transition: background-color 0.2s ease;
-	}
-
-	.palette-grid {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 6px;
-		padding: 10px 6px;
-		border-radius: var(--mdui-shape-corner-large, 16px);
-		background: rgba(var(--mdui-color-surface-container-lowest), 0.72);
-		flex: 1;
-		align-content: center;
-		box-sizing: border-box;
-	}
-
-	:global(.mdui-theme-dark) .palette-grid {
-		background: rgb(var(--mdui-color-surface-container-high));
-	}
-
-	.palette-option {
+	.palette-dots {
 		display: flex;
-		flex-direction: column;
 		align-items: center;
-		gap: 6px;
-		padding: 6px 2px;
-		border: none;
-		background: none;
-		cursor: pointer;
-		font-family: inherit;
-		color: rgb(var(--mdui-color-on-surface-variant));
-		border-radius: 12px;
+		gap: 8px;
 	}
 
-	.palette-disc {
-		position: relative;
-		width: 34px;
-		height: 34px;
+	.palette-dot {
+		width: 9px;
+		height: 9px;
 		border-radius: 50%;
 		background: var(--swatch);
-		color: #ffffff;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		box-shadow:
-			0 0 0 2px rgb(var(--mdui-color-surface-container-lowest)),
-			0 2px 6px rgba(0, 0, 0, 0.14);
-		transition: transform var(--md-duration-short, 200ms) var(--md-easing-spring, ease);
+		opacity: 0.4;
+		transition:
+			transform var(--md-duration-short, 200ms) var(--md-easing-spring, ease),
+			opacity var(--md-duration-short, 200ms) ease;
 	}
 
-	:global(.mdui-theme-dark) .palette-disc {
-		box-shadow:
-			0 0 0 2px rgb(var(--mdui-color-surface-container-high)),
-			0 2px 6px rgba(0, 0, 0, 0.35);
-	}
-
-	.palette-disc svg {
-		opacity: 0;
-		transform: scale(0.5);
-		transition: opacity 0.18s ease, transform 0.22s var(--md-easing-spring, ease);
-	}
-
-	.palette-option:hover .palette-disc {
-		transform: scale(1.08);
-	}
-
-	.palette-option.is-active .palette-disc {
-		box-shadow:
-			0 0 0 2px rgb(var(--mdui-color-surface-container-lowest)),
-			0 0 0 4px rgb(var(--mdui-color-primary));
-	}
-
-	:global(.mdui-theme-dark) .palette-option.is-active .palette-disc {
-		box-shadow:
-			0 0 0 2px rgb(var(--mdui-color-surface-container-high)),
-			0 0 0 4px rgb(var(--mdui-color-primary));
-	}
-
-	.palette-option.is-active .palette-disc svg {
+	.palette-dot.is-active {
 		opacity: 1;
-		transform: scale(1);
+		transform: scale(1.35);
 	}
 
-	.palette-name {
-		font-size: 0.68rem;
-		font-weight: 500;
-		letter-spacing: 0.02em;
-		color: rgb(var(--mdui-color-on-surface-variant));
+	.palette-card mdui-slider {
+		width: 100%;
 	}
 
-	.palette-option.is-active .palette-name {
-		color: rgb(var(--mdui-color-on-surface));
-		font-weight: 600;
+	/* visible track on the tinted card, no text label */
+	.palette-card mdui-slider::part(track-inactive) {
+		background: rgba(var(--mdui-color-on-surface), 0.14);
+	}
+
+	.palette-card mdui-slider::part(track-active) {
+		background: rgb(var(--mdui-color-primary));
+	}
+
+	.palette-card mdui-slider::part(label) {
+		display: none;
 	}
 
 	@media (max-width: 640px) {
 		.palette-body {
-			padding: 14px;
-			gap: 10px;
+			gap: 14px;
+			padding: 16px;
 		}
-		.palette-grid {
-			gap: 10px;
-			padding: 12px;
-		}
-		.palette-disc {
-			width: 40px;
-			height: 40px;
+		.palette-dot {
+			width: 8px;
+			height: 8px;
 		}
 	}
 </style>
