@@ -7,12 +7,9 @@ const tags = [...getTags(posts).entries()];
 
 // Dynamic Material Design 3 container palette rotation
 const TAG_THEMES = [
-	"tag-theme-a",
-	"tag-theme-b",
-	"tag-theme-c",
-	"tag-theme-d",
-	"tag-theme-e",
-	"tag-theme-f",
+	"tag-theme-primary",
+	"tag-theme-secondary",
+	"tag-theme-tertiary",
 ];
 ---
 
@@ -112,10 +109,18 @@ const TAG_THEMES = [
 		font-size: 0.9rem;
 	}
 
-	.tag-theme-a { background: rgb(var(--card-a)) !important; color: rgb(var(--mdui-color-on-surface)) !important; }
-	.tag-theme-b { background: rgb(var(--card-b)) !important; color: rgb(var(--mdui-color-on-surface)) !important; }
-	.tag-theme-c { background: rgb(var(--card-c)) !important; color: rgb(var(--mdui-color-on-surface)) !important; }
-	.tag-theme-d { background: rgb(var(--card-d)) !important; color: rgb(var(--mdui-color-on-surface)) !important; }
-	.tag-theme-e { background: rgb(var(--card-e)) !important; color: rgb(var(--mdui-color-on-surface)) !important; }
-	.tag-theme-f { background: rgb(var(--card-f)) !important; color: rgb(var(--mdui-color-on-surface)) !important; }
+	.tag-theme-primary {
+		background: rgb(var(--mdui-color-primary-container)) !important;
+		color: rgb(var(--mdui-color-on-primary-container)) !important;
+	}
+
+	.tag-theme-secondary {
+		background: rgb(var(--mdui-color-secondary-container)) !important;
+		color: rgb(var(--mdui-color-on-secondary-container)) !important;
+	}
+
+	.tag-theme-tertiary {
+		background: rgb(var(--mdui-color-tertiary-container)) !important;
+		color: rgb(var(--mdui-color-on-tertiary-container)) !important;
+	}
 </style>

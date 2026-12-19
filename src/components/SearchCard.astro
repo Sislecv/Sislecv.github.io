@@ -41,8 +41,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background: rgb(var(--card-c)) !important;
-		color: rgb(var(--mdui-color-on-surface)) !important;
+		background: rgb(var(--mdui-color-secondary-container)) !important;
+		color: rgb(var(--mdui-color-on-secondary-container)) !important;
 		transition: transform var(--md-duration-short, 200ms) var(--md-easing-standard, ease),
 		            filter var(--md-duration-short, 200ms) ease !important;
 		overflow: hidden;
@@ -88,7 +88,7 @@
 		inset: 0;
 		width: 100%;
 		height: 100%;
-		filter: drop-shadow(0 2px 6px rgba(var(--accent-a), 0.16));
+		filter: drop-shadow(0 4px 12px rgba(103, 80, 164, 0.28));
 	}
 
 	:global(.mdui-theme-dark) .clover-svg {
@@ -96,14 +96,14 @@
 	}
 
 	.clover-path {
-		fill: rgba(var(--accent-a), 0.18);
+		fill: rgb(var(--mdui-color-primary));
 		transition: fill var(--md-duration-short, 200ms) ease;
 	}
 
 	.clover-center-icon {
 		position: relative;
 		z-index: 2;
-		color: rgb(var(--accent-a));
+		color: rgb(var(--mdui-color-on-primary));
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -124,10 +124,10 @@
 		right: 12px;
 		padding: 2px 7px;
 		border-radius: 9999px;
-		background: rgba(var(--mdui-color-on-surface), 0.08);
+		background: rgba(var(--mdui-color-on-secondary-container), 0.12);
 		font-size: 0.68rem;
 		font-weight: 600;
-		color: rgb(var(--mdui-color-on-surface-variant));
+		color: rgb(var(--mdui-color-on-secondary-container));
 		letter-spacing: 0.04em;
 	}
 

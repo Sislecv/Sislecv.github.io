@@ -31,16 +31,14 @@ for (let w = WEEKS - 1; w >= 0; w--) {
 	weeks.push(week);
 }
 
-// Soft intensity ramp derived from the theme's primary token, so the heatmap
-// follows the dynamic color scheme without loud saturated blocks.
 const levelColor = (count: number) =>
 	count === 0
 		? "rgba(var(--mdui-color-on-surface), 0.08)"
 		: count >= 3
-			? "rgba(var(--accent-a), 0.5)"
+			? "#1a7f37"
 			: count === 2
-				? "rgba(var(--accent-a), 0.34)"
-				: "rgba(var(--accent-a), 0.18)";
+				? "#40c463"
+				: "#9be9a8";
 ---
 
 <mdui-card clickable href="/archive/" variant="elevated" class="bento-card contrib-card">

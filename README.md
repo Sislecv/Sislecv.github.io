@@ -8,7 +8,7 @@
 
 - **磁贴式首页**：卡片可拖动换位、可调整大小（右下角手柄）、布局自动保存到浏览器
 - **布局锁定**：一键锁定/解锁，防止误拖动
-- **Material Design 3**：深浅色模式、四套手工设计配色（紫 / 深蓝 / 橙 / 粉）、毛玻璃视觉、View Transitions 页面过渡
+- **Material Design 3**：深浅色模式、动态配色（8 色色板 + 自定义）、毛玻璃视觉、View Transitions 页面过渡
 - **交互式点阵背景**：鼠标经过处光晕亮起 + 拖尾
 - **写作足迹**：最近 5 周（约一个月）的发布热力图，真实数据
 - **技术栈卡片**：圆形图标自动横向滚动
@@ -122,21 +122,16 @@ export const social = [
 
 ### 4. 主题（theme）
 
-配色为手工设计的固定 MD3 色板（不再使用 mdui 动态取色）。四套主题各有亮/暗两套 token，并各自定义六个不同色相的卡片底色 `--card-a` ~ `--card-f`，首页/标签页卡片轮流取用，避免整页偏向单一颜色。首页网格里有一个配色磁贴（4 个无文字色点，当前项为深色胶囊高亮），点击切换，结果存入 `localStorage` 并通过 `data-palette` 属性生效：
-
 ```ts
 export const theme = {
-	defaultPalette: "purple",  // 默认色板 id
-	palettes: [                // 配色磁贴中的色点顺序（不显示文字）
-		{ id: "purple", name: "紫", swatch: "#6a5494" },
-		{ id: "deepblue", name: "深蓝", swatch: "#3a4f6e" },
-		{ id: "orange", name: "橙", swatch: "#965630" },
-		{ id: "pink", name: "粉", swatch: "#9a4868" },
+	defaultColor: "#0b57d0",   // 默认主题色（未手动选择时使用）
+	schemes: [                  // 外观卡的色板，可增删
+		{ name: "蓝", color: "#0b57d0" },
+		{ name: "粉", color: "#c2185b" },
+		// ...
 	],
 };
 ```
-
-新增配色：在 `palette.css` 中照抄一套 `:root[data-palette="xxx"]` 与 `:root[data-palette="xxx"].mdui-theme-dark` 规则（含 `--card-a`~`--card-f`），再在 `palettes` 里加一项即可。
 
 ### 5. 技术栈（techStack）
 

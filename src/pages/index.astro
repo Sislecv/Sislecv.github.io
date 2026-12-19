@@ -23,47 +23,42 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 
 <Layout showFooterNav={false}>
 	<div class="grid-toolbar">
-		<mdui-button-icon id="layout-reset" title="重置布局" aria-label="重置布局">
+		<mdui-icon-button id="layout-reset" title="重置布局" aria-label="重置布局">
 			<mdui-icon-restart-alt--outlined></mdui-icon-restart-alt--outlined>
-		</mdui-button-icon>
-		<mdui-button-icon id="layout-lock" title="锁定布局" aria-label="锁定布局">
+		</mdui-icon-button>
+		<mdui-icon-button id="layout-lock" title="锁定布局" aria-label="锁定布局">
 			<mdui-icon-lock-open--outlined id="lock-open-icon" style="display: none"></mdui-icon-lock-open--outlined>
 			<mdui-icon-lock--outlined id="lock-icon"></mdui-icon-lock--outlined>
-		</mdui-button-icon>
+		</mdui-icon-button>
 	</div>
 	<div class="grid-stack" id="home-grid">
 		{homeTiles.includes("profile") && (
-		<div class="grid-stack-item" gs-id="profile" data-tint="a" gs-x="0" gs-y="0" gs-w="4" gs-h="3">
+		<div class="grid-stack-item" gs-id="profile" gs-x="0" gs-y="0" gs-w="4" gs-h="3">
 			<div class="grid-stack-item-content"><ProfileCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("emoji") && (
-		<div class="grid-stack-item" gs-id="emoji" data-tint="b" gs-x="4" gs-y="0" gs-w="2" gs-h="3">
+		<div class="grid-stack-item" gs-id="emoji" gs-x="4" gs-y="0" gs-w="2" gs-h="3">
 			<div class="grid-stack-item-content"><EmojiCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("appearance") && (
-		<div class="grid-stack-item" gs-id="appearance" data-tint="c" gs-x="6" gs-y="0" gs-w="2" gs-h="3">
+		<div class="grid-stack-item" gs-id="appearance" gs-x="6" gs-y="0" gs-w="2" gs-h="3">
 			<div class="grid-stack-item-content"><AppearanceCard /></div>
 		</div>
 		)}
-		{homeTiles.includes("palette") && (
-		<div class="grid-stack-item" gs-id="palette" data-tint="d" gs-x="0" gs-y="8" gs-w="2" gs-h="2">
-			<div class="grid-stack-item-content"><PaletteCard /></div>
-		</div>
-		)}
 		{homeTiles.includes("talks") && (
-		<div class="grid-stack-item" gs-id="talks" data-tint="d" gs-x="0" gs-y="3" gs-w="5" gs-h="3">
+		<div class="grid-stack-item" gs-id="talks" gs-x="0" gs-y="3" gs-w="5" gs-h="3">
 			<div class="grid-stack-item-content"><TalksCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("gallery") && (
-		<div class="grid-stack-item" gs-id="gallery" data-tint="e" gs-x="5" gs-y="3" gs-w="3" gs-h="3">
+		<div class="grid-stack-item" gs-id="gallery" gs-x="5" gs-y="3" gs-w="3" gs-h="3">
 			<div class="grid-stack-item-content"><GalleryStackCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("archive") && (
-		<div class="grid-stack-item" gs-id="archive" data-tint="f" gs-x="0" gs-y="6" gs-w="2" gs-h="2">
+		<div class="grid-stack-item" gs-id="archive" gs-x="0" gs-y="6" gs-w="2" gs-h="2">
 			<div class="grid-stack-item-content">
 				<mdui-card clickable href="/archive/" variant="filled" class="bento-card pixel-chart-widget chart-primary" title={`文章归档 · ${posts.length} 篇`}>
 					<div class="chart-widget-inner">
@@ -83,7 +78,7 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		</div>
 		)}
 		{homeTiles.includes("category") && (
-		<div class="grid-stack-item" gs-id="category" data-tint="a" gs-x="2" gs-y="6" gs-w="2" gs-h="2">
+		<div class="grid-stack-item" gs-id="category" gs-x="2" gs-y="6" gs-w="2" gs-h="2">
 			<div class="grid-stack-item-content">
 				<mdui-card clickable href="/archive/" variant="filled" class="bento-card pixel-chart-widget chart-secondary" title={`分类 · ${categories.length} 个`}>
 					<div class="chart-widget-inner">
@@ -102,7 +97,7 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		</div>
 		)}
 		{homeTiles.includes("tags") && (
-		<div class="grid-stack-item" gs-id="tags" data-tint="b" gs-x="4" gs-y="6" gs-w="2" gs-h="2">
+		<div class="grid-stack-item" gs-id="tags" gs-x="4" gs-y="6" gs-w="2" gs-h="2">
 			<div class="grid-stack-item-content">
 				<mdui-card clickable href="/tags/" variant="filled" class="bento-card pixel-chart-widget chart-tertiary" title={`标签 · ${uniqueTags.size} 个`}>
 					<div class="chart-widget-inner">
@@ -121,17 +116,22 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		</div>
 		)}
 		{homeTiles.includes("search") && (
-		<div class="grid-stack-item" gs-id="search" data-tint="c" gs-x="6" gs-y="6" gs-w="2" gs-h="2">
+		<div class="grid-stack-item" gs-id="search" gs-x="6" gs-y="6" gs-w="2" gs-h="2">
 			<div class="grid-stack-item-content"><SearchCard /></div>
 		</div>
 		)}
+		{homeTiles.includes("palette") && (
+		<div class="grid-stack-item" gs-id="palette" gs-x="0" gs-y="8" gs-w="2" gs-h="2">
+			<div class="grid-stack-item-content"><PaletteCard /></div>
+		</div>
+		)}
 		{homeTiles.includes("techstack") && (
-		<div class="grid-stack-item" gs-id="techstack" data-tint="ink" gs-x="2" gs-y="8" gs-w="3" gs-h="2">
+		<div class="grid-stack-item" gs-id="techstack" gs-x="2" gs-y="8" gs-w="3" gs-h="2">
 			<div class="grid-stack-item-content"><TechStackCard /></div>
 		</div>
 		)}
 		{homeTiles.includes("contribution") && (
-		<div class="grid-stack-item" gs-id="contribution" data-tint="f" gs-x="5" gs-y="8" gs-w="3" gs-h="2">
+		<div class="grid-stack-item" gs-id="contribution" gs-x="5" gs-y="8" gs-w="3" gs-h="2">
 			<div class="grid-stack-item-content"><ContributionCard posts={posts} /></div>
 		</div>
 		)}
@@ -141,7 +141,7 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		</div>
 		)}
 		{homeTiles.includes("tagcloud") && (
-		<div class="grid-stack-item" gs-id="tagcloud" data-tint="d" gs-x="5" gs-y="10" gs-w="3" gs-h="3">
+		<div class="grid-stack-item" gs-id="tagcloud" gs-x="5" gs-y="10" gs-w="3" gs-h="3">
 			<div class="grid-stack-item-content"><TagCloudCard posts={posts} /></div>
 		</div>
 		)}
@@ -198,39 +198,39 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 		filter: brightness(1.08);
 	}
 
-	/* Muted theme-aware containers: a faint tint, not a saturated block */
+	/* Dynamic Theme-Aware Containers */
 	.chart-primary {
-		background: rgb(var(--card-a)) !important;
-		color: rgb(var(--mdui-color-on-surface)) !important;
+		background: rgb(var(--mdui-color-primary-container)) !important;
+		color: rgb(var(--mdui-color-on-primary-container)) !important;
 	}
 	.ring-primary-fill {
 		stroke: rgb(var(--mdui-color-primary)) !important;
 	}
 
 	.chart-secondary {
-		background: rgb(var(--card-b)) !important;
-		color: rgb(var(--mdui-color-on-surface)) !important;
+		background: rgb(var(--mdui-color-secondary-container)) !important;
+		color: rgb(var(--mdui-color-on-secondary-container)) !important;
 	}
 	.bar-muted {
-		background: rgba(var(--mdui-color-on-surface), 0.16) !important;
+		background: rgba(var(--mdui-color-on-secondary-container), 0.22) !important;
 	}
 	.bar-active {
 		background: rgb(var(--mdui-color-secondary)) !important;
 	}
 
 	.chart-tertiary {
-		background: rgb(var(--card-c)) !important;
-		color: rgb(var(--mdui-color-on-surface)) !important;
+		background: rgb(var(--mdui-color-tertiary-container)) !important;
+		color: rgb(var(--mdui-color-on-tertiary-container)) !important;
 	}
 	.tb-1 {
-		background: rgba(var(--mdui-color-on-surface), 0.12) !important;
+		background: rgba(var(--mdui-color-on-tertiary-container), 0.14) !important;
 	}
 	.tb-2 {
-		background: rgb(var(--accent-b)) !important;
+		background: rgb(var(--mdui-color-tertiary)) !important;
 		opacity: 0.75;
 	}
 	.tb-3 {
-		background: rgb(var(--accent-b)) !important;
+		background: rgb(var(--mdui-color-tertiary)) !important;
 		opacity: 0.45;
 	}
 
@@ -492,7 +492,7 @@ const uniqueTags = new Set(posts.flatMap((p) => p.data.tags || []));
 	import "gridstack/dist/gridstack.min.css";
 	import { customCards, homeTiles } from "../site.config";
 
-	const KEY = "homeGridLayout_v15";
+	const KEY = "homeGridLayout_v14";
 
 	// 桌面端 8 列紧凑均衡 Bento 网格 (4+2+2 [h:3 正方形对齐] / 5+3 / 2+2+2+2 / 2+3+3 / 5+3)
 	const DEFAULT_LAYOUT = [

@@ -213,8 +213,8 @@ mdui-card,
 mdui-card[variant="elevated"] {
 	background-color: color-mix(
 		in srgb,
-		rgba(var(--mdui-color-surface-container-highest), 0.86) 90%,
-		rgba(var(--mdui-color-secondary-container), 0.70) 10%
+		rgba(var(--mdui-color-surface-container-highest), 0.80) 72%,
+		rgba(var(--mdui-color-secondary-container), 0.80) 28%
 	) !important;
 }
 
@@ -229,48 +229,6 @@ button.nav-link:active,
 .mdui-btn:active {
 	transform: scale(0.98);
 }
-
-/* ===== Multi-hue bento tints ===== */
-/* Each home tile picks one of the six pastel tints from the active palette
-   (tints are defined per palette in palette.css). */
-#home-grid > .grid-stack-item[data-tint="a"] mdui-card { background: rgb(var(--card-a)) !important; }
-#home-grid > .grid-stack-item[data-tint="b"] mdui-card { background: rgb(var(--card-b)) !important; }
-#home-grid > .grid-stack-item[data-tint="c"] mdui-card { background: rgb(var(--card-c)) !important; }
-#home-grid > .grid-stack-item[data-tint="d"] mdui-card { background: rgb(var(--card-d)) !important; }
-#home-grid > .grid-stack-item[data-tint="e"] mdui-card { background: rgb(var(--card-e)) !important; }
-#home-grid > .grid-stack-item[data-tint="f"] mdui-card { background: rgb(var(--card-f)) !important; }
-#home-grid > .grid-stack-item[data-tint] mdui-card { color: rgb(var(--mdui-color-on-surface)) !important; }
-
-/* One deliberate dark contrast tile (bright accent tile in dark mode) */
-#home-grid > .grid-stack-item[data-tint="ink"] mdui-card {
-	background: rgb(var(--card-ink)) !important;
-	color: rgb(var(--on-card-ink)) !important;
-}
-#home-grid > .grid-stack-item[data-tint="ink"] .tech-badge-inner {
-	background: rgba(var(--on-card-ink), 0.12) !important;
-}
-#home-grid > .grid-stack-item[data-tint="ink"] .tech-icon-img {
-	filter: brightness(0) invert(1);
-	opacity: 0.92;
-}
-
-/* ===== Sticker-style bento cards ===== */
-/* Irregular organic corners; shadowing stays with mdui's own elevation */
-
-#home-grid > .grid-stack-item[gs-id="profile"] mdui-card { border-radius: 40px 30px 44px 28px / 34px 42px 30px 40px !important; }
-#home-grid > .grid-stack-item[gs-id="emoji"] mdui-card { border-radius: 36px 24px 40px 28px / 28px 38px 24px 34px !important; }
-#home-grid > .grid-stack-item[gs-id="appearance"] mdui-card { border-radius: 26px 38px 24px 42px / 38px 26px 40px 24px !important; }
-#home-grid > .grid-stack-item[gs-id="talks"] mdui-card { border-radius: 30px 42px 32px 26px / 36px 30px 40px 28px !important; }
-#home-grid > .grid-stack-item[gs-id="gallery"] mdui-card { border-radius: 38px 28px 42px 26px / 30px 40px 28px 36px !important; }
-#home-grid > .grid-stack-item[gs-id="archive"] mdui-card { border-radius: 42px 26px 34px 30px / 32px 38px 26px 40px !important; }
-#home-grid > .grid-stack-item[gs-id="category"] mdui-card { border-radius: 26px 40px 30px 38px / 40px 26px 36px 30px !important; }
-#home-grid > .grid-stack-item[gs-id="tags"] mdui-card { border-radius: 38px 26px 42px 30px / 30px 40px 26px 36px !important; }
-#home-grid > .grid-stack-item[gs-id="search"] mdui-card { border-radius: 24px 40px 28px 38px / 38px 24px 40px 28px !important; }
-#home-grid > .grid-stack-item[gs-id="palette"] mdui-card { border-radius: 36px 30px 40px 24px / 30px 38px 26px 36px !important; }
-#home-grid > .grid-stack-item[gs-id="techstack"] mdui-card { border-radius: 42px 30px 30px 42px / 32px 36px 32px 36px !important; }
-#home-grid > .grid-stack-item[gs-id="contribution"] mdui-card { border-radius: 34px 40px 26px 36px / 38px 30px 40px 26px !important; }
-#home-grid > .grid-stack-item[gs-id="github"] mdui-card { border-radius: 38px 30px 36px 40px / 30px 38px 32px 34px !important; }
-#home-grid > .grid-stack-item[gs-id="tagcloud"] mdui-card { border-radius: 30px 40px 36px 26px / 36px 26px 40px 32px !important; }
 
 /* Card hover: rise (state layer handled natively by mdui) */
 .bento-card[clickable]:hover,
@@ -593,7 +551,7 @@ button.nav-link {
 }
 
 .grid-stack-item-content {
-	overflow: visible;
+	overflow: hidden;
 }
 
 .grid-stack-item-content > * {

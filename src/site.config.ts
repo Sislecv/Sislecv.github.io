@@ -59,15 +59,21 @@ export const social = (socialData.links ?? [
 	{ label: "RSS", url: "/rss.xml" },
 ]) as readonly { label: string; url: string }[];
 
-// 主题外观：固定手工配色（不再使用 mdui 动态取色）
-// id 对应 src/styles/palette.css 里的 data-palette；swatch 仅用于色板条色点
+// 主题外观
 export const theme = {
-	defaultPalette: "purple",
-	palettes: [
-		{ id: "purple", name: "紫", swatch: "#6a5494" },
-		{ id: "deepblue", name: "深蓝", swatch: "#3a4f6e" },
-		{ id: "orange", name: "橙", swatch: "#965630" },
-		{ id: "pink", name: "粉", swatch: "#9a4868" },
+	// 默认主题色（Material Design 3 主色）
+	defaultColor: siteData.defaultColor ?? "#0b57d0",
+	// 首页"外观"卡片中的色板（可增删改）
+	// name: 色点提示文字；color: 十六进制颜色
+	schemes: [
+		{ name: "蓝", color: "#0b57d0" },
+		{ name: "靛蓝", color: "#2f3aa8" },
+		{ name: "紫", color: "#9334e6" },
+		{ name: "粉", color: "#c2185b" },
+		{ name: "红", color: "#b3261e" },
+		{ name: "橙", color: "#b25000" },
+		{ name: "绿", color: "#1b873b" },
+		{ name: "青", color: "#006a6a" },
 	],
 } as const;
 
